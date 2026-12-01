@@ -357,6 +357,17 @@ if __name__ == "__main__":
         paso_ig()
     elif modo == "yt":
         paso_yt()
+    elif modo == "comprobar":  # prueba sin publicar: las claves funcionan y qué haría ahora
+        yo = os.environ.get("IG_ID", "").strip()
+        yo = yo if yo.isdigit() else "17841445532119026"
+        print("Instagram OK, cuenta:", ig("GET", yo, fields="username,media_count").get("username"))
+        req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                                     headers={"Authorization": f"Bearer {yt_acceso()}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            print("YouTube OK, canal:", json.loads(r.read())["items"][0]["snippet"]["title"])
+        print("Instagram, ahora tocaría →", que_toca_ig())
+        paso_yt(probar=True)
+        sys.exit(0)  # no guarda nada
     else:
         print("Instagram →", que_toca_ig())
         paso_yt(probar=True)
