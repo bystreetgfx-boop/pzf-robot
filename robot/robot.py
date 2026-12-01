@@ -136,7 +136,9 @@ def ig(metodo, ruta, **datos):
 
 
 def ig_publicar(archivo, tipo, texto):
-    yo = os.environ["IG_ID"]
+    yo = os.environ.get("IG_ID", "").strip()
+    if not yo.isdigit():
+        yo = "17841445532119026"  # @shatterdaprice (id público de la cuenta, no es secreto)
     url = WEB + urllib.parse.quote(archivo)
     with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60) as r:  # el vídeo tiene que estar en la web
         if r.status != 200:
@@ -229,7 +231,7 @@ def que_toca_ig():
 def paso_ig(probar=False):
     s = que_toca_ig()
     if not s:
-        log("Instagram: ahora no toca nada")
+        print("Instagram: ahora no toca nada", flush=True)  # sin cambios en estado.json → sin commit → sin reconstruir la web
         return
     archivo, tipo, texto = s
     if probar:
