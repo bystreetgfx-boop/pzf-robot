@@ -9,7 +9,7 @@ Reglas (las mismas que en el PC, 30 nov 2026):
   publicaciones · máx. 6 al día · cada uno de una canción distinta y nunca la de la anterior · nunca un trozo ya publicado ·
   nunca la plantilla de las 3 últimas. Si Instagram se queja de "demasiadas acciones": 7 días parado y aviso al móvil (ntfy).
   YouTube: 8 Shorts al día programados de 11 a 22 h · máx. 2 por canción y por plantilla · nunca dos seguidos iguales.
-  Cuando se acaba lo nuevo, se reciclan los más antiguos (Instagram > 45 días, YouTube > 60 días).
+  Cuando se acaba lo nuevo, se reciclan los más antiguos (los publicados hace más de 21 días, el más antiguo primero): así no se para nunca.
 Claves (secretos del repositorio, nunca en el código): IG_TOKEN, IG_ID, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, NTFY_TEMA.
 Estado: datos/estado.json (lo actualiza y lo guarda el propio robot con un commit).
 """
@@ -187,8 +187,8 @@ def elegir_ig(prohibidas, normal=False):
             if pasada == 0 and c["plantilla"] in ult_pl:
                 continue
             return c
-    # reciclar: lo publicado hace más de 45 días, el más antiguo primero
-    viejos = {x["archivo"]: fecha_de(x) for x in pubs if fecha_de(x) and ahora() - fecha_de(x) > dt.timedelta(days=45)}
+    # reciclar: lo publicado hace más de 21 días, el más antiguo primero
+    viejos = {x["archivo"]: fecha_de(x) for x in pubs if fecha_de(x) and ahora() - fecha_de(x) > dt.timedelta(days=21)}
     recientes = {x["archivo"] for x in pubs if x["archivo"] not in viejos}
     cands = sorted((c for c in lista if c["archivo"] in viejos and c["archivo"] not in recientes), key=lambda c: viejos[c["archivo"]])
     return cands[0] if cands else None
@@ -302,8 +302,8 @@ def plan_yt():
         lista.append({"archivo": cuenta["archivo"], "yt_titulo": cuenta["yt_titulo"], "yt_desc": cuenta["texto"],
                       "cancion": "maqueta", "plantilla": None})
     nuevos = [c for c in CAT["v4"] if c["archivo"] not in hechos and c["trozo"] not in usados]
-    if len(nuevos) < YT_POR_DIA:  # reciclar lo de hace más de 60 días
-        viejos = sorted((x for x in EST["yt"] if fecha_de(x) and ahora() - fecha_de(x) > dt.timedelta(days=60)), key=fecha_de)
+    if len(nuevos) < YT_POR_DIA:  # reciclar lo de hace más de 21 días
+        viejos = sorted((x for x in EST["yt"] if fecha_de(x) and ahora() - fecha_de(x) > dt.timedelta(days=21)), key=fecha_de)
         por_nombre = {c["archivo"]: c for c in CAT["v4"]}
         nuevos += [por_nombre[x["archivo"]] for x in viejos if x["archivo"] in por_nombre]
     random.Random(hoy.toordinal()).shuffle(nuevos)
