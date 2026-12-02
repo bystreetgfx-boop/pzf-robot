@@ -57,6 +57,8 @@ jobs:
             guardar || true
             timeout 600 python robot/robot.py comentarios || true   # contesta con calma los comentarios de los reels
             guardar || true
+            timeout 300 python robot/robot.py resumen || true   # domingo desde las 20:00: resumen semanal al móvil
+            guardar || true
             # 10 min de espera contestando los mensajes que Pablo mande por ntfy ("cómo va")
             timeout 700 python robot/robot.py escuchar 600 || sleep 600
           done

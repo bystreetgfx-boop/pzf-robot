@@ -1,6 +1,10 @@
 name: Prueba (sin publicar)
 on:
   workflow_dispatch:
+    inputs:
+      resumen:
+        description: "Mandar ahora el resumen semanal al móvil (sí/no)"
+        default: "no"
 permissions:
   contents: write
 concurrency:
@@ -27,4 +31,9 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
-        run: python robot/robot.py comprobar
+        run: |
+          if [ "${{ github.event.inputs.resumen }}" = "sí" ] || [ "${{ github.event.inputs.resumen }}" = "si" ]; then
+            python robot/robot.py resumen --ya
+          else
+            python robot/robot.py comprobar
+          fi

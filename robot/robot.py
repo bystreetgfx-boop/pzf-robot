@@ -706,7 +706,121 @@ def paso_comentarios(probar=False):
             break
     if not probar:
         cuenta[hoy] = hechas + hechas_pasada
+        rh = EST.setdefault("respuestas_hist", {})
+        rh[hoy] = cuenta[hoy]
+        EST["respuestas_hist"] = dict(sorted(rh.items())[-30:])
         EST["comentarios_vistos"] = list(vistos)[-3000:]
+
+
+# ───────────────────────── Resumen semanal al móvil (2 dic 2026) ─────────────────────────
+# Domingo desde las 20:00 (Madrid), una vez por semana: lo publicado en 7 días, el mejor y el peor vídeo,
+# seguidores ganados, la canción que más tira y los comentarios contestados. También si Pablo escribe «semana» en ntfy.
+def _seguidores():
+    r = {}
+    try:
+        yo = os.environ.get("IG_ID", "").strip()
+        r["ig"] = int(ig("GET", yo if yo.isdigit() else "17841445532119026", fields="followers_count").get("followers_count") or 0)
+    except Exception as e:  # noqa: BLE001
+        print("Resumen: seguidores IG:", str(e)[:150])
+    try:
+        req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=statistics&mine=true",
+                                     headers={"Authorization": f"Bearer {yt_acceso()}"})
+        with urllib.request.urlopen(req, timeout=60) as rr:
+            r["yt"] = int(json.loads(rr.read())["items"][0]["statistics"].get("subscriberCount", 0))
+    except Exception as e:  # noqa: BLE001
+        print("Resumen: suscriptores YT:", str(e)[:150])
+    return r
+
+
+def _nombre_corto(archivo):
+    p = archivo.rsplit(".", 1)[0].split("_")
+    if p[0].isdigit() and len(p) > 2:
+        pl = plantilla_de(archivo)
+        return p[2][:28] + (f" ({pl})" if pl else "")
+    return archivo.rsplit(".", 1)[0][:34]
+
+
+def texto_resumen_semana(guardar_hist=False):
+    t = ahora()
+    desde = t - dt.timedelta(days=7)
+    reels = [x for x in EST["ig"] if x.get("id") and x["tipo"] != "historia" and not x.get("pc")
+             and fecha_de(x) and fecha_de(x) >= desde]
+    hist = sum(1 for x in EST["ig"] if x["tipo"] == "historia" and fecha_de(x) and fecha_de(x) >= desde)
+    yts = [x for x in EST["yt"] if not x.get("pc") and x.get("id") and cuando_yt(x) and desde <= cuando_yt(x) <= t]
+    fbs = sum(1 for x in EST.get("fb", []) if fecha_de(x) and fecha_de(x) >= desde)
+    filas = []  # (red, archivo, vistas, inter)
+    for x in reels[-40:]:
+        m = ig_metricas(x["id"])
+        if m:
+            filas.append(("IG", x["archivo"], m["vistas"], m["inter"], m.get("aprox")))
+    if yts:
+        try:
+            st = yt_metricas(yt_acceso(), [x["id"] for x in yts])
+            filas += [("YT", x["archivo"], st[x["id"]]["vistas"], st[x["id"]]["inter"], False) for x in yts if x["id"] in st]
+        except Exception as e:  # noqa: BLE001
+            print("Resumen: YouTube:", str(e)[:150])
+    L = [f"📊 Semana PZF · {desde:%d/%m} → {t:%d/%m}"]
+    L.append(f"📦 Publicado: {len(reels)} reels IG" + (f" + {hist} historias" if hist else "")
+             + f" · {len(yts)} Shorts YT" + (f" · {fbs} reels FB" if fbs else ""))
+    for red in ("IG", "YT"):
+        f = [r for r in filas if r[0] == red]
+        if not f:
+            continue
+        tot = sum(r[2] for r in f)
+        palabra = "me gusta+coment." if all(r[4] for r in f) else "visitas"
+        L.append(f"{'📸' if red == 'IG' else '▶️'} {red}: {tot} {palabra} en total · media {tot // len(f)}")
+        f.sort(key=lambda r: (r[2], r[3]), reverse=True)
+        L.append(f"   🥇 Mejor: {_nombre_corto(f[0][1])} → {f[0][2]}")
+        if len(f) > 2:
+            L.append(f"   🐢 Peor: {_nombre_corto(f[-1][1])} → {f[-1][2]}")
+    # canción que más tira (media de visitas relativa a la media de su red)
+    por_c = {}
+    for red in ("IG", "YT"):
+        f = [r for r in filas if r[0] == red]
+        media = (sum(r[2] for r in f) / len(f)) if f else 0
+        for r in f:
+            c = cancion_de(r[1])
+            if media and r[1][:3].isdigit():
+                por_c.setdefault(c, []).append(r[2] / media)
+    por_c = {c: sum(v) / len(v) for c, v in por_c.items() if len(v) >= 2}
+    if por_c:
+        top = sorted(por_c.items(), key=lambda kv: -kv[1])
+        L.append(f"🎵 Canción que más tira: {top[0][0]} (x{top[0][1]:.1f} de la media)"
+                 + (f" · la que menos: {top[-1][0]}" if len(top) > 2 else ""))
+    seg, hist_seg = _seguidores(), EST.setdefault("seguidores_hist", {})
+    previo = None
+    for fecha in sorted(hist_seg):
+        if fecha <= (t - dt.timedelta(days=6)).date().isoformat():
+            previo = hist_seg[fecha]
+    for red, nom in (("ig", "Seguidores IG"), ("yt", "Suscriptores YT")):
+        if red in seg:
+            dif = f" ({seg[red] - previo[red]:+d} en la semana)" if previo and red in previo else ""
+            L.append(f"👥 {nom}: {seg[red]}{dif}")
+    resp = sum(v for k, v in EST.get("respuestas_hist", {}).items() if k >= desde.date().isoformat())
+    preg = [l for l in EST.get("diario", []) if "Comentario con pregunta" in l and l[:10] >= desde.date().isoformat()]
+    L.append(f"💬 Comentarios contestados: {resp}" + (f" · {len(preg)} preguntas esperan tu respuesta" if preg else ""))
+    fallos = [l for l in EST.get("diario", []) if ("falló" in l or "frenado" in l) and l[:10] >= desde.date().isoformat()]
+    L.append(f"⚠️ Fallos en la semana: {len(fallos)}" if fallos else "✅ Ningún fallo en la semana")
+    if guardar_hist and seg:
+        hist_seg[t.date().isoformat()] = seg
+        EST["seguidores_hist"] = dict(sorted(hist_seg.items())[-60:])
+    return "\n".join(L)
+
+
+def paso_resumen(forzar=False):
+    t = ahora()
+    semana = f"{t.isocalendar()[0]}-{t.isocalendar()[1]}"
+    if not forzar and (t.weekday() != 6 or t.hour < 20 or EST.get("resumen_semana") == semana):
+        return
+    texto = texto_resumen_semana(guardar_hist=True)
+    print(texto, flush=True)
+    tema = os.environ.get("NTFY_TEMA")
+    if tema:
+        urllib.request.urlopen(urllib.request.Request(
+            f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"), method="POST",
+            headers={"Tags": "robot,bar_chart", "Title": "Resumen semanal PZF"}), timeout=30)
+    if not forzar:
+        EST["resumen_semana"] = semana
 
 
 # ───────────────────────── Chat de estado por ntfy (2 dic 2026) ─────────────────────────
@@ -781,9 +895,11 @@ def escuchar(segundos=600, cada=15):
                     continue  # «ig A 5 B 2» son votos de COTA −40: los recoge su robot, no este
                 if any("robot" in (r.get("tags") or []) and r["time"] >= m["time"] for r in msgs[i + 1:]):
                     continue  # ya contestado
+                semanal = bool(re.search(r"seman|resumen", m.get("message", ""), re.I))
+                texto = texto_resumen_semana() if semanal else resumen_estado()
                 urllib.request.urlopen(urllib.request.Request(
-                    f"https://ntfy.sh/{tema}", data=resumen_estado().encode("utf-8"), method="POST",
-                    headers={"Tags": "robot", "Title": "Estado PZF"}), timeout=20)
+                    f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"), method="POST",
+                    headers={"Tags": "robot", "Title": "Resumen semanal PZF" if semanal else "Estado PZF"}), timeout=60)
                 hechos.add(m["id"])
                 print(f"ntfy: contestado «{m.get('message', '')[:40]}»", flush=True)
         except Exception as e:  # noqa: BLE001
@@ -802,7 +918,12 @@ if __name__ == "__main__":
     if modo == "estado":  # muestra el resumen que se manda por ntfy
         print(resumen_estado())
         sys.exit(0)
-    if modo == "aprender":
+    if modo == "semana":  # enseña el resumen semanal sin mandarlo ni guardar nada
+        print(texto_resumen_semana())
+        sys.exit(0)
+    if modo == "resumen":  # domingo desde las 20:00: manda el resumen semanal al móvil (--ya: ahora mismo)
+        paso_resumen(forzar="--ya" in sys.argv)
+    elif modo == "aprender":
         paso_aprender(forzar="--forzar" in sys.argv)
     elif modo == "ig":
         paso_ig()
