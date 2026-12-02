@@ -448,8 +448,15 @@ def caducidad_ig():
         with urllib.request.urlopen(url, timeout=60) as r:
             d = json.loads(r.read()).get("data", {})
     except urllib.error.HTTPError as e:
-        print("Caducidad IG:", e.code, e.read().decode(errors="replace")[:300])
-        return "desconocida"
+        # Sin clave de la app, Meta no enseña la fecha (error #100). Plan B: comprobar que el token sigue valiendo hoy.
+        print("Caducidad IG:", e.code, e.read().decode(errors="replace")[:200])
+        yo = os.environ.get("IG_ID", "").strip()
+        try:
+            ig("GET", yo if yo.isdigit() else "17841445532119026", fields="username")
+            return "desconocida"  # vale hoy; la fecha no se puede saber
+        except RuntimeError as e2:
+            m = str(e2).lower()
+            return "inválido" if ("190" in m or "expired" in m or "session" in m or "token" in m) else "desconocida"
     except Exception as e:  # noqa: BLE001
         print("Caducidad IG:", str(e)[:200])
         return "desconocida"
@@ -460,7 +467,8 @@ def caducidad_ig():
 
 
 def vigilar_token_ig():
-    """1 vez al día: guarda cuándo caduca el token de IG y avisa al móvil si quedan ≤10 días o ya no vale."""
+    """1 vez al día: guarda cuándo caduca el token de IG y avisa al móvil si quedan ≤10 días o ya no vale.
+    Con el token actual Meta no da la fecha ("desconocida"): entonces solo se comprueba que siga valiendo cada día."""
     c = caducidad_ig()
     EST["ig_token_caduca"] = c or "nunca"
     if c == "inválido":
