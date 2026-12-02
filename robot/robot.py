@@ -438,11 +438,43 @@ def yt_metricas(tok, ids):
     return res
 
 
+def caducidad_ig():
+    """Fecha en que caduca el token de Instagram (None = no caduca). Se mira con debug_token de Meta."""
+    tok = os.environ.get("IG_TOKEN", "")
+    if not tok:
+        return "desconocida"
+    try:
+        url = GRAPH + "debug_token?" + urllib.parse.urlencode({"input_token": tok, "access_token": tok})
+        with urllib.request.urlopen(url, timeout=60) as r:
+            d = json.loads(r.read()).get("data", {})
+    except Exception as e:  # noqa: BLE001
+        print("Caducidad IG:", str(e)[:200])
+        return "desconocida"
+    exp = d.get("expires_at")  # 0 = no caduca nunca
+    if not d.get("is_valid", True):
+        return "inválido"
+    return dt.datetime.fromtimestamp(exp, TZ).isoformat(timespec="minutes") if exp else None
+
+
+def vigilar_token_ig():
+    """1 vez al día: guarda cuándo caduca el token de IG y avisa al móvil si quedan ≤10 días o ya no vale."""
+    c = caducidad_ig()
+    EST["ig_token_caduca"] = c or "nunca"
+    if c == "inválido":
+        avisar("Instagram: el token del robot YA NO VALE. Hay que generar uno nuevo y cargarlo con CARGAR_CLAVES.cmd.")
+    elif c and c != "desconocida":
+        dias = (dt.datetime.fromisoformat(c) - ahora()).days
+        if dias <= 10:
+            avisar(f"Instagram: el token del robot caduca en {dias} días ({c[:10]}). Renuévalo y cárgalo con CARGAR_CLAVES.cmd.")
+
+
 def paso_aprender(forzar=False):
     hoy = ahora().date().isoformat()
     if EST.get("aprendido") == hoy and not forzar:
         print("Aprender: lo de hoy ya está hecho", flush=True)
         return
+    if not forzar:
+        vigilar_token_ig()
     t, met = ahora(), EST.setdefault("metricas", {})
     edad_ok = lambda f: f and dt.timedelta(days=1) < t - f < dt.timedelta(days=45)  # noqa: E731
     n_ig = n_yt = 0
@@ -543,6 +575,9 @@ def resumen_estado():
     lineas.append(f"▶️ YouTube: {len(futuros)} Shorts programados ({hoy_q} salen hoy)")
     if futuros:
         lineas.append(f"   Próximo: {hora_txt(futuros[0])} · colchón hasta el {futuros[-1]:%d/%m}")
+    tc = EST.get("ig_token_caduca")
+    if tc and tc != "nunca":
+        lineas.append(f"🔑 Token de Instagram: {'NO VALE' if tc == 'inválido' else 'caduca el ' + tc[:10] if tc[:2] == '20' else tc}")
     # Problemas recientes
     malos = [l for l in EST.get("diario", [])[-40:] if "falló" in l or "frenado" in l]
     malos = [l for l in malos if l[:10] >= (t - dt.timedelta(days=1)).strftime("%Y-%m-%d")]
@@ -595,6 +630,7 @@ if __name__ == "__main__":
         yo = os.environ.get("IG_ID", "").strip()
         yo = yo if yo.isdigit() else "17841445532119026"
         print("Instagram OK, cuenta:", ig("GET", yo, fields="username,media_count").get("username"))
+        print("Token de Instagram caduca:", caducidad_ig() or "nunca")
         req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
                                      headers={"Authorization": f"Bearer {yt_acceso()}"})
         with urllib.request.urlopen(req, timeout=60) as r:
