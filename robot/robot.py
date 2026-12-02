@@ -497,8 +497,94 @@ def peso(c, rnd):
     return p * rnd.uniform(0.75, 1.25)
 
 
+# ───────────────────────── Chat de estado por ntfy (2 dic 2026) ─────────────────────────
+# Pablo escribe lo que sea en su canal de ntfy ("cómo va") y el robot le contesta con el estado real en segundos.
+# Lo hace en los 10 min de espera entre pasadas. No es Claude: es un resumen automático del estado.json.
+# Para no contestar dos veces (p. ej. al relanzarse la cadena), un mensaje solo se contesta si no hay ya una
+# respuesta del robot (etiqueta "robot") después de él. Se ignoran los avisos con título (los manda el propio sistema).
+def ntfy_mensajes(tema, desde="30m"):
+    url = f"https://ntfy.sh/{tema}/json?poll=1&since={desde}"
+    with urllib.request.urlopen(url, timeout=30) as r:
+        filas = [json.loads(l) for l in r.read().decode("utf-8", errors="replace").splitlines() if l.strip()]
+    return [m for m in filas if m.get("event") == "message"]
+
+
+def hora_txt(f):
+    return f"{f:%H:%M}" if f.date() == ahora().date() else f"{f:%d/%m %H:%M}"
+
+
+def resumen_estado():
+    t = ahora()
+    lineas = [f"🤖 Robot PZF activo · {t:%d/%m %H:%M}"]
+    # Instagram
+    freno = EST.get("freno_hasta")
+    if freno and t < dt.datetime.fromisoformat(freno):
+        lineas.append(f"📸 Instagram: EN PAUSA (bloqueo de Instagram) hasta el {dt.datetime.fromisoformat(freno):%d/%m %H:%M}. Sigue solo.")
+    else:
+        lineas.append("📸 Instagram: funcionando.")
+    pubs = [x for x in EST["ig"] if fecha_de(x) and not x.get("pc")]
+    ult24 = [x for x in pubs if t - fecha_de(x) < dt.timedelta(hours=24)]
+    reels = sum(1 for x in ult24 if x["tipo"] != "historia")
+    hist = len(ult24) - reels
+    lineas.append(f"   Últimas 24 h: {reels} reels" + (f" + {hist} historia" if hist else ""))
+    if pubs:
+        u = max(pubs, key=fecha_de)
+        lineas.append(f"   Último: {u['tipo']} a las {hora_txt(fecha_de(u))}")
+    if not (freno and t < dt.datetime.fromisoformat(freno)):
+        try:
+            s = que_toca_ig()
+        except Exception:  # noqa: BLE001
+            s = None
+        lineas.append(f"   Ahora toca: {s[1]} (sale en la próxima pasada)" if s else
+                      "   Ahora no toca nada (horario 12-22 h, ≥90 min entre publicaciones)")
+    # YouTube
+    futuros = sorted((cuando_yt(x) for x in EST["yt"] if not x.get("pc") and cuando_yt(x) and cuando_yt(x) > t))
+    hoy_q = sum(1 for f in futuros if f.date() == t.date())
+    lineas.append(f"▶️ YouTube: {len(futuros)} Shorts programados ({hoy_q} salen hoy)")
+    if futuros:
+        lineas.append(f"   Próximo: {hora_txt(futuros[0])} · colchón hasta el {futuros[-1]:%d/%m}")
+    # Problemas recientes
+    malos = [l for l in EST.get("diario", [])[-40:] if "falló" in l or "frenado" in l]
+    malos = [l for l in malos if l[:10] >= (t - dt.timedelta(days=1)).strftime("%Y-%m-%d")]
+    lineas.append("⚠️ Fallos en 24 h:\n   " + "\n   ".join(l[:140] for l in malos[-3:]) if malos else "✅ Sin fallos en 24 h")
+    return "\n".join(lineas)
+
+
+def escuchar(segundos=600, cada=15):
+    tema = os.environ.get("NTFY_TEMA")
+    if not tema:
+        time.sleep(segundos)
+        return
+    fin, hechos = time.time() + segundos, set()
+    while True:
+        try:
+            msgs = ntfy_mensajes(tema)
+            for i, m in enumerate(msgs):
+                if m.get("title") or "robot" in (m.get("tags") or []) or m["id"] in hechos:
+                    continue
+                if any("robot" in (r.get("tags") or []) and r["time"] >= m["time"] for r in msgs[i + 1:]):
+                    continue  # ya contestado
+                urllib.request.urlopen(urllib.request.Request(
+                    f"https://ntfy.sh/{tema}", data=resumen_estado().encode("utf-8"), method="POST",
+                    headers={"Tags": "robot", "Title": "Estado PZF"}), timeout=20)
+                hechos.add(m["id"])
+                print(f"ntfy: contestado «{m.get('message', '')[:40]}»", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print("ntfy:", str(e)[:200], flush=True)
+        if time.time() + cada >= fin:
+            break
+        time.sleep(cada)
+    time.sleep(max(0, fin - time.time()))
+
+
 if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else "ver"
+    if modo == "escuchar":  # espera entre pasadas contestando mensajes de ntfy (no guarda nada)
+        escuchar(int(sys.argv[2]) if len(sys.argv) > 2 else 600)
+        sys.exit(0)
+    if modo == "estado":  # muestra el resumen que se manda por ntfy
+        print(resumen_estado())
+        sys.exit(0)
     if modo == "aprender":
         paso_aprender(forzar="--forzar" in sys.argv)
     elif modo == "ig":

@@ -55,7 +55,8 @@ jobs:
             fi
             timeout 1500 python robot/robot.py ig || true
             guardar || true
-            sleep 600
+            # 10 min de espera contestando los mensajes que Pablo mande por ntfy ("cómo va")
+            timeout 700 python robot/robot.py escuchar 600 || sleep 600
           done
       - name: Relanzar la cadena
         if: always()
