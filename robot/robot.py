@@ -447,6 +447,9 @@ def caducidad_ig():
         url = GRAPH + "debug_token?" + urllib.parse.urlencode({"input_token": tok, "access_token": tok})
         with urllib.request.urlopen(url, timeout=60) as r:
             d = json.loads(r.read()).get("data", {})
+    except urllib.error.HTTPError as e:
+        print("Caducidad IG:", e.code, e.read().decode(errors="replace")[:300])
+        return "desconocida"
     except Exception as e:  # noqa: BLE001
         print("Caducidad IG:", str(e)[:200])
         return "desconocida"
