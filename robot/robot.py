@@ -18,6 +18,7 @@ import http.client
 import json
 import os
 import random
+import re
 import sys
 import time
 import urllib.error
@@ -614,6 +615,8 @@ def escuchar(segundos=600, cada=15):
             for i, m in enumerate(msgs):
                 if m.get("title") or "robot" in (m.get("tags") or []) or m["id"] in hechos:
                     continue
+                if re.match(r"\s*(ig|insta|instagram)\b", m.get("message", ""), re.I):
+                    continue  # «ig A 5 B 2» son votos de COTA −40: los recoge su robot, no este
                 if any("robot" in (r.get("tags") or []) and r["time"] >= m["time"] for r in msgs[i + 1:]):
                     continue  # ya contestado
                 urllib.request.urlopen(urllib.request.Request(
