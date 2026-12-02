@@ -53,6 +53,8 @@ jobs:
               timeout 1500 python robot/robot.py yt || true
               guardar || true
             fi
+            timeout 120 python robot/robot.py revision || true   # 3 dic: aviso previo de especiales + «no» por ntfy
+            guardar || true
             timeout 1500 python robot/robot.py ig || true
             guardar || true
             timeout 600 python robot/robot.py comentarios || true   # contesta con calma los comentarios de los reels
@@ -61,6 +63,7 @@ jobs:
             guardar || true
             # 10 min de espera contestando los mensajes que Pablo mande por ntfy ("cómo va")
             timeout 700 python robot/robot.py escuchar 600 || sleep 600
+            guardar || true   # por si Pablo vetó un especial mientras escuchaba
           done
       - name: Relanzar la cadena
         if: always()

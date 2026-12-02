@@ -281,7 +281,7 @@ def que_toca_ig():
     # 2 dic: vídeos especiales de WAXBABOSA (one shot…) con día fijo en catalogo.json → «especiales»
     hechos_ig = {x["archivo"] for x in EST["ig"]}
     for e in CAT.get("especiales", []):
-        if e["dia"] <= hoy.isoformat() and hm >= e.get("hora_ig", "18:00") and e["archivo"] not in hechos_ig                 and EST["fallos"].get(e["archivo"], 0) < 2:
+        if e["dia"] <= hoy.isoformat() and hm >= e.get("hora_ig", "18:00") and e["archivo"] not in hechos_ig                 and EST["fallos"].get(e["archivo"], 0) < 2 and e["archivo"] not in EST.get("vetados", []):
             return e["archivo"], "especial", con_fecha_y_tags(e["texto"], t.timestamp())
     canciones = {cancion_de(x["archivo"]) for x in hoy_reels if x["archivo"][:3].isdigit()}
     ultima = {cancion_de(ig_pubs()[-1]["archivo"])} if ig_pubs() else set()
@@ -427,7 +427,8 @@ def plan_yt(dia, n, ya_en_dia, cogidos):
         lista.append({"archivo": cuenta["archivo"], "yt_titulo": cuenta["yt_titulo"], "yt_desc": cuenta["texto"],
                       "cancion": "maqueta", "plantilla": None})
     for e in CAT.get("especiales", []):  # 2 dic: el especial de WAXBABOSA de ese día (o uno atrasado) va antes que los trozos
-        if e["dia"] <= dia.isoformat() and e["archivo"] not in hechos and len(lista) < n:
+        if e["dia"] <= dia.isoformat() and e["archivo"] not in hechos and len(lista) < n \
+                and e["archivo"] not in EST.get("vetados", []):
             lista.append({"archivo": e["archivo"], "yt_titulo": e["yt_titulo"], "yt_desc": e["yt_desc"], "cancion": "especial",
                           "plantilla": None, "trozo": e["archivo"]})
     nuevos = [c for c in CAT["v4"] if c["archivo"] not in hechos and c["trozo"] not in usados]
@@ -862,6 +863,101 @@ def paso_resumen(forzar=False):
         EST["resumen_semana"] = semana
 
 
+# ───────────────────────── Revisar antes de publicar (3 dic 2026) ─────────────────────────
+# El día antes de cada especial (desde las 19:00), o en cuanto se pueda si ya es el día, el robot manda a ntfy
+# el vídeo y su hoja de contacto. Si Pablo contesta «no» (o pulsa el botón «NO publicar»), ese especial no sale
+# ni en Instagram ni en YouTube. Si no dice nada, sale a su hora (ya lo había aprobado).
+HORA_REVISION = 19
+
+
+def _pendientes_revision():
+    """Especiales avisados que todavía no han salido en Instagram ni están vetados."""
+    hechos = {x["archivo"] for x in EST["ig"]}
+    av = EST.get("revision_avisado", {})
+    return [e for e in CAT.get("especiales", []) if e["archivo"] in av and e["archivo"] not in hechos
+            and e["archivo"] not in EST.get("vetados", []) and e["dia"] >= (ahora().date() - dt.timedelta(days=1)).isoformat()]
+
+
+def procesar_vetos(tema, msgs):
+    """Mira si Pablo ha contestado «no» / «sí» a un aviso de revisión. Devuelve los ids de mensaje tratados."""
+    tratados = set()
+    for i, m in enumerate(msgs):
+        txt = (m.get("message") or "").strip().lower()
+        if m.get("title") or "robot" in (m.get("tags") or []):
+            continue
+        es_no = bool(re.match(r"(no|nop|nope|nada|para|stop)\b", txt))
+        es_si = bool(re.match(r"(s[ií]|vale|ok|dale)\b", txt))
+        if not (es_no or es_si):
+            continue
+        pend = [e for e in _pendientes_revision() if EST["revision_avisado"][e["archivo"]] <= m["time"]]
+        if not pend:
+            continue
+        tratados.add(m["id"])
+        if any("robot" in (r.get("tags") or []) and r["time"] >= m["time"] for r in msgs[i + 1:]):
+            if es_no:  # ya contestado antes, pero que el veto quede guardado igualmente
+                for e in pend:
+                    if e["archivo"] not in EST.setdefault("vetados", []):
+                        EST["vetados"].append(e["archivo"])
+            continue
+        lineas = []
+        for e in pend:
+            nombre = e["yt_titulo"].replace("#shorts", "").strip()
+            if es_no:
+                EST.setdefault("vetados", []).append(e["archivo"])
+                log(f"revisión: Pablo dijo NO a {e['archivo']}")
+                yt = next((x for x in EST["yt"] if x["archivo"] == e["archivo"] and x.get("id")), None)
+                lineas.append(f"🛑 «{nombre}» NO sale en Instagram." + (
+                    f"\n   OJO: en YouTube ya estaba programado. Bórralo tú: https://studio.youtube.com/video/{yt['id']}/edit"
+                    if yt else " Tampoco en YouTube."))
+            else:
+                lineas.append(f"✅ «{nombre}» sale a su hora ({e['dia'][8:10]}/{e['dia'][5:7]} {e.get('hora_ig', '18:00')}).")
+        urllib.request.urlopen(urllib.request.Request(
+            f"https://ntfy.sh/{tema}", data="\n".join(lineas).encode("utf-8"), method="POST",
+            headers={"Tags": "robot", "Title": "Revision"}), timeout=30)
+    return tratados
+
+
+def paso_revision(probar=False):
+    tema = os.environ.get("NTFY_TEMA")
+    t = ahora()
+    hoy, manana = t.date().isoformat(), (t.date() + dt.timedelta(days=1)).isoformat()
+    hechos = {x["archivo"] for x in EST["ig"]}
+    av = EST.setdefault("revision_avisado", {})
+    for e in CAT.get("especiales", []):
+        a = e["archivo"]
+        if a in av or a in hechos or a in EST.get("vetados", []):
+            continue
+        if not (e["dia"] == hoy and t.strftime("%H:%M") < e.get("hora_ig", "18:00")
+                or e["dia"] == manana and t.hour >= HORA_REVISION):
+            continue
+        nombre = e["yt_titulo"].replace("#shorts", "").strip()
+        cuando = "HOY" if e["dia"] == hoy else "MAÑANA"
+        texto = (f"👀 {cuando} sale «{nombre}»\n"
+                 f"📸 Instagram {e.get('hora_ig', '18:00')} · ▶️ YouTube por la tarde\n\n"
+                 f"Toca para ver el vídeo. Si NO quieres que salga, pulsa «NO publicar» o contesta «no». "
+                 f"Si no dices nada, sale.")
+        cab = {"Tags": "robot,eyes", "Title": "Revisar antes de publicar", "Priority": "high",
+               "Click": WEB + a, "Attach": WEB + "hojas/" + a.rsplit(".", 1)[0] + ".jpg",
+               "Filename": "hoja.jpg"}
+        if tema:
+            cab["Actions"] = (f"view, Ver video, {WEB + a}; "
+                              f"http, NO publicar, https://ntfy.sh/{tema}, method=POST, body=no, clear=true")
+        if probar:
+            print("Revisión: avisaría ahora →", texto.replace("\n", " | "))
+            continue
+        if not tema:
+            continue
+        urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"),
+                                                      method="POST", headers=cab), timeout=30)
+        av[a] = int(time.time())
+        log(f"revisión: aviso mandado para {a}")
+    if tema and not probar and _pendientes_revision():
+        try:
+            procesar_vetos(tema, ntfy_mensajes(tema, desde="24h"))
+        except Exception as e:  # noqa: BLE001
+            print("revisión:", str(e)[:200], flush=True)
+
+
 # ───────────────────────── Chat de estado por ntfy (2 dic 2026) ─────────────────────────
 # Pablo escribe lo que sea en su canal de ntfy ("cómo va") y el robot le contesta con el estado real en segundos.
 # Lo hace en los 10 min de espera entre pasadas. No es Claude: es un resumen automático del estado.json.
@@ -927,6 +1023,11 @@ def escuchar(segundos=600, cada=15):
     while True:
         try:
             msgs = ntfy_mensajes(tema)
+            if _pendientes_revision():  # 3 dic: «no» a un especial avisado → no se publica
+                antes = list(EST.get("vetados", []))
+                hechos |= procesar_vetos(tema, msgs)
+                if EST.get("vetados", []) != antes:
+                    guardar()
             for i, m in enumerate(msgs):
                 if m.get("title") or "robot" in (m.get("tags") or []) or m["id"] in hechos:
                     continue
@@ -962,6 +1063,10 @@ if __name__ == "__main__":
         sys.exit(0)
     if modo == "resumen":  # domingo desde las 20:00: manda el resumen semanal al móvil (--ya: ahora mismo)
         paso_resumen(forzar="--ya" in sys.argv)
+    elif modo == "revision":  # 3 dic: aviso previo de los especiales + vetos por ntfy
+        paso_revision(probar="--probar" in sys.argv)
+        if "--probar" in sys.argv:
+            sys.exit(0)
     elif modo == "aprender":
         paso_aprender(forzar="--forzar" in sys.argv)
     elif modo == "ig":
@@ -990,6 +1095,7 @@ if __name__ == "__main__":
         print("Facebook:", f"OK, página «{p[1]}»" if p else f"NO publica ({_FB.get('error', '')})")
         print("Instagram, ahora tocaría →", que_toca_ig())
         paso_yt(probar=True)
+        paso_revision(probar=True)
         paso_aprender(forzar=True)  # prueba la lectura de visitas (no se guarda)
         paso_comentarios(probar=True)  # qué comentarios contestaría (no contesta nada)
         ult = [x for x in EST["ig"] if x.get("id") and x["tipo"] != "historia"][-1:]
