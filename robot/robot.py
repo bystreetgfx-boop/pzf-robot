@@ -949,6 +949,11 @@ def paso_revision(probar=False):
             continue
         urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"),
                                                       method="POST", headers=cab), timeout=30)
+        # 3 dic: la descripción de Instagram, sola en otro mensaje (con el vídeo adjunto el móvil la escondía)
+        pub = dt.datetime.combine(dt.date.fromisoformat(e["dia"]), dt.time(*map(int, e.get("hora_ig", "18:00").split(":"))), tzinfo=TZ)
+        urllib.request.urlopen(urllib.request.Request(
+            f"https://ntfy.sh/{tema}", data=con_fecha_y_tags(e["texto"], pub.timestamp()).encode("utf-8"), method="POST",
+            headers={"Tags": "robot,memo", "Title": "Descripcion de Instagram (mantener pulsado para copiar)"}), timeout=30)
         av[a] = int(time.time())
         log(f"revisión: aviso mandado para {a}")
     if tema and not probar and _pendientes_revision():
