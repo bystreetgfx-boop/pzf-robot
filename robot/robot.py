@@ -519,6 +519,9 @@ if __name__ == "__main__":
         ult = [x for x in EST["ig"] if x.get("id") and x["tipo"] != "historia"][-1:]
         if ult:
             print("Visitas del último Reel:", ult[0]["archivo"], ig_metricas(ult[0]["id"]))
+        uy = [x["id"] for x in EST["yt"] if x.get("id")][:3]
+        if uy:
+            print("Visitas YouTube:", yt_metricas(yt_acceso(), uy))
         sys.exit(0)  # no guarda nada
     else:
         print("Instagram →", que_toca_ig())
