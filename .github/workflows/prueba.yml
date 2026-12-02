@@ -4,7 +4,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: robot
+  group: prueba
   cancel-in-progress: false
 jobs:
   publicar:

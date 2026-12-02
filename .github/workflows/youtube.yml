@@ -1,7 +1,6 @@
+# 2 dic 2026: YouTube ya lo hace la cadena del robot (instagram.yml). Esto queda solo para lanzarlo a mano.
 name: YouTube (cada día)
 on:
-  schedule:
-    - cron: "30 3 * * *"
   workflow_dispatch:
 permissions:
   contents: write
