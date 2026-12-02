@@ -607,6 +607,108 @@ def peso(c, rnd):
     return p * rnd.uniform(0.75, 1.25)
 
 
+# ───────────────────────── Respuestas a comentarios de los reels (2 dic 2026) ─────────────────────────
+# Contesta solo, con calma, a los comentarios reales de los reels de los últimos 7 días. Límites para no parecer
+# un bot (a COTA −40 la frenó Meta por automatizar): máx. 12 respuestas al día, 2 por pasada, entre 1 y 3 min
+# entre una y otra, frases variadas y sin @menciones. No contesta preguntas, quejas, enlaces ni spam: las preguntas
+# se apuntan en el diario para que las conteste Pablo. Nunca toca los mensajes privados.
+MAX_DIA, MAX_PASADA = 12, 2
+_SPAM = ("http", "www.", ".com", "promo", "collab", "colab", "dm me", "send it", "check my", "mira mi", "sígueme",
+         "follow me", "f4f", "giveaway", "crypto", "onlyfans", "telegram", "whatsapp")
+_MAL = ("basura", "malo", "mierda", "asco", "horrible", "trash", "cringe", "fake", "robado", "copia")
+_EMOJIS = ["🔥", "🙏", "🙌", "💯", "🔥🙏", "🖤", "🙌🔥", "💯🔥"]
+_GRACIAS = ["Gracias por escuchar 🙏", "Se agradece mucho 🔥", "Gracias de verdad 🙌", "Eso es 🔥 gracias",
+            "Mil gracias por el apoyo 🖤", "Gracias, que siga sonando 🔥", "Thank you 🙏🔥", "Gracias por pasarte 🙌",
+            "Me alegra que te guste 🔥", "Gracias crack 🙏"]
+_FUEGO = ("fuego", "temazo", "tema", "brutal", "bestia", "duro", "durisimo", "durísimo", "fire", "crazy", "hard",
+          "love", "goat", "buenísimo", "buenisimo", "joya", "bomba", "locura", "top", "god", "🔥", "💯", "❤", "😍")
+
+
+def _tipo_comentario(texto):
+    t = (texto or "").strip().lower()
+    if not t or any(x in t for x in _SPAM) or "@" in t or len(t) > 300:
+        return None
+    if any(x in t for x in _MAL):
+        return None
+    if "?" in t or "¿" in t:
+        return "pregunta"
+    if not any(ch.isalnum() for ch in t):
+        return "emoji"
+    return "fuego" if any(x in t for x in _FUEGO) else "normal"
+
+
+def _frase(tipo, cid):
+    rnd = random.Random(cid)
+    usadas = EST.setdefault("frases_usadas", [])[-6:]  # no repetir las últimas 6
+    lista = _EMOJIS if tipo == "emoji" else _GRACIAS
+    opciones = [f for f in lista if f not in usadas] or lista
+    f = rnd.choice(opciones)
+    EST["frases_usadas"] = (usadas + [f])[-20:]
+    return f
+
+
+def paso_comentarios(probar=False):
+    t = ahora()
+    hoy = t.date().isoformat()
+    cuenta = EST.setdefault("respuestas_dia", {})
+    for k in [k for k in cuenta if k != hoy]:
+        cuenta.pop(k)
+    if not (9 <= t.hour < 23):
+        return
+    hechas = cuenta.get(hoy, 0)
+    if hechas >= MAX_DIA and not probar:
+        return
+    vistos = set(EST.setdefault("comentarios_vistos", []))
+    yo = os.environ.get("IG_USUARIO", "shatterdaprice").lower()
+    reels = [x for x in EST["ig"] if x.get("id") and x["tipo"] != "historia" and fecha_de(x)
+             and t - fecha_de(x) < dt.timedelta(days=7)]
+    pendientes = []
+    for r in reels[-15:]:
+        try:
+            datos = ig("GET", f"{r['id']}/comments", fields="id,text,username,timestamp,replies{username}", limit=50)
+        except RuntimeError as e:
+            print("Comentarios:", str(e)[:150])
+            if "permission" in str(e).lower() or "(#10)" in str(e) or "(#200)" in str(e):
+                return  # el token no tiene permiso: no insistir
+            continue
+        for c in datos.get("data", []):
+            if c["id"] in vistos or (c.get("username") or "").lower() == yo:
+                continue
+            if any((x.get("username") or "").lower() == yo for x in (c.get("replies") or {}).get("data", [])):
+                vistos.add(c["id"])
+                continue
+            pendientes.append((r, c))
+    hechas_pasada = 0
+    for r, c in pendientes:
+        tipo = _tipo_comentario(c.get("text"))
+        vistos.add(c["id"])
+        if tipo is None:
+            continue
+        if tipo == "pregunta":
+            log(f"Comentario con pregunta (contéstalo tú) en {r['archivo'][:40]}: «{c.get('text', '')[:100]}»")
+            continue
+        if hechas + hechas_pasada >= MAX_DIA or hechas_pasada >= MAX_PASADA:
+            vistos.discard(c["id"])  # se queda para otra pasada
+            continue
+        frase = _frase(tipo, c["id"])
+        if probar:
+            print(f"RESPONDERÍA a «{c.get('text', '')[:60]}» → «{frase}»")
+            hechas_pasada += 1
+            continue
+        if hechas_pasada:
+            time.sleep(random.randint(60, 180))
+        try:
+            ig("POST", f"{c['id']}/replies", message=frase)
+            hechas_pasada += 1
+            log(f"Comentario contestado: «{c.get('text', '')[:50]}» → «{frase}»")
+        except RuntimeError as e:
+            log(f"Comentarios: falló al contestar: {str(e)[:150]}")
+            break
+    if not probar:
+        cuenta[hoy] = hechas + hechas_pasada
+        EST["comentarios_vistos"] = list(vistos)[-3000:]
+
+
 # ───────────────────────── Chat de estado por ntfy (2 dic 2026) ─────────────────────────
 # Pablo escribe lo que sea en su canal de ntfy ("cómo va") y el robot le contesta con el estado real en segundos.
 # Lo hace en los 10 min de espera entre pasadas. No es Claude: es un resumen automático del estado.json.
@@ -704,6 +806,10 @@ if __name__ == "__main__":
         paso_aprender(forzar="--forzar" in sys.argv)
     elif modo == "ig":
         paso_ig()
+    elif modo == "comentarios":
+        paso_comentarios(probar="--probar" in sys.argv)
+        if "--probar" in sys.argv:
+            sys.exit(0)
     elif modo == "yt":
         paso_yt()
     elif modo == "comprobar":  # prueba sin publicar: las claves funcionan y qué haría ahora
@@ -725,6 +831,7 @@ if __name__ == "__main__":
         print("Instagram, ahora tocaría →", que_toca_ig())
         paso_yt(probar=True)
         paso_aprender(forzar=True)  # prueba la lectura de visitas (no se guarda)
+        paso_comentarios(probar=True)  # qué comentarios contestaría (no contesta nada)
         ult = [x for x in EST["ig"] if x.get("id") and x["tipo"] != "historia"][-1:]
         if ult:
             print("Visitas del último Reel:", ult[0]["archivo"], ig_metricas(ult[0]["id"]))

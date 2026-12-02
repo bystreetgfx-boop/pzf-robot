@@ -55,6 +55,8 @@ jobs:
             fi
             timeout 1500 python robot/robot.py ig || true
             guardar || true
+            timeout 600 python robot/robot.py comentarios || true   # contesta con calma los comentarios de los reels
+            guardar || true
             # 10 min de espera contestando los mensajes que Pablo mande por ntfy ("cómo va")
             timeout 700 python robot/robot.py escuchar 600 || sleep 600
           done
