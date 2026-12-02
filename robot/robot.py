@@ -257,6 +257,12 @@ def paso_ig(probar=False):
             EST["freno_hasta"] = (ahora() + dt.timedelta(days=FRENO_DIAS)).isoformat(timespec="minutes")
             EST["ultimo_freno"] = ahora().isoformat(timespec="minutes")
             avisar(f"Instagram ha frenado la cuenta: el robot para {FRENO_DIAS} días. ({msg[:120]})")
+        elif any(x in msg.lower() for x in ("190", "expired", "session has", "invalid oauth", "access token")):
+            # 2 dic 2026: token caducado o revocado → aviso al momento (1 vez al día), no esperar al repaso diario
+            hoy = ahora().date().isoformat()
+            if EST.get("aviso_token_ig") != hoy:
+                EST["aviso_token_ig"] = hoy
+                avisar(f"Instagram: el token del robot ha dejado de valer, NO se publica. Genera uno nuevo y cárgalo con CARGAR_CLAVES.cmd. ({msg[:120]})")
         elif EST["fallos"][clave] >= 2:
             avisar(f"Instagram: {archivo} ha fallado 2 veces y se salta. ({msg[:120]})")
 

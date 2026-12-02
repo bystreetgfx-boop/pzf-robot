@@ -24,12 +24,12 @@ jobs:
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             robot
             datos
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Vigilar y publicar (cada 10 min durante 5 h 30 min)
