@@ -47,7 +47,12 @@ jobs:
             git pull --rebase -q || true
             H=$(date -u +%-H)
             # YouTube: una vez al día a partir de las 4:00 de Madrid (cuota de YouTube ya renovada)
-            if [ "$H" -ge 3 ] && [ "$H" -le 8 ]; then timeout 1500 python robot/robot.py yt || true; guardar || true; fi
+            if [ "$H" -ge 3 ] && [ "$H" -le 8 ]; then
+              timeout 900 python robot/robot.py aprender || true   # una vez al día: lee visitas y ajusta qué sale antes
+              guardar || true
+              timeout 1500 python robot/robot.py yt || true
+              guardar || true
+            fi
             timeout 1500 python robot/robot.py ig || true
             guardar || true
             sleep 600

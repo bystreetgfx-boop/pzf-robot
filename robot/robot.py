@@ -181,6 +181,8 @@ def elegir_ig(prohibidas, normal=False):
     ult_pl = {plantilla_de(x["archivo"]) for x in pubs[-3:]} - {None}
     lista = [c for c in CAT["v4"] if (c["normal_ok"] or not normal) and cancion_de(c["archivo"]) not in prohibidas
              and EST["fallos"].get(c["archivo"], 0) < 2]
+    rnd = random.Random(ahora().strftime("%Y%m%d%H"))
+    lista.sort(key=lambda c: -peso(c, rnd))  # lo que mejor funciona, antes (con azar para seguir probando)
     # 0: trozo nunca publicado + plantilla distinta · 1: trozo de versión vieja + plantilla distinta · 2: sin mirar plantilla
     for pasada in (0, 1, 2):
         for c in lista:
@@ -329,8 +331,9 @@ def plan_yt(dia, n, ya_en_dia, cogidos):
         recientes = {x["archivo"] for x in EST["yt"] if cuando_yt(x) and cuando_yt(x) >= limite} | {c["archivo"] for c in cogidos}
         por_nombre = {c["archivo"]: c for c in CAT["v4"]}
         nuevos += [por_nombre[x["archivo"]] for x in viejos if x["archivo"] in por_nombre and x["archivo"] not in recientes]
-    random.Random(dia.toordinal()).shuffle(nuevos)
-    nuevos.sort(key=lambda c: c["trozo"] in del_pc)  # primero los trozos que nunca han salido en YouTube
+    rnd = random.Random(dia.toordinal())
+    pesos = {c["archivo"]: peso(c, rnd) for c in nuevos}
+    nuevos.sort(key=lambda c: (c["trozo"] in del_pc, -pesos[c["archivo"]]))  # primero nunca salidos; dentro, lo que mejor va
     cuenta_c, cuenta_p, ult_c, ult_p = {}, {}, None, None
     for nombre in ya_en_dia:
         cuenta_c[cancion_de(nombre)] = cuenta_c.get(cancion_de(nombre), 0) + 1
@@ -393,9 +396,103 @@ def paso_yt(probar=False):
         guardar()
 
 
+# ───────────────────────── Aprender de las visitas (2 dic 2026) ─────────────────────────
+# Una vez al día lee las visitas e interacciones de lo publicado (Instagram y YouTube, de 1 a 45 días de antigüedad),
+# las compara con la mediana de cada red y saca una nota por CANCIÓN y por PLANTILLA (1 = normal, 2 = el doble de bien).
+# Al elegir vídeo, lo que mejor funciona sale antes, pero con azar y topes (0,6-1,8) para seguir probando de todo.
+# Las reglas de variedad (canción distinta, plantilla distinta, nada repetido) siguen mandando por encima.
+def ig_metricas(mid):
+    for metricas in ("views,reach,likes,comments,shares,saved", "reach,likes,comments,shares,saved"):
+        try:
+            datos = ig("GET", f"{mid}/insights", metric=metricas).get("data", [])
+        except RuntimeError:
+            continue
+        r = {}
+        for d in datos:
+            v = (d.get("values") or [{}])[0].get("value", d.get("total_value", {}).get("value", 0))
+            r[d["name"]] = v if isinstance(v, (int, float)) else 0
+        return {"vistas": r.get("views") or r.get("reach", 0),
+                "inter": sum(r.get(k, 0) for k in ("likes", "comments")) + 2 * sum(r.get(k, 0) for k in ("shares", "saved"))}
+    return None
+
+
+def yt_metricas(tok, ids):
+    res = {}
+    for i in range(0, len(ids), 50):
+        req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?part=statistics&id=" + ",".join(ids[i:i + 50]),
+                                     headers={"Authorization": f"Bearer {tok}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            for it in json.loads(r.read()).get("items", []):
+                s = it.get("statistics", {})
+                res[it["id"]] = {"vistas": int(s.get("viewCount", 0)),
+                                 "inter": int(s.get("likeCount", 0)) + int(s.get("commentCount", 0))}
+    return res
+
+
+def paso_aprender(forzar=False):
+    hoy = ahora().date().isoformat()
+    if EST.get("aprendido") == hoy and not forzar:
+        print("Aprender: lo de hoy ya está hecho", flush=True)
+        return
+    t, met = ahora(), EST.setdefault("metricas", {})
+    edad_ok = lambda f: f and dt.timedelta(days=1) < t - f < dt.timedelta(days=45)  # noqa: E731
+    n_ig = n_yt = 0
+    for x in EST["ig"]:
+        if x.get("pc") or not x.get("id") or x["tipo"] == "historia" or not x["archivo"][:3].isdigit() or not edad_ok(fecha_de(x)):
+            continue
+        if (f"ig_{x['id']}" in met and t - fecha_de(x) > dt.timedelta(days=10)) or n_ig >= 100:
+            continue  # pasados 10 días las visitas ya casi no cambian; y máx. 100 consultas al día (límite de Instagram)
+        m = ig_metricas(x["id"])
+        if m:
+            met[f"ig_{x['id']}"] = {**m, "archivo": x["archivo"]}
+            n_ig += 1
+    yt = [x for x in EST["yt"] if not x.get("pc") and x.get("id") and x["archivo"][:3].isdigit() and edad_ok(cuando_yt(x))]
+    if yt:
+        try:
+            st = yt_metricas(yt_acceso(), [x["id"] for x in yt])
+            for x in yt:
+                if x["id"] in st:
+                    met[f"yt_{x['id']}"] = {**st[x["id"]], "archivo": x["archivo"]}
+                    n_yt += 1
+        except Exception as e:  # noqa: BLE001
+            print("Aprender: YouTube no dio datos:", str(e)[:200])
+    EST["notas"] = calcular_notas(met)
+    EST["aprendido"] = hoy
+    mejores = lambda d: ", ".join(f"{k} {v:.2f}" for k, v in sorted(d.items(), key=lambda kv: -kv[1])[:3])  # noqa: E731
+    log(f"Aprender: {n_ig} de Instagram y {n_yt} de YouTube · canciones: {mejores(EST['notas']['cancion'])}"
+        f" · plantillas: {mejores(EST['notas']['plantilla'])}")
+
+
+def calcular_notas(met):
+    """Nota relativa (vistas + interacciones frente a la mediana de su red) por canción y por plantilla."""
+    notas = {"cancion": {}, "plantilla": {}}
+    for red in ("ig", "yt"):
+        filas = [m for k, m in met.items() if k.startswith(red + "_")]
+        if len(filas) < 5:
+            continue
+        med_v = sorted(m["vistas"] for m in filas)[len(filas) // 2] or 1
+        med_i = sorted(m["inter"] for m in filas)[len(filas) // 2] or 1
+        for m in filas:
+            rel = 0.7 * m["vistas"] / med_v + 0.3 * m["inter"] / med_i
+            for tipo, clave in (("cancion", cancion_de(m["archivo"])), ("plantilla", plantilla_de(m["archivo"]))):
+                if clave:
+                    notas[tipo].setdefault(clave, []).append(rel)
+    k = 4  # con pocos datos la nota se queda cerca de 1 (no fiarse de un solo vídeo con suerte)
+    return {tipo: {c: round(min(1.8, max(0.6, (sum(v) + k) / (len(v) + k))), 3) for c, v in d.items()}
+            for tipo, d in notas.items()}
+
+
+def peso(c, rnd):
+    n = EST.get("notas") or {}
+    p = n.get("cancion", {}).get(cancion_de(c["archivo"]), 1) * n.get("plantilla", {}).get(c.get("plantilla") or plantilla_de(c["archivo"]), 1)
+    return p * rnd.uniform(0.75, 1.25)
+
+
 if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else "ver"
-    if modo == "ig":
+    if modo == "aprender":
+        paso_aprender(forzar="--forzar" in sys.argv)
+    elif modo == "ig":
         paso_ig()
     elif modo == "yt":
         paso_yt()
@@ -409,6 +506,7 @@ if __name__ == "__main__":
             print("YouTube OK, canal:", json.loads(r.read())["items"][0]["snippet"]["title"])
         print("Instagram, ahora tocaría →", que_toca_ig())
         paso_yt(probar=True)
+        paso_aprender(forzar=True)  # prueba la lectura de visitas (no se guarda)
         sys.exit(0)  # no guarda nada
     else:
         print("Instagram →", que_toca_ig())
