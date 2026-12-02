@@ -100,7 +100,7 @@ def con_fecha_y_tags(texto, semilla):
     k = max((i for i, l in enumerate(lineas) if l.startswith("#")), default=len(lineas))
     if k < len(lineas):
         rnd = random.Random(semilla)
-        fijos = [t for t in lineas[k].split() if t == "#detumaldadvoyasacardinero"]
+        fijos = [t for t in lineas[k].split() if t in ("#detumaldadvoyasacardinero", "#waxbabosa", "#oneshot")]
         lineas[k] = " ".join(fijos + rnd.sample(CAT["hashtags_extra"], 4))
     lineas[k:k] = [linea_fecha(ahora().date()), ""]
     return "\n".join(lineas).replace("\n\n\n", "\n\n") + "\n"
@@ -263,7 +263,7 @@ def que_toca_ig():
     """(archivo, tipo, texto) o None."""
     t = ahora()
     hm, hoy = f"{t:%H:%M}", t.date()
-    if not 12 <= t.hour < 22:
+    if not 12 <= t.hour < 22:  # (hora de Madrid)
         return None
     if EST.get("freno_hasta") and t < dt.datetime.fromisoformat(EST["freno_hasta"]):
         return None
@@ -278,6 +278,11 @@ def que_toca_ig():
     if sum(1 for x in reels if t - fecha_de(x) < dt.timedelta(hours=24)) >= TOPE_24H:
         return None
     hoy_reels = [x for x in de_hoy if x["tipo"] != "historia"]
+    # 2 dic: vídeos especiales de WAXBABOSA (one shot…) con día fijo en catalogo.json → «especiales»
+    hechos_ig = {x["archivo"] for x in EST["ig"]}
+    for e in CAT.get("especiales", []):
+        if e["dia"] <= hoy.isoformat() and hm >= e.get("hora_ig", "18:00") and e["archivo"] not in hechos_ig                 and EST["fallos"].get(e["archivo"], 0) < 2:
+            return e["archivo"], "especial", con_fecha_y_tags(e["texto"], t.timestamp())
     canciones = {cancion_de(x["archivo"]) for x in hoy_reels if x["archivo"][:3].isdigit()}
     ultima = {cancion_de(ig_pubs()[-1]["archivo"])} if ig_pubs() else set()
     if hm >= HORA_NORMAL and not any(x["tipo"] == "normal" for x in hoy_reels):
@@ -386,6 +391,8 @@ def titulo_gancho(c):
     """2 dic: títulos con gancho en mayúsculas (como los Shorts que sí funcionaban) en vez de «frase · Canción #shorts».
     Devuelve (título, tipo) para poder ver más adelante qué fórmula tira más."""
     viejo = c.get("yt_titulo") or ""
+    if c.get("cancion") == "especial":
+        return viejo, "especial"
     if c.get("cancion") == "maqueta":
         m = re.search(r"(\d+) días", viejo)
         if m:
@@ -419,6 +426,10 @@ def plan_yt(dia, n, ya_en_dia, cogidos):
     if cuenta and cuenta["archivo"] not in hechos:
         lista.append({"archivo": cuenta["archivo"], "yt_titulo": cuenta["yt_titulo"], "yt_desc": cuenta["texto"],
                       "cancion": "maqueta", "plantilla": None})
+    for e in CAT.get("especiales", []):  # 2 dic: el especial de WAXBABOSA de ese día (o uno atrasado) va antes que los trozos
+        if e["dia"] <= dia.isoformat() and e["archivo"] not in hechos and len(lista) < n:
+            lista.append({"archivo": e["archivo"], "yt_titulo": e["yt_titulo"], "yt_desc": e["yt_desc"], "cancion": "especial",
+                          "plantilla": None, "trozo": e["archivo"]})
     nuevos = [c for c in CAT["v4"] if c["archivo"] not in hechos and c["trozo"] not in usados]
     if len(nuevos) < n:  # reciclar lo que se publicó hace más de 14 días (respecto al día en que saldrá)
         limite = dt.datetime.combine(dia, dt.time(0), tzinfo=TZ) - dt.timedelta(days=14)
