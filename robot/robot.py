@@ -405,7 +405,8 @@ def ig_metricas(mid):
     for metricas in ("views,reach,likes,comments,shares,saved", "reach,likes,comments,shares,saved"):
         try:
             datos = ig("GET", f"{mid}/insights", metric=metricas).get("data", [])
-        except RuntimeError:
+        except RuntimeError as e:
+            EST["_error_metricas"] = str(e)[:300]
             continue
         r = {}
         for d in datos:
@@ -509,7 +510,7 @@ if __name__ == "__main__":
         paso_aprender(forzar=True)  # prueba la lectura de visitas (no se guarda)
         ult = [x for x in EST["ig"] if x.get("id") and x["tipo"] != "historia"][-1:]
         if ult:
-            print("Visitas del último Reel:", ult[0]["archivo"], ig_metricas(ult[0]["id"]))
+            print("Visitas del último Reel:", ult[0]["archivo"], ig_metricas(ult[0]["id"]), EST.get("_error_metricas"))
         sys.exit(0)  # no guarda nada
     else:
         print("Instagram →", que_toca_ig())
