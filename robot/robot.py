@@ -366,7 +366,7 @@ def huecos_yt():
 def paso_yt(probar=False):
     hoy = ahora().date()
     if any((fecha_de(x) or ahora() - dt.timedelta(days=9)).date() == hoy for x in EST["yt"] if not x.get("pc")):
-        log("YouTube: lo de hoy ya está subido")
+        print("YouTube: lo de hoy ya está subido", flush=True)  # sin commit
         return
     trabajo, cogidos = [], []
     for dia, libres in huecos_yt():

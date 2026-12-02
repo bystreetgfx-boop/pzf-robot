@@ -1,17 +1,28 @@
-name: Instagram (cada 20 min)
+name: Robot (Instagram + YouTube, se relanza solo)
+# 2 dic 2026: el horario de GitHub (cron) no se disparaba nunca para Instagram. Ahora cada ejecución se queda
+# ~5 h 30 min mirando cada 10 min si toca publicar algo y, al acabar, se relanza ella misma (cadena infinita).
+# El cron de abajo solo sirve para resucitar la cadena si alguna vez se rompiera.
 on:
   schedule:
-    - cron: "5,25,45 9-21 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: robot
   cancel-in-progress: false
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 350
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_ID: ${{ secrets.IG_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,22 +32,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Publicar
-        env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_ID: ${{ secrets.IG_ID }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
-        run: python robot/robot.py ig
-      - name: Guardar estado
-        if: always()
+      - name: Vigilar y publicar (cada 10 min durante 5 h 30 min)
         run: |
           git config user.name "robot-pzf"
           git config user.email "robot-pzf@users.noreply.github.com"
-          git add datos/estado.json
-          git diff --cached --quiet && exit 0
-          git commit -m "estado ig"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep 10; done
-          exit 1
+          guardar() {
+            git add datos/estado.json
+            git diff --cached --quiet && return 0
+            git commit -q -m "estado robot"
+            for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && return 0; sleep 10; done
+          }
+          INICIO=$(date +%s)
+          while [ $(( $(date +%s) - INICIO )) -lt 19800 ]; do
+            git pull --rebase -q || true
+            H=$(date -u +%-H)
+            # YouTube: una vez al día a partir de las 4:00 de Madrid (cuota de YouTube ya renovada)
+            if [ "$H" -ge 3 ] && [ "$H" -le 8 ]; then timeout 1500 python robot/robot.py yt || true; guardar || true; fi
+            timeout 1500 python robot/robot.py ig || true
+            guardar || true
+            sleep 600
+          done
+      - name: Relanzar la cadena
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run instagram.yml -R "$GITHUB_REPOSITORY" --ref main
