@@ -406,7 +406,9 @@ def ig_metricas(mid):
         try:
             datos = ig("GET", f"{mid}/insights", metric=metricas).get("data", [])
         except RuntimeError as e:
-            EST["_error_metricas"] = str(e)[:300]
+            print("Visitas de Instagram:", str(e)[:200])
+            if "permission" in str(e).lower():
+                break  # el token no tiene el permiso de estadísticas (instagram_manage_insights) → solo me gusta y comentarios
             continue
         r = {}
         for d in datos:
@@ -414,7 +416,13 @@ def ig_metricas(mid):
             r[d["name"]] = v if isinstance(v, (int, float)) else 0
         return {"vistas": r.get("views") or r.get("reach", 0),
                 "inter": sum(r.get(k, 0) for k in ("likes", "comments")) + 2 * sum(r.get(k, 0) for k in ("shares", "saved"))}
-    return None
+    try:  # sin permiso de estadísticas: me gusta + comentarios (los da el permiso básico); las notas son relativas, sirve igual
+        d = ig("GET", mid, fields="like_count,comments_count")
+        inter = int(d.get("like_count") or 0) + 2 * int(d.get("comments_count") or 0)
+        return {"vistas": inter, "inter": inter, "aprox": True}
+    except (RuntimeError, ValueError) as e:
+        print("Me gusta de Instagram:", str(e)[:200])
+        return None
 
 
 def yt_metricas(tok, ids):
@@ -510,7 +518,7 @@ if __name__ == "__main__":
         paso_aprender(forzar=True)  # prueba la lectura de visitas (no se guarda)
         ult = [x for x in EST["ig"] if x.get("id") and x["tipo"] != "historia"][-1:]
         if ult:
-            print("Visitas del último Reel:", ult[0]["archivo"], ig_metricas(ult[0]["id"]), EST.get("_error_metricas"))
+            print("Visitas del último Reel:", ult[0]["archivo"], ig_metricas(ult[0]["id"]))
         sys.exit(0)  # no guarda nada
     else:
         print("Instagram →", que_toca_ig())
