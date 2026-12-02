@@ -38,7 +38,7 @@ GRAPH = "https://graph.facebook.com/v25.0/"
 HORARIO = {3: ["12:30", "15:00", "17:30"], 4: ["12:15", "14:15", "16:15", "18:15"], 5: ["12:00", "13:40", "15:20", "17:00", "18:40"]}
 HORA_NORMAL, HORA_HISTORIA = "20:30", "13:00"
 HUECO_MIN, TOPE_24H, FRENO_DIAS = 90, 6, 7
-YT_POR_DIA = 8
+YT_POR_DIA = 2  # 2 dic: con 8-12 al día YouTube dejó de enseñarlos (media 16 visitas); antes, 1 cada 2 días daba 500-900
 REANUDA = dt.datetime(2026, 11, 30, 16, 0, tzinfo=TZ)
 
 
@@ -365,9 +365,8 @@ def yt_subir(tok, archivo, titulo, desc, cuando):
     return json.loads(cuerpo)["id"]
 
 
-HORAS_YT = [11, 13, 14, 16, 17, 19, 20, 22]  # 8 Shorts publicados al día
-YT_SUBIR_DIA = 12  # 2 dic (Pablo: "que esté programado"): se SUBEN 12 al día (cupo probado en el PC) y se PUBLICAN 8 →
-#                    cada día se gana colchón: días ya programados en YouTube por si GitHub fallara un tiempo.
+HORAS_YT = [14, 20]  # 2 dic (Pablo): 2 Shorts al día (la cuenta atrás de la maqueta + el trozo que mejor va)
+YT_SUBIR_DIA = 3  # se SUBEN 3 y se PUBLICAN 2 → cada día se gana colchón por si GitHub fallara un tiempo.
 YT_COLCHON_DIAS = 7  # como mucho 7 días programados por delante (más gastaría los vídeos demasiado rápido)
 
 
@@ -378,6 +377,35 @@ def cuando_yt(x):
         return f if f.tzinfo else f.replace(tzinfo=TZ)
     except (KeyError, ValueError):
         return fecha_de(x)
+
+
+_GANCHOS = ["{F}", "{F} 🖤", "¿TE HA PASADO? {F}", "ESTA VA PARA ALGUIEN: {F}", "{F} · ¿LA CONOCÍAS?"]
+
+
+def titulo_gancho(c):
+    """2 dic: títulos con gancho en mayúsculas (como los Shorts que sí funcionaban) en vez de «frase · Canción #shorts».
+    Devuelve (título, tipo) para poder ver más adelante qué fórmula tira más."""
+    viejo = c.get("yt_titulo") or ""
+    if c.get("cancion") == "maqueta":
+        m = re.search(r"(\d+) días", viejo)
+        if m:
+            n = int(m[1])
+            return (f"QUEDAN {n} DÍAS PARA MI MAQUETA 💿 #shorts" if n > 1 else
+                    "MAÑANA SALE MI MAQUETA 💿 #shorts" if n == 1 else "HOY SALE MI MAQUETA 💿 #shorts"), "cuenta"
+        if "mañana" in viejo.lower():
+            return "MAÑANA SALE MI MAQUETA 💿 #shorts", "cuenta"
+        if "hoy" in viejo.lower():
+            return "HOY SALE MI MAQUETA 💿 #shorts", "cuenta"
+        return viejo, "cuenta"
+    m = re.search(r"“(.+?)”", viejo)
+    if not m:
+        return viejo, "viejo"
+    frase = m[1].strip().rstrip(".").upper()
+    i = int(c.get("trozo") or 0) % len(_GANCHOS)
+    tit = _GANCHOS[i].format(F=frase)
+    if len(tit) > 88:
+        tit, i = frase[:88], 0
+    return tit + " #shorts", f"g{i}"
 
 
 def plan_yt(dia, n, ya_en_dia, cogidos):
@@ -435,7 +463,7 @@ def huecos_yt():
 
 def paso_yt(probar=False):
     hoy = ahora().date()
-    if any((fecha_de(x) or ahora() - dt.timedelta(days=9)).date() == hoy for x in EST["yt"] if not x.get("pc")):
+    if not probar and any((fecha_de(x) or ahora() - dt.timedelta(days=9)).date() == hoy for x in EST["yt"] if not x.get("pc")):
         print("YouTube: lo de hoy ya está subido", flush=True)  # sin commit
         return
     trabajo, cogidos = [], []
@@ -446,13 +474,14 @@ def paso_yt(probar=False):
         trabajo += [(c, dt.datetime.combine(dia, dt.time(h), tzinfo=TZ)) for c, h in zip(lista, libres)]
     if probar:
         for c, cuando in trabajo:
-            print(f"YouTube {cuando:%d/%m %H:%M} · {c['archivo']}")
+            print(f"YouTube {cuando:%d/%m %H:%M} · {c['archivo']} → «{titulo_gancho(c)[0]}»")
         return
     tok = yt_acceso()
     for c, cuando in trabajo:
         try:
-            vid = yt_subir(tok, c["archivo"], c["yt_titulo"], con_fecha_y_tags(c["yt_desc"], cuando.timestamp()), cuando)
-            EST["yt"].append({"archivo": c["archivo"], "trozo": trozo_de(c["archivo"]), "id": vid,
+            titulo, tipo_t = titulo_gancho(c)
+            vid = yt_subir(tok, c["archivo"], titulo, con_fecha_y_tags(c["yt_desc"], cuando.timestamp()), cuando)
+            EST["yt"].append({"archivo": c["archivo"], "trozo": trozo_de(c["archivo"]), "id": vid, "titulo": tipo_t,
                               "fecha": ahora().isoformat(timespec="seconds"), "publica": cuando.isoformat(timespec="minutes")})
             log(f"YouTube: subido {c['archivo']} · sale a las {cuando:%d/%m %H:%M}")
         except Exception as e:  # noqa: BLE001
