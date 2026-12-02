@@ -507,6 +507,9 @@ if __name__ == "__main__":
         print("Instagram, ahora tocaría →", que_toca_ig())
         paso_yt(probar=True)
         paso_aprender(forzar=True)  # prueba la lectura de visitas (no se guarda)
+        ult = [x for x in EST["ig"] if x.get("id") and x["tipo"] != "historia"][-1:]
+        if ult:
+            print("Visitas del último Reel:", ult[0]["archivo"], ig_metricas(ult[0]["id"]))
         sys.exit(0)  # no guarda nada
     else:
         print("Instagram →", que_toca_ig())
