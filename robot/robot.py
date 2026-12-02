@@ -776,12 +776,11 @@ def texto_resumen_semana(guardar_hist=False):
     # canción que más tira (media de visitas relativa a la media de su red)
     por_c = {}
     for red in ("IG", "YT"):
-        f = [r for r in filas if r[0] == red]
+        f = [r for r in filas if r[0] == red and r[1][:3].isdigit()]  # solo trozos de canciones (sin la maqueta)
         media = (sum(r[2] for r in f) / len(f)) if f else 0
         for r in f:
-            c = cancion_de(r[1])
-            if media and r[1][:3].isdigit():
-                por_c.setdefault(c, []).append(r[2] / media)
+            if media:
+                por_c.setdefault(cancion_de(r[1]), []).append(r[2] / media)
     por_c = {c: sum(v) / len(v) for c, v in por_c.items() if len(v) >= 2}
     if por_c:
         top = sorted(por_c.items(), key=lambda kv: -kv[1])
