@@ -46,6 +46,8 @@ jobs:
           while [ $(( $(date +%s) - INICIO )) -lt 19800 ]; do
             git pull --rebase -q || true
             H=$(date -u +%-H)
+            timeout 120 python robot/robot.py revision || true   # 3 dic: aviso previo de especiales + «no» por ntfy
+            guardar || true
             # YouTube: una vez al día a partir de las 4:00 de Madrid (cuota de YouTube ya renovada)
             if [ "$H" -ge 3 ] && [ "$H" -le 8 ]; then
               timeout 900 python robot/robot.py aprender || true   # una vez al día: lee visitas y ajusta qué sale antes
@@ -53,8 +55,6 @@ jobs:
               timeout 1500 python robot/robot.py yt || true
               guardar || true
             fi
-            timeout 120 python robot/robot.py revision || true   # 3 dic: aviso previo de especiales + «no» por ntfy
-            guardar || true
             timeout 1500 python robot/robot.py ig || true
             guardar || true
             timeout 600 python robot/robot.py comentarios || true   # contesta con calma los comentarios de los reels
