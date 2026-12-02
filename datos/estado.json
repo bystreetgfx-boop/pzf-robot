@@ -857,6 +857,12 @@
    "tipo": "trial",
    "fecha": "2026-12-02T17:35:00+01:00",
    "id": "17979933951005966"
+  },
+  {
+   "archivo": "maqueta_2026-12-02_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-02T20:36:01+01:00",
+   "id": "18139724902680297"
   }
  ],
  "yt": [
@@ -1463,6 +1469,10 @@
   "2026-12-02 15:02 Instagram: publicando trial · 023_1_UKnowButWax_01m16s_ed_cita.mp4",
   "2026-12-02 15:03 Instagram: ¡publicado! trial · 023_1_UKnowButWax_01m16s_ed_cita.mp4",
   "2026-12-02 17:33 Instagram: publicando trial · 118_4_ThatBitchReallyMadeMeSpiritual_07m53s_ed_mosaico.mp4",
-  "2026-12-02 17:35 Instagram: ¡publicado! trial · 118_4_ThatBitchReallyMadeMeSpiritual_07m53s_ed_mosaico.mp4"
- ]
+  "2026-12-02 17:35 Instagram: ¡publicado! trial · 118_4_ThatBitchReallyMadeMeSpiritual_07m53s_ed_mosaico.mp4",
+  "2026-12-02 20:35 Instagram: publicando normal · maqueta_2026-12-02_cuenta.mp4",
+  "2026-12-02 20:36 Instagram: ¡publicado! normal · maqueta_2026-12-02_cuenta.mp4",
+  "2026-12-02 20:36 Facebook: sin publicar (sin permiso de página: el token no ve la página (ve: []))"
+ ],
+ "aviso_fb": "2026-12-02"
 }
