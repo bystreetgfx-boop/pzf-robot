@@ -282,7 +282,7 @@ def que_toca_ig():
     hechos_ig = {x["archivo"] for x in EST["ig"]}
     for e in CAT.get("especiales", []):
         if e["dia"] <= hoy.isoformat() and hm >= e.get("hora_ig", "18:00") and e["archivo"] not in hechos_ig                 and EST["fallos"].get(e["archivo"], 0) < 2 and e["archivo"] not in EST.get("vetados", []):
-            return e["archivo"], "especial", con_fecha_y_tags(e["texto"], t.timestamp())
+            return e["archivo"], "especial", e["texto"]  # 3 dic (Pablo): los especiales salen con su texto tal cual
     canciones = {cancion_de(x["archivo"]) for x in hoy_reels if x["archivo"][:3].isdigit()}
     ultima = {cancion_de(ig_pubs()[-1]["archivo"])} if ig_pubs() else set()
     if hm >= HORA_NORMAL and not any(x["tipo"] == "normal" for x in hoy_reels):
@@ -492,7 +492,8 @@ def paso_yt(probar=False):
     for c, cuando in trabajo:
         try:
             titulo, tipo_t = titulo_gancho(c)
-            vid = yt_subir(tok, c["archivo"], titulo, con_fecha_y_tags(c["yt_desc"], cuando.timestamp()), cuando)
+            desc = c["yt_desc"] if c.get("cancion") == "especial" else con_fecha_y_tags(c["yt_desc"], cuando.timestamp())
+            vid = yt_subir(tok, c["archivo"], titulo, desc, cuando)
             EST["yt"].append({"archivo": c["archivo"], "trozo": trozo_de(c["archivo"]), "id": vid, "titulo": tipo_t,
                               "fecha": ahora().isoformat(timespec="seconds"), "publica": cuando.isoformat(timespec="minutes")})
             log(f"YouTube: subido {c['archivo']} · sale a las {cuando:%d/%m %H:%M}")
@@ -950,9 +951,8 @@ def paso_revision(probar=False):
         urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"),
                                                       method="POST", headers=cab), timeout=30)
         # 3 dic: la descripción de Instagram, sola en otro mensaje (con el vídeo adjunto el móvil la escondía)
-        pub = dt.datetime.combine(dt.date.fromisoformat(e["dia"]), dt.time(*map(int, e.get("hora_ig", "18:00").split(":"))), tzinfo=TZ)
         urllib.request.urlopen(urllib.request.Request(
-            f"https://ntfy.sh/{tema}", data=con_fecha_y_tags(e["texto"], pub.timestamp()).encode("utf-8"), method="POST",
+            f"https://ntfy.sh/{tema}", data=e["texto"].encode("utf-8"), method="POST",
             headers={"Tags": "robot,memo", "Title": "Descripcion de Instagram (mantener pulsado para copiar)"}), timeout=30)
         av[a] = int(time.time())
         log(f"revisión: aviso mandado para {a}")
