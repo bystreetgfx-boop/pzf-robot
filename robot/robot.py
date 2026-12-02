@@ -107,8 +107,8 @@ def con_fecha_y_tags(texto, semilla):
 
 
 # ───────────────────────── Instagram ─────────────────────────
-def ig(metodo, ruta, **datos):
-    tok = os.environ["IG_TOKEN"]
+def ig(metodo, ruta, _tok=None, **datos):
+    tok = _tok or os.environ["IG_TOKEN"]
     url = GRAPH + ruta
     if metodo == "GET":
         req = urllib.request.Request(url + "?" + urllib.parse.urlencode({**datos, "access_token": tok}))
@@ -161,6 +161,64 @@ def ig_publicar(archivo, tipo, texto):
     else:
         raise RuntimeError("Instagram tardó más de 10 min en procesarlo")
     return ig("POST", f"{yo}/media_publish", creation_id=cont).get("id")
+
+
+# ───────────────────────── Facebook: página Waxbabosa (2 dic 2026) ─────────────────────────
+# Cada reel que sale en Instagram se sube también como reel a la página de Facebook (no las historias).
+# Usa el mismo token (cuenta de PZF, sin restricciones) si tiene permiso de página: pages_show_list,
+# pages_read_engagement y pages_manage_posts. Página: FB_PAGE_ID o la que se llame «Waxbabosa». Si no hay permiso,
+# no hace nada (lo dice en el diario 1 vez al día). Un fallo en Facebook nunca afecta a Instagram.
+_FB = {}
+
+
+def fb_pagina():
+    if "p" in _FB:
+        return _FB["p"]
+    _FB["p"] = None
+    try:
+        cuentas = ig("GET", "me/accounts", fields="id,name,access_token").get("data", [])
+    except RuntimeError as e:
+        _FB["error"] = str(e)[:150]
+        return None
+    pid = os.environ.get("FB_PAGE_ID", "").strip()
+    for c in cuentas:
+        if (pid and c["id"] == pid) or (not pid and "waxbabosa" in c.get("name", "").lower()):
+            _FB["p"] = (c["id"], c["name"], c["access_token"])
+    if not _FB["p"]:
+        _FB["error"] = f"el token no ve la página (ve: {[c.get('name') for c in cuentas]})"
+    return _FB["p"]
+
+
+def fb_publicar(archivo, texto):
+    p = fb_pagina()
+    if not p:
+        raise RuntimeError("sin página")
+    pid, _, ptok = p
+    vid = ig("POST", f"{pid}/video_reels", ptok, upload_phase="start")["video_id"]
+    req = urllib.request.Request(f"https://rupload.facebook.com/video-upload/v25.0/{vid}", method="POST",
+                                 headers={"Authorization": f"OAuth {ptok}", "file_url": WEB + urllib.parse.quote(archivo)})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        if not json.loads(r.read().decode() or "{}").get("success"):
+            raise RuntimeError("Facebook no aceptó el vídeo")
+    ig("POST", f"{pid}/video_reels", ptok, upload_phase="finish", video_id=vid, video_state="PUBLISHED",
+       description=texto[:2200])
+    return vid
+
+
+def paso_fb(archivo, texto):
+    if not fb_pagina():
+        hoy = ahora().date().isoformat()
+        if EST.get("aviso_fb") != hoy:
+            EST["aviso_fb"] = hoy
+            log(f"Facebook: sin publicar (sin permiso de página: {_FB.get('error', '')})")
+        return
+    try:
+        vid = fb_publicar(archivo, texto)
+        EST.setdefault("fb", []).append({"archivo": archivo, "fecha": ahora().isoformat(timespec="seconds"), "id": vid})
+        EST["fb"] = EST["fb"][-300:]
+        log(f"Facebook: ¡publicado! reel · {archivo}")
+    except Exception as e:  # noqa: BLE001
+        log(f"Facebook: falló · {archivo}: {str(e)[:200]}")
 
 
 def ig_pubs(sin_historias=True):
@@ -249,6 +307,8 @@ def paso_ig(probar=False):
         mid = ig_publicar(archivo, tipo, texto)
         EST["ig"].append({"archivo": archivo, "tipo": tipo, "fecha": ahora().isoformat(timespec="seconds"), "id": mid})
         log(f"Instagram: ¡publicado! {tipo} · {archivo}")
+        if tipo != "historia":
+            paso_fb(archivo, texto)
     except Exception as e:  # noqa: BLE001
         msg = str(e)
         log(f"Instagram: falló {tipo} · {archivo}: {msg[:200]}")
@@ -655,6 +715,13 @@ if __name__ == "__main__":
                                      headers={"Authorization": f"Bearer {yt_acceso()}"})
         with urllib.request.urlopen(req, timeout=60) as r:
             print("YouTube OK, canal:", json.loads(r.read())["items"][0]["snippet"]["title"])
+        try:
+            permisos = [x["permission"] for x in ig("GET", "me/permissions").get("data", []) if x.get("status") == "granted"]
+            print("Permisos del token:", permisos)
+        except RuntimeError as e:
+            print("Permisos del token: no se pueden leer", str(e)[:150])
+        p = fb_pagina()
+        print("Facebook:", f"OK, página «{p[1]}»" if p else f"NO publica ({_FB.get('error', '')})")
         print("Instagram, ahora tocaría →", que_toca_ig())
         paso_yt(probar=True)
         paso_aprender(forzar=True)  # prueba la lectura de visitas (no se guarda)
