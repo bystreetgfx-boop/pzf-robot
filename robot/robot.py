@@ -176,15 +176,19 @@ def trials_del_dia():
 def elegir_ig(prohibidas, normal=False):
     pubs = ig_pubs()
     nombres = {x["archivo"] for x in pubs}
-    trozos = {trozo_de(x["archivo"]) for x in pubs}
+    trozos = {trozo_de(x["archivo"]) for x in pubs if not x.get("pc")}  # ya salidos en v4
+    del_pc = {trozo_de(x["archivo"]) for x in pubs if x.get("pc")}     # salidos en una versión vieja (v3/original)
     ult_pl = {plantilla_de(x["archivo"]) for x in pubs[-3:]} - {None}
     lista = [c for c in CAT["v4"] if (c["normal_ok"] or not normal) and cancion_de(c["archivo"]) not in prohibidas
              and EST["fallos"].get(c["archivo"], 0) < 2]
-    for pasada in (0, 1):
+    # 0: trozo nunca publicado + plantilla distinta · 1: trozo de versión vieja + plantilla distinta · 2: sin mirar plantilla
+    for pasada in (0, 1, 2):
         for c in lista:
             if c["archivo"] in nombres or c["trozo"] in trozos:
                 continue
-            if pasada == 0 and c["plantilla"] in ult_pl:
+            if pasada == 0 and c["trozo"] in del_pc:
+                continue
+            if pasada < 2 and c["plantilla"] in ult_pl:
                 continue
             return c
     # reciclar: lo publicado hace más de 21 días, el más antiguo primero
@@ -292,25 +296,48 @@ def yt_subir(tok, archivo, titulo, desc, cuando):
     return json.loads(cuerpo)["id"]
 
 
-def plan_yt():
-    hoy = ahora().date()
-    hechos = {x["archivo"] for x in EST["yt"]}
-    usados = {x.get("trozo") or trozo_de(x["archivo"]) for x in EST["yt"]}
+HORAS_YT = [11, 13, 14, 16, 17, 19, 20, 22]  # 8 Shorts publicados al día
+YT_SUBIR_DIA = 12  # 2 dic (Pablo: "que esté programado"): se SUBEN 12 al día (cupo probado en el PC) y se PUBLICAN 8 →
+#                    cada día se gana colchón: días ya programados en YouTube por si GitHub fallara un tiempo.
+YT_COLCHON_DIAS = 7  # como mucho 7 días programados por delante (más gastaría los vídeos demasiado rápido)
+
+
+def cuando_yt(x):
+    """Momento en que se publica (o se subió, si es de los viejos del PC)."""
+    try:
+        f = dt.datetime.fromisoformat(x["publica"])
+        return f if f.tzinfo else f.replace(tzinfo=TZ)
+    except (KeyError, ValueError):
+        return fecha_de(x)
+
+
+def plan_yt(dia, n, ya_en_dia, cogidos):
+    """n Shorts para publicar el día `dia`, variados respecto a lo que ya hay programado ese día."""
+    hechos = {x["archivo"] for x in EST["yt"]} | {c["archivo"] for c in cogidos}
+    # 2 dic: el trozo solo cuenta como usado si ya salió en v4 (lo del PC era otra versión: v3/original). Primero los nunca usados.
+    usados = {x.get("trozo") or trozo_de(x["archivo"]) for x in EST["yt"] if not x.get("pc")} | {c.get("trozo") for c in cogidos}
+    del_pc = {trozo_de(x["archivo"]) for x in EST["yt"] if x.get("pc")}
     lista = []
-    cuenta = CAT["cuenta"].get(hoy.isoformat())
+    cuenta = CAT["cuenta"].get(dia.isoformat())
     if cuenta and cuenta["archivo"] not in hechos:
         lista.append({"archivo": cuenta["archivo"], "yt_titulo": cuenta["yt_titulo"], "yt_desc": cuenta["texto"],
                       "cancion": "maqueta", "plantilla": None})
     nuevos = [c for c in CAT["v4"] if c["archivo"] not in hechos and c["trozo"] not in usados]
-    if len(nuevos) < YT_POR_DIA:  # reciclar lo de hace más de 21 días
-        viejos = sorted((x for x in EST["yt"] if fecha_de(x) and ahora() - fecha_de(x) > dt.timedelta(days=21)), key=fecha_de)
+    if len(nuevos) < n:  # reciclar lo que se publicó hace más de 14 días (respecto al día en que saldrá)
+        limite = dt.datetime.combine(dia, dt.time(0), tzinfo=TZ) - dt.timedelta(days=14)
+        viejos = sorted((x for x in EST["yt"] if cuando_yt(x) and cuando_yt(x) < limite), key=cuando_yt)
+        recientes = {x["archivo"] for x in EST["yt"] if cuando_yt(x) and cuando_yt(x) >= limite} | {c["archivo"] for c in cogidos}
         por_nombre = {c["archivo"]: c for c in CAT["v4"]}
-        nuevos += [por_nombre[x["archivo"]] for x in viejos if x["archivo"] in por_nombre]
-    random.Random(hoy.toordinal()).shuffle(nuevos)
+        nuevos += [por_nombre[x["archivo"]] for x in viejos if x["archivo"] in por_nombre and x["archivo"] not in recientes]
+    random.Random(dia.toordinal()).shuffle(nuevos)
+    nuevos.sort(key=lambda c: c["trozo"] in del_pc)  # primero los trozos que nunca han salido en YouTube
     cuenta_c, cuenta_p, ult_c, ult_p = {}, {}, None, None
+    for nombre in ya_en_dia:
+        cuenta_c[cancion_de(nombre)] = cuenta_c.get(cancion_de(nombre), 0) + 1
+        cuenta_p[plantilla_de(nombre)] = cuenta_p.get(plantilla_de(nombre), 0) + 1
     for tope in (2, 3, 99):
         for c in list(nuevos):
-            if len(lista) >= YT_POR_DIA:
+            if len(lista) >= n:
                 break
             can, pl = cancion_de(c["archivo"]), c.get("plantilla")
             if c in lista or cuenta_c.get(can, 0) >= tope or can == ult_c or (tope == 2 and (cuenta_p.get(pl, 0) >= 2 or pl == ult_p)):
@@ -319,7 +346,21 @@ def plan_yt():
             cuenta_c[can] = cuenta_c.get(can, 0) + 1
             cuenta_p[pl] = cuenta_p.get(pl, 0) + 1
             ult_c, ult_p = can, pl
-    return lista[:YT_POR_DIA]
+    return lista[:n]
+
+
+def huecos_yt():
+    """[(día, [horas libres])] desde hoy, hasta llenar YT_SUBIR_DIA huecos (máx. YT_COLCHON_DIAS días por delante)."""
+    ocupados = {cuando_yt(x).strftime("%Y-%m-%d %H") for x in EST["yt"] if not x.get("pc") and cuando_yt(x)}
+    res, total, dia = [], 0, ahora().date()
+    while total < YT_SUBIR_DIA and dia <= ahora().date() + dt.timedelta(days=YT_COLCHON_DIAS):
+        libres = [h for h in HORAS_YT if f"{dia} {h:02d}" not in ocupados
+                  and dt.datetime.combine(dia, dt.time(h), tzinfo=TZ) > ahora() + dt.timedelta(minutes=30)][:YT_SUBIR_DIA - total]
+        if libres:
+            res.append((dia, libres))
+            total += len(libres)
+        dia += dt.timedelta(days=1)
+    return res
 
 
 def paso_yt(probar=False):
@@ -327,17 +368,18 @@ def paso_yt(probar=False):
     if any((fecha_de(x) or ahora() - dt.timedelta(days=9)).date() == hoy for x in EST["yt"] if not x.get("pc")):
         log("YouTube: lo de hoy ya está subido")
         return
-    lista = plan_yt()
-    horas = [11 + round(k * 11 / max(1, len(lista) - 1)) for k in range(len(lista))] if len(lista) > 1 else [19]
+    trabajo, cogidos = [], []
+    for dia, libres in huecos_yt():
+        ya = [x["archivo"] for x in EST["yt"] if cuando_yt(x) and cuando_yt(x).date() == dia and not x.get("pc")]
+        lista = plan_yt(dia, len(libres), ya, cogidos)
+        cogidos += lista
+        trabajo += [(c, dt.datetime.combine(dia, dt.time(h), tzinfo=TZ)) for c, h in zip(lista, libres)]
     if probar:
-        for c, h in zip(lista, horas):
-            print(f"YouTube {h:02d}:00 · {c['archivo']}")
+        for c, cuando in trabajo:
+            print(f"YouTube {cuando:%d/%m %H:%M} · {c['archivo']}")
         return
     tok = yt_acceso()
-    for c, h in zip(lista, horas):
-        cuando = dt.datetime.combine(hoy, dt.time(h), tzinfo=TZ)
-        if cuando < ahora() + dt.timedelta(minutes=30):
-            cuando += dt.timedelta(days=1)
+    for c, cuando in trabajo:
         try:
             vid = yt_subir(tok, c["archivo"], c["yt_titulo"], con_fecha_y_tags(c["yt_desc"], cuando.timestamp()), cuando)
             EST["yt"].append({"archivo": c["archivo"], "trozo": trozo_de(c["archivo"]), "id": vid,
