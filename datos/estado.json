@@ -881,6 +881,12 @@
    "tipo": "trial",
    "fecha": "2026-12-03T15:41:07+01:00",
    "id": "18389730598237555"
+  },
+  {
+   "archivo": "166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-03T17:12:34+01:00",
+   "id": "17916839922490214"
   }
  ],
  "yt": [
@@ -1527,7 +1533,10 @@
   "2026-12-03 14:10 Facebook: ¡publicado! reel · waxbabosa_gilberto_1_estribillo.mp4",
   "2026-12-03 15:40 Instagram: publicando trial · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
   "2026-12-03 15:41 Instagram: ¡publicado! trial · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
-  "2026-12-03 15:41 Facebook: ¡publicado! reel · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4"
+  "2026-12-03 15:41 Facebook: ¡publicado! reel · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
+  "2026-12-03 17:11 Instagram: publicando trial · 166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4",
+  "2026-12-03 17:12 Instagram: ¡publicado! trial · 166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4",
+  "2026-12-03 17:12 Facebook: ¡publicado! reel · 166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -1561,6 +1570,11 @@
    "archivo": "123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
    "fecha": "2026-12-03T15:41:22+01:00",
    "id": "1468035338144296"
+  },
+  {
+   "archivo": "166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4",
+   "fecha": "2026-12-03T17:12:45+01:00",
+   "id": "1513771164226611"
   }
  ]
 }
