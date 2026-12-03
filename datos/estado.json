@@ -875,6 +875,12 @@
    "tipo": "especial",
    "fecha": "2026-12-03T14:09:51+01:00",
    "id": "18023176277739010"
+  },
+  {
+   "archivo": "123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-03T15:41:07+01:00",
+   "id": "18389730598237555"
   }
  ],
  "yt": [
@@ -1518,7 +1524,10 @@
   "2026-12-03 13:09 Instagram: ¡publicado! historia · maqueta_2026-12-03_cuenta.mp4",
   "2026-12-03 14:09 Instagram: publicando especial · waxbabosa_gilberto_1_estribillo.mp4",
   "2026-12-03 14:09 Instagram: ¡publicado! especial · waxbabosa_gilberto_1_estribillo.mp4",
-  "2026-12-03 14:10 Facebook: ¡publicado! reel · waxbabosa_gilberto_1_estribillo.mp4"
+  "2026-12-03 14:10 Facebook: ¡publicado! reel · waxbabosa_gilberto_1_estribillo.mp4",
+  "2026-12-03 15:40 Instagram: publicando trial · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
+  "2026-12-03 15:41 Instagram: ¡publicado! trial · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
+  "2026-12-03 15:41 Facebook: ¡publicado! reel · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -1547,6 +1556,11 @@
    "archivo": "waxbabosa_gilberto_1_estribillo.mp4",
    "fecha": "2026-12-03T14:10:07+01:00",
    "id": "2627236434462892"
+  },
+  {
+   "archivo": "123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
+   "fecha": "2026-12-03T15:41:22+01:00",
+   "id": "1468035338144296"
   }
  ]
 }
