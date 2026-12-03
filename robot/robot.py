@@ -29,6 +29,8 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[1]
 CAT = json.loads((RAIZ / "datos" / "catalogo.json").read_text(encoding="utf-8"))
+# 3 dic: un especial al que le falte un campo se ignora (si no, un KeyError pararía todo Instagram)
+CAT["especiales"] = [e for e in CAT.get("especiales", []) if all(k in e for k in ("archivo", "dia", "texto", "yt_titulo", "yt_desc"))]
 EST_P = RAIZ / "datos" / "estado.json"
 EST = json.loads(EST_P.read_text(encoding="utf-8"))
 TZ = ZoneInfo("Europe/Madrid")
@@ -427,8 +429,18 @@ def plan_yt(dia, n, ya_en_dia, cogidos):
         lista.append({"archivo": cuenta["archivo"], "yt_titulo": cuenta["yt_titulo"], "yt_desc": cuenta["texto"],
                       "cancion": "maqueta", "plantilla": None})
     for e in CAT.get("especiales", []):  # 2 dic: el especial de WAXBABOSA de ese día (o uno atrasado) va antes que los trozos
-        if e["dia"] <= dia.isoformat() and e["archivo"] not in hechos and len(lista) < n \
-                and e["archivo"] not in EST.get("vetados", []):
+        if e["archivo"] in hechos or e["archivo"] in EST.get("vetados", []) or e["dia"] > dia.isoformat():
+            continue
+        # 3 dic: a YouTube solo cuando Pablo ha tenido tiempo de vetarlo (8 h desde el aviso), salvo que ya sea su día.
+        # Mientras, su hueco de ese día se queda libre (n - 1) para subirlo en una pasada posterior.
+        aviso = EST.get("revision_avisado", {}).get(e["archivo"])
+        listo = (not os.environ.get("NTFY_TEMA") or e["dia"] <= ahora().date().isoformat()
+                 or (aviso is not None and time.time() - aviso >= 8 * 3600))
+        if not listo:
+            if e["dia"] == dia.isoformat():
+                n -= 1
+            continue
+        if len(lista) < n:
             lista.append({"archivo": e["archivo"], "yt_titulo": e["yt_titulo"], "yt_desc": e["yt_desc"], "cancion": "especial",
                           "plantilla": None, "trozo": e["archivo"]})
     nuevos = [c for c in CAT["v4"] if c["archivo"] not in hechos and c["trozo"] not in usados]
@@ -857,9 +869,12 @@ def paso_resumen(forzar=False):
     print(texto, flush=True)
     tema = os.environ.get("NTFY_TEMA")
     if tema:
-        urllib.request.urlopen(urllib.request.Request(
-            f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"), method="POST",
-            headers={"Tags": "robot,bar_chart", "Title": "Resumen semanal PZF"}), timeout=30)
+        try:
+            urllib.request.urlopen(urllib.request.Request(
+                f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"), method="POST",
+                headers={"Tags": "robot,bar_chart", "Title": "Resumen semanal PZF"}), timeout=30)
+        except Exception as ex:  # noqa: BLE001  (3 dic: se marca igual, para no repetir 40-80 llamadas cada 10 min)
+            log(f"resumen: no se pudo mandar: {str(ex)[:120]}")
     if not forzar:
         EST["resumen_semana"] = semana
 
@@ -886,35 +901,41 @@ def procesar_vetos(tema, msgs):
         txt = (m.get("message") or "").strip().lower()
         if m.get("title") or "robot" in (m.get("tags") or []):
             continue
-        es_no = bool(re.match(r"(no|nop|nope|nada|para|stop)\b", txt))
-        es_si = bool(re.match(r"(s[ií]|vale|ok|dale)\b", txt))
+        es_no = bool(re.fullmatch(r"(no|nop|stop|no publicar|no lo publiques)[.! ]*", txt))  # 3 dic: solo el mensaje entero
+        es_si = bool(re.fullmatch(r"(s[ií]|vale|ok|dale)[.! ]*", txt))
         if not (es_no or es_si):
             continue
+        tratados.add(m["id"])  # aunque ya no haya nada pendiente: no contestar con el estado general
         pend = [e for e in _pendientes_revision() if EST["revision_avisado"][e["archivo"]] <= m["time"]]
         if not pend:
             continue
-        tratados.add(m["id"])
         if any("robot" in (r.get("tags") or []) and r["time"] >= m["time"] for r in msgs[i + 1:]):
             if es_no:  # ya contestado antes, pero que el veto quede guardado igualmente
                 for e in pend:
                     if e["archivo"] not in EST.setdefault("vetados", []):
                         EST["vetados"].append(e["archivo"])
+                guardar()
             continue
         lineas = []
         for e in pend:
             nombre = e["yt_titulo"].replace("#shorts", "").strip()
             if es_no:
-                EST.setdefault("vetados", []).append(e["archivo"])
+                if e["archivo"] not in EST.setdefault("vetados", []):
+                    EST["vetados"].append(e["archivo"])
                 log(f"revisión: Pablo dijo NO a {e['archivo']}")
+                guardar()
                 yt = next((x for x in EST["yt"] if x["archivo"] == e["archivo"] and x.get("id")), None)
                 lineas.append(f"🛑 «{nombre}» NO sale en Instagram." + (
                     f"\n   OJO: en YouTube ya estaba programado. Bórralo tú: https://studio.youtube.com/video/{yt['id']}/edit"
                     if yt else " Tampoco en YouTube."))
             else:
                 lineas.append(f"✅ «{nombre}» sale a su hora ({e['dia'][8:10]}/{e['dia'][5:7]} {e.get('hora_ig', '18:00')}).")
-        urllib.request.urlopen(urllib.request.Request(
-            f"https://ntfy.sh/{tema}", data="\n".join(lineas).encode("utf-8"), method="POST",
-            headers={"Tags": "robot", "Title": "Revision"}), timeout=30)
+        try:
+            urllib.request.urlopen(urllib.request.Request(
+                f"https://ntfy.sh/{tema}", data="\n".join(lineas).encode("utf-8"), method="POST",
+                headers={"Tags": "robot", "Title": "Revision"}), timeout=30)
+        except Exception as ex:  # noqa: BLE001
+            log(f"revisión: no se pudo confirmar por ntfy: {str(ex)[:120]}")
     return tratados
 
 
@@ -928,7 +949,7 @@ def paso_revision(probar=False):
         a = e["archivo"]
         if a in av or a in hechos or a in EST.get("vetados", []):
             continue
-        if not (e["dia"] == hoy and t.strftime("%H:%M") < e.get("hora_ig", "18:00")
+        if not (e["dia"] == hoy and 9 <= t.hour and t.strftime("%H:%M") < e.get("hora_ig", "18:00")
                 or e["dia"] == manana and t.hour >= HORA_REVISION):
             continue
         nombre = e["yt_titulo"].replace("#shorts", "").strip()
@@ -937,25 +958,30 @@ def paso_revision(probar=False):
                  f"📸 Instagram {e.get('hora_ig', '18:00')} · ▶️ YouTube por la tarde\n\n"
                  f"Toca para ver el vídeo. Si NO quieres que salga, pulsa «NO publicar» o contesta «no». "
                  f"Si no dices nada, sale.")
+        u = WEB + urllib.parse.quote(a)  # 3 dic: tildes o espacios en el nombre no rompen la URL
         cab = {"Tags": "robot,eyes", "Title": "Revisar antes de publicar", "Priority": "high",
-               "Click": WEB + a, "Attach": WEB + "hojas/" + a.rsplit(".", 1)[0] + ".jpg",
+               "Click": u, "Attach": WEB + "hojas/" + urllib.parse.quote(a.rsplit(".", 1)[0]) + ".jpg",
                "Filename": "hoja.jpg"}
         if tema:
-            cab["Actions"] = (f"view, Ver video, {WEB + a}; "
+            cab["Actions"] = (f"view, Ver video, {u}; "
                               f"http, NO publicar, https://ntfy.sh/{tema}, method=POST, body=no, clear=true")
         if probar:
             print("Revisión: avisaría ahora →", texto.replace("\n", " | "))
             continue
         if not tema:
             continue
-        urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"),
-                                                      method="POST", headers=cab), timeout=30)
-        # 3 dic: la descripción de Instagram, sola en otro mensaje (con el vídeo adjunto el móvil la escondía)
-        urllib.request.urlopen(urllib.request.Request(
-            f"https://ntfy.sh/{tema}", data=e["texto"].encode("utf-8"), method="POST",
-            headers={"Tags": "robot,memo", "Title": "Descripcion de Instagram (mantener pulsado para copiar)"}), timeout=30)
-        av[a] = int(time.time())
-        log(f"revisión: aviso mandado para {a}")
+        av[a] = int(time.time())  # 3 dic: se apunta ANTES de mandar: si ntfy falla a medias no se repite cada 10 min
+        guardar()
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"),
+                                                          method="POST", headers=cab), timeout=30)
+            # la descripción de Instagram, sola en otro mensaje (con el vídeo adjunto el móvil la escondía)
+            urllib.request.urlopen(urllib.request.Request(
+                f"https://ntfy.sh/{tema}", data=e["texto"].encode("utf-8"), method="POST",
+                headers={"Tags": "robot,memo", "Title": "Descripcion de Instagram (mantener pulsado para copiar)"}), timeout=30)
+            log(f"revisión: aviso mandado para {a}")
+        except Exception as ex:  # noqa: BLE001
+            log(f"revisión: falló el aviso de {a}: {str(ex)[:120]}")
     if tema and not probar and _pendientes_revision():
         try:
             procesar_vetos(tema, ntfy_mensajes(tema, desde="24h"))
