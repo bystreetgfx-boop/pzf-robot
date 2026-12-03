@@ -887,6 +887,12 @@
    "tipo": "trial",
    "fecha": "2026-12-03T17:12:34+01:00",
    "id": "17916839922490214"
+  },
+  {
+   "archivo": "011_1_UKnowButWax_00m31s_ed_cita.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-03T18:44:34+01:00",
+   "id": "18141062431652754"
   }
  ],
  "yt": [
@@ -1536,7 +1542,10 @@
   "2026-12-03 15:41 Facebook: ¡publicado! reel · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
   "2026-12-03 17:11 Instagram: publicando trial · 166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4",
   "2026-12-03 17:12 Instagram: ¡publicado! trial · 166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4",
-  "2026-12-03 17:12 Facebook: ¡publicado! reel · 166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4"
+  "2026-12-03 17:12 Facebook: ¡publicado! reel · 166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4",
+  "2026-12-03 18:43 Instagram: publicando trial · 011_1_UKnowButWax_00m31s_ed_cita.mp4",
+  "2026-12-03 18:44 Instagram: ¡publicado! trial · 011_1_UKnowButWax_00m31s_ed_cita.mp4",
+  "2026-12-03 18:45 Facebook: ¡publicado! reel · 011_1_UKnowButWax_00m31s_ed_cita.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -1575,6 +1584,11 @@
    "archivo": "166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4",
    "fecha": "2026-12-03T17:12:45+01:00",
    "id": "1513771164226611"
+  },
+  {
+   "archivo": "011_1_UKnowButWax_00m31s_ed_cita.mp4",
+   "fecha": "2026-12-03T18:45:26+01:00",
+   "id": "1174787995244784"
   }
  ]
 }
