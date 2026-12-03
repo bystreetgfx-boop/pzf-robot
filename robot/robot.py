@@ -301,6 +301,12 @@ def que_toca_ig():
     n_trials = sum(1 for x in hoy_reels if x["tipo"] == "trial")
     horas = HORARIO[trials_del_dia()]
     if n_trials < len(horas) and hm >= horas[n_trials]:
+        # 3 dic (Pablo): especial a las 14:00 → ninguna prueba en los 90 min antes, para que no lo retrase el hueco mínimo
+        for e in CAT.get("especiales", []):
+            if e["dia"] == hoy.isoformat() and e["archivo"] not in hechos_ig and e["archivo"] not in EST.get("vetados", []):
+                sale = dt.datetime.combine(hoy, dt.time(*map(int, e.get("hora_ig", "18:00").split(":"))), tzinfo=TZ)
+                if t < sale and sale - t < dt.timedelta(minutes=HUECO_MIN):
+                    return None
         c = elegir_ig(canciones | ultima)
         return (c["archivo"], "trial", con_fecha_y_tags(c["texto_trial"], t.timestamp())) if c else None
     return None
@@ -447,7 +453,7 @@ def plan_yt(dia, n, ya_en_dia, cogidos):
                 n -= 1
             continue
         if len(lista) < n:
-            lista.append({"archivo": e["archivo"], "yt_titulo": e["yt_titulo"], "yt_desc": e["yt_desc"], "cancion": "especial",
+            lista.insert(0, {"archivo": e["archivo"], "yt_titulo": e["yt_titulo"], "yt_desc": e["yt_desc"], "cancion": "especial",
                           "plantilla": None, "trozo": e["archivo"]})
     nuevos = [c for c in CAT["v4"] if c["archivo"] not in hechos and c["trozo"] not in usados]
     if len(nuevos) < n:  # reciclar lo que se publicó hace más de 14 días (respecto al día en que saldrá)
