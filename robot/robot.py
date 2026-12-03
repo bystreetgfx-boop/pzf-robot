@@ -92,8 +92,10 @@ def trozo_de(nombre):
 
 
 def linea_fecha(hoy):
-    return ("📅 La maqueta sale el 24 de diciembre." if hoy < SALE else "📅 La maqueta sale HOY." if hoy == SALE
-            else "📅 La maqueta ya está fuera.")
+    enlace = CAT.get("enlace_maqueta")  # 3 dic: Pablo lo pone en catalogo.json cuando la maqueta esté subida
+    if hoy < SALE:
+        return "📅 La maqueta sale el 24 de diciembre."
+    return ("📅 La maqueta sale HOY." if hoy == SALE else "📅 La maqueta ya está fuera.") + (f" 🔗 {enlace}" if enlace else "")
 
 
 def con_fecha_y_tags(texto, semilla):
@@ -888,7 +890,7 @@ def paso_resumen(forzar=False):
         try:
             urllib.request.urlopen(urllib.request.Request(
                 f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"), method="POST",
-                headers={"Tags": "robot,bar_chart", "Title": "Resumen semanal PZF"}), timeout=30)
+                headers={"Tags": "robot,bar_chart", "Title": "Resumen semanal PZF", "Priority": "low"}), timeout=30)
         except Exception as ex:  # noqa: BLE001  (3 dic: se marca igual, para no repetir 40-80 llamadas cada 10 min)
             log(f"resumen: no se pudo mandar: {str(ex)[:120]}")
     if not forzar:
@@ -1039,6 +1041,8 @@ def texto_parte():
         lineas.append(f"⭐ Próximo especial: «{e['yt_titulo'].replace('#shorts', '').strip()}» el "
                       f"{e['dia'][8:10]}/{e['dia'][5:7]} a las {e.get('hora_ig', '18:00')}")
     malos = [l for l in EST.get("diario", [])[-80:] if ("falló" in l or "frenado" in l) and l[:10] >= ayer.isoformat()]
+    if not CAT.get("enlace_maqueta") and t.date() >= SALE - dt.timedelta(days=4):  # 3 dic: plan del 24
+        lineas.append("🔗 Falta el enlace de la maqueta: pásaselo a Claude y lo meto en todos los textos.")
     lineas.append(f"⚠️ {len(malos)} fallos desde ayer · último: {malos[-1][17:120]}" if malos else "✅ Sin fallos desde ayer")
     lineas += ["", "☢️ COTA −40"]
     try:
@@ -1077,7 +1081,7 @@ def paso_parte(forzar=False):
     if tema:
         try:
             urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"), method="POST",
-                                   headers={"Tags": "robot,sunny", "Title": "Parte diario"}), timeout=30)
+                                   headers={"Tags": "robot,sunny", "Title": "Parte diario", "Priority": "low"}), timeout=30)
         except Exception as e:  # noqa: BLE001
             log(f"parte: no se pudo mandar: {str(e)[:120]}")
 
