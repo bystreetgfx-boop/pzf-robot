@@ -1472,8 +1472,17 @@
   "2026-12-02 17:35 Instagram: ¡publicado! trial · 118_4_ThatBitchReallyMadeMeSpiritual_07m53s_ed_mosaico.mp4",
   "2026-12-02 20:35 Instagram: publicando normal · maqueta_2026-12-02_cuenta.mp4",
   "2026-12-02 20:36 Instagram: ¡publicado! normal · maqueta_2026-12-02_cuenta.mp4",
-  "2026-12-02 20:36 Facebook: sin publicar (sin permiso de página: el token no ve la página (ve: []))"
+  "2026-12-02 20:36 Facebook: sin publicar (sin permiso de página: el token no ve la página (ve: []))",
+  "2026-12-03 04:06 Aprender: 0 de Instagram y 0 de YouTube · canciones:  · plantillas: "
  ],
  "aviso_fb": "2026-12-02",
- "respuestas_dia": {}
+ "respuestas_dia": {},
+ "ig_token_caduca": "nunca",
+ "metricas": {},
+ "metricas_extra": {},
+ "notas": {
+  "cancion": {},
+  "plantilla": {}
+ },
+ "aprendido": "2026-12-03"
 }
