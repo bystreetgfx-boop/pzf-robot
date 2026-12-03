@@ -1449,6 +1449,30 @@
    "id": "MFlFBS30rvk",
    "fecha": "2026-12-02T06:41:07+01:00",
    "publica": "2026-12-02T22:00+01:00"
+  },
+  {
+   "archivo": "waxbabosa_gilberto_1_estribillo.mp4",
+   "trozo": "waxbabosa_gilberto_1_estribillo.mp4",
+   "id": "x7HmfC6RxuI",
+   "titulo": "especial",
+   "fecha": "2026-12-03T04:06:42+01:00",
+   "publica": "2026-12-03T14:00+01:00"
+  },
+  {
+   "archivo": "maqueta_2026-12-03_cuenta.mp4",
+   "trozo": "maqueta_2026-12-03_cuenta.mp4",
+   "id": "VMSF6EbjSyY",
+   "titulo": "cuenta",
+   "fecha": "2026-12-03T04:06:44+01:00",
+   "publica": "2026-12-03T20:00+01:00"
+  },
+  {
+   "archivo": "maqueta_2026-12-04_cuenta.mp4",
+   "trozo": "maqueta_2026-12-04_cuenta.mp4",
+   "id": "prt8NEtDg4U",
+   "titulo": "cuenta",
+   "fecha": "2026-12-03T04:06:47+01:00",
+   "publica": "2026-12-04T14:00+01:00"
   }
  ],
  "freno_hasta": null,
@@ -1473,7 +1497,10 @@
   "2026-12-02 20:35 Instagram: publicando normal · maqueta_2026-12-02_cuenta.mp4",
   "2026-12-02 20:36 Instagram: ¡publicado! normal · maqueta_2026-12-02_cuenta.mp4",
   "2026-12-02 20:36 Facebook: sin publicar (sin permiso de página: el token no ve la página (ve: []))",
-  "2026-12-03 04:06 Aprender: 0 de Instagram y 0 de YouTube · canciones:  · plantillas: "
+  "2026-12-03 04:06 Aprender: 0 de Instagram y 0 de YouTube · canciones:  · plantillas: ",
+  "2026-12-03 04:06 YouTube: subido waxbabosa_gilberto_1_estribillo.mp4 · sale a las 03/12 14:00",
+  "2026-12-03 04:06 YouTube: subido maqueta_2026-12-03_cuenta.mp4 · sale a las 03/12 20:00",
+  "2026-12-03 04:06 YouTube: subido maqueta_2026-12-04_cuenta.mp4 · sale a las 04/12 14:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
