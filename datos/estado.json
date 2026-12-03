@@ -1504,7 +1504,9 @@
   "2026-12-03 09:07 revisión: aviso mandado para waxbabosa_gilberto_1_estribillo.mp4"
  ],
  "aviso_fb": "2026-12-02",
- "respuestas_dia": {},
+ "respuestas_dia": {
+  "2026-12-03": 0
+ },
  "ig_token_caduca": "nunca",
  "metricas": {},
  "metricas_extra": {},
@@ -1515,5 +1517,9 @@
  "aprendido": "2026-12-03",
  "revision_avisado": {
   "waxbabosa_gilberto_1_estribillo.mp4": 1796285247
+ },
+ "comentarios_vistos": [],
+ "respuestas_hist": {
+  "2026-12-03": 0
  }
 }
