@@ -869,6 +869,12 @@
    "tipo": "historia",
    "fecha": "2026-12-03T13:09:00+01:00",
    "id": "18022148594974636"
+  },
+  {
+   "archivo": "waxbabosa_gilberto_1_estribillo.mp4",
+   "tipo": "especial",
+   "fecha": "2026-12-03T14:09:51+01:00",
+   "id": "18023176277739010"
   }
  ],
  "yt": [
@@ -1509,7 +1515,10 @@
   "2026-12-03 04:06 YouTube: subido maqueta_2026-12-04_cuenta.mp4 · sale a las 04/12 14:00",
   "2026-12-03 09:07 revisión: aviso mandado para waxbabosa_gilberto_1_estribillo.mp4",
   "2026-12-03 13:08 Instagram: publicando historia · maqueta_2026-12-03_cuenta.mp4",
-  "2026-12-03 13:09 Instagram: ¡publicado! historia · maqueta_2026-12-03_cuenta.mp4"
+  "2026-12-03 13:09 Instagram: ¡publicado! historia · maqueta_2026-12-03_cuenta.mp4",
+  "2026-12-03 14:09 Instagram: publicando especial · waxbabosa_gilberto_1_estribillo.mp4",
+  "2026-12-03 14:09 Instagram: ¡publicado! especial · waxbabosa_gilberto_1_estribillo.mp4",
+  "2026-12-03 14:10 Facebook: ¡publicado! reel · waxbabosa_gilberto_1_estribillo.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -1530,5 +1539,12 @@
  "respuestas_hist": {
   "2026-12-03": 0
  },
- "parte": "2026-12-03"
+ "parte": "2026-12-03",
+ "fb": [
+  {
+   "archivo": "waxbabosa_gilberto_1_estribillo.mp4",
+   "fecha": "2026-12-03T14:10:07+01:00",
+   "id": "2627236434462892"
+  }
+ ]
 }
