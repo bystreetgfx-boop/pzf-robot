@@ -614,24 +614,28 @@ def paso_aprender(forzar=False):
     if not forzar:
         vigilar_token_ig()
     t, met = ahora(), EST.setdefault("metricas", {})
+    extra = EST.setdefault("metricas_extra", {})  # 3 dic: maqueta y especiales (para el analista; no cuentan en las notas)
     edad_ok = lambda f: f and dt.timedelta(days=1) < t - f < dt.timedelta(days=45)  # noqa: E731
     n_ig = n_yt = 0
     for x in EST["ig"]:
-        if x.get("pc") or not x.get("id") or x["tipo"] == "historia" or not x["archivo"][:3].isdigit() or not edad_ok(fecha_de(x)):
+        if x.get("pc") or not x.get("id") or x["tipo"] == "historia" or not edad_ok(fecha_de(x)):
             continue
-        if (f"ig_{x['id']}" in met and t - fecha_de(x) > dt.timedelta(days=10)) or n_ig >= 100:
+        dest = met if x["archivo"][:3].isdigit() else extra
+        if (f"ig_{x['id']}" in dest and t - fecha_de(x) > dt.timedelta(days=10)) or n_ig >= 100:
             continue  # pasados 10 días las visitas ya casi no cambian; y máx. 100 consultas al día (límite de Instagram)
         m = ig_metricas(x["id"])
         if m:
-            met[f"ig_{x['id']}"] = {**m, "archivo": x["archivo"]}
+            dest[f"ig_{x['id']}"] = {**m, "archivo": x["archivo"], "tipo": x["tipo"], "fecha": x.get("fecha", "")[:16]}
             n_ig += 1
-    yt = [x for x in EST["yt"] if not x.get("pc") and x.get("id") and x["archivo"][:3].isdigit() and edad_ok(cuando_yt(x))]
+    yt = [x for x in EST["yt"] if not x.get("pc") and x.get("id") and edad_ok(cuando_yt(x))]
     if yt:
         try:
             st = yt_metricas(yt_acceso(), [x["id"] for x in yt])
             for x in yt:
                 if x["id"] in st:
-                    met[f"yt_{x['id']}"] = {**st[x["id"]], "archivo": x["archivo"]}
+                    dest = met if x["archivo"][:3].isdigit() else extra
+                    dest[f"yt_{x['id']}"] = {**st[x["id"]], "archivo": x["archivo"], "titulo": x.get("titulo", ""),
+                                             "publica": x.get("publica", "")}
                     n_yt += 1
         except Exception as e:  # noqa: BLE001
             print("Aprender: YouTube no dio datos:", str(e)[:200])
@@ -1044,6 +1048,12 @@ def texto_parte():
             lineas.append(f"🎬 Último: EP {h.get('ep')} el {f:%d/%m %H:%M}" + ("  ⚠️ hace más de un día" if viejo else ""))
     except Exception as e:  # noqa: BLE001
         lineas.append(f"⚠️ No pude leer COTA: {str(e)[:80]}")
+    # 3 dic: los lunes, el informe del analista semanal (tarea en la nube de Claude, lo deja en datos/ a las 8:00)
+    inf = RAIZ / "datos" / "informe_analista.md"
+    if inf.exists():
+        txt = inf.read_text(encoding="utf-8").strip()
+        if t.date().isoformat() in txt.split("\n", 1)[0]:
+            lineas += ["", "📊 ANALISTA DE LA SEMANA", txt.split("\n", 1)[-1].strip()[:2500]]
     lineas += ["", "Escribe «cómo va» o «semana» para más detalle."]
     return "\n".join(lineas)
 
