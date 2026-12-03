@@ -1545,11 +1545,12 @@
   "2026-12-03 17:12 Facebook: ¡publicado! reel · 166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4",
   "2026-12-03 18:43 Instagram: publicando trial · 011_1_UKnowButWax_00m31s_ed_cita.mp4",
   "2026-12-03 18:44 Instagram: ¡publicado! trial · 011_1_UKnowButWax_00m31s_ed_cita.mp4",
-  "2026-12-03 18:45 Facebook: ¡publicado! reel · 011_1_UKnowButWax_00m31s_ed_cita.mp4"
+  "2026-12-03 18:45 Facebook: ¡publicado! reel · 011_1_UKnowButWax_00m31s_ed_cita.mp4",
+  "2026-12-03 19:55 Comentario contestado: «❤️» → «💯🔥»"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
-  "2026-12-03": 0
+  "2026-12-03": 1
  },
  "ig_token_caduca": "nunca",
  "metricas": {},
@@ -1563,10 +1564,11 @@
   "waxbabosa_gilberto_1_estribillo.mp4": 1796285247
  },
  "comentarios_vistos": [
+  "17867678106694289",
   "18128805031908023"
  ],
  "respuestas_hist": {
-  "2026-12-03": 0
+  "2026-12-03": 1
  },
  "parte": "2026-12-03",
  "fb": [
@@ -1590,5 +1592,8 @@
    "fecha": "2026-12-03T18:45:26+01:00",
    "id": "1174787995244784"
   }
+ ],
+ "frases_usadas": [
+  "💯🔥"
  ]
 }
