@@ -23,6 +23,7 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       NTFY_TEMA: ${{ secrets.NTFY_TEMA }}
+      GH_TOKEN: ${{ github.token }}   # 3 dic: para leer las ejecuciones de COTA en el parte diario
     steps:
       - uses: actions/checkout@v7
         with:
@@ -58,6 +59,8 @@ jobs:
             timeout 1500 python robot/robot.py ig || true
             guardar || true
             timeout 600 python robot/robot.py comentarios || true   # contesta con calma los comentarios de los reels
+            guardar || true
+            timeout 120 python robot/robot.py parte || true   # 3 dic: parte diario a las 9:00 (robot + COTA)
             guardar || true
             timeout 300 python robot/robot.py resumen || true   # domingo desde las 20:00: resumen semanal al móvil
             guardar || true

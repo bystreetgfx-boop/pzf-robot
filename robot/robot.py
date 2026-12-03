@@ -213,6 +213,7 @@ def paso_fb(archivo, texto):
         if EST.get("aviso_fb") != hoy:
             EST["aviso_fb"] = hoy
             log(f"Facebook: sin publicar (sin permiso de página: {_FB.get('error', '')})")
+            avisar(f"Facebook (Waxbabosa): el token no ve la página, hoy no se publica en FB. {_FB.get('error', '')[:120]}")
         return
     try:
         vid = fb_publicar(archivo, texto)
@@ -221,6 +222,11 @@ def paso_fb(archivo, texto):
         log(f"Facebook: ¡publicado! reel · {archivo}")
     except Exception as e:  # noqa: BLE001
         log(f"Facebook: falló · {archivo}: {str(e)[:200]}")
+        hoy = ahora().date().isoformat()  # 3 dic: si falla 2 veces el mismo día, aviso al móvil (una vez)
+        EST.setdefault("fb_fallos", {})[hoy] = EST.get("fb_fallos", {}).get(hoy, 0) + 1
+        EST["fb_fallos"] = {k: v for k, v in EST["fb_fallos"].items() if k >= hoy}
+        if EST["fb_fallos"][hoy] == 2:
+            avisar(f"Facebook (Waxbabosa): 2 fallos hoy al publicar. Último: {str(e)[:150]}")
 
 
 def ig_pubs(sin_historias=True):
@@ -989,6 +995,77 @@ def paso_revision(probar=False):
             print("revisión:", str(e)[:200], flush=True)
 
 
+# ───────────────────────── Parte diario (3 dic 2026) ─────────────────────────
+# A las 9:00 de Madrid, un solo mensaje con cómo va todo: robot (IG, YT, FB), especiales que vienen y COTA −40
+# (sus ejecuciones y el último episodio, leídos de GitHub). Pablo no tiene que preguntar nada.
+COTA_REPO = "bystreetgfx-boop/cota40-fabrica"
+
+
+def _gh_json(url):
+    cab = {"Accept": "application/vnd.github+json", "User-Agent": "robot-pzf"}
+    tok = os.environ.get("GH_TOKEN")
+    if tok:
+        cab["Authorization"] = f"Bearer {tok}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=cab), timeout=30) as r:
+        return json.loads(r.read())
+
+
+def texto_parte():
+    t = ahora()
+    ayer = (t - dt.timedelta(days=1)).date()
+    lineas = [f"☀️ Parte del {t:%d/%m} · {t:%H:%M}", "", "🎤 WAXBABOSA (robot)"]
+    ig_ayer = [x for x in EST["ig"] if fecha_de(x) and fecha_de(x).date() == ayer and not x.get("pc")]
+    reels = sum(1 for x in ig_ayer if x["tipo"] != "historia")
+    lineas.append(f"📸 Ayer: {reels} reels + {len(ig_ayer) - reels} historias en IG")
+    fb_ayer = sum(1 for x in EST.get("fb", []) if x.get("fecha", "")[:10] == ayer.isoformat())
+    lineas.append(f"📘 Ayer: {fb_ayer} en Facebook" + ("  ⚠️ sin publicar en FB" if reels and not fb_ayer else ""))
+    futuros = sorted(cuando_yt(x) for x in EST["yt"] if not x.get("pc") and cuando_yt(x) and cuando_yt(x) > t)
+    lineas.append(f"▶️ YouTube: {sum(1 for f in futuros if f.date() == t.date())} salen hoy · colchón hasta el "
+                  f"{futuros[-1]:%d/%m}" if futuros else "▶️ YouTube: ⚠️ nada programado")
+    hechos = {x["archivo"] for x in EST["ig"]}
+    prox = [e for e in CAT.get("especiales", []) if e["archivo"] not in hechos and e["archivo"] not in EST.get("vetados", [])]
+    if prox:
+        e = min(prox, key=lambda e: e["dia"])
+        lineas.append(f"⭐ Próximo especial: «{e['yt_titulo'].replace('#shorts', '').strip()}» el "
+                      f"{e['dia'][8:10]}/{e['dia'][5:7]} a las {e.get('hora_ig', '18:00')}")
+    malos = [l for l in EST.get("diario", [])[-80:] if ("falló" in l or "frenado" in l) and l[:10] >= ayer.isoformat()]
+    lineas.append(f"⚠️ {len(malos)} fallos desde ayer · último: {malos[-1][17:120]}" if malos else "✅ Sin fallos desde ayer")
+    lineas += ["", "☢️ COTA −40"]
+    try:
+        runs = _gh_json(f"https://api.github.com/repos/{COTA_REPO}/actions/runs?per_page=12").get("workflow_runs", [])
+        hechas = [r for r in runs if r.get("status") == "completed"]
+        rojas = [r for r in hechas if r.get("conclusion") not in ("success", "skipped", "cancelled")]
+        lineas.append(f"⚙️ Últimas {len(hechas)} ejecuciones: " + (f"⚠️ {len(rojas)} en rojo" if rojas else "todas bien"))
+        est = _gh_json(f"https://raw.githubusercontent.com/{COTA_REPO}/main/trabajo/piloto_estado.json")
+        h = (est.get("historial") or [{}])[-1]
+        if h:
+            f = dt.datetime.fromisoformat(h["fecha"]).replace(tzinfo=TZ)
+            viejo = t - f > dt.timedelta(hours=26)
+            lineas.append(f"🎬 Último: EP {h.get('ep')} el {f:%d/%m %H:%M}" + ("  ⚠️ hace más de un día" if viejo else ""))
+    except Exception as e:  # noqa: BLE001
+        lineas.append(f"⚠️ No pude leer COTA: {str(e)[:80]}")
+    lineas += ["", "Escribe «cómo va» o «semana» para más detalle."]
+    return "\n".join(lineas)
+
+
+def paso_parte(forzar=False):
+    t = ahora()
+    hoy = t.date().isoformat()
+    if not forzar and (t.hour < 9 or EST.get("parte") == hoy):
+        return
+    texto = texto_parte()
+    print(texto, flush=True)
+    tema = os.environ.get("NTFY_TEMA")
+    if not forzar:
+        EST["parte"] = hoy  # se marca antes de mandar: si ntfy falla no se repite cada 10 min
+    if tema:
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"), method="POST",
+                                   headers={"Tags": "robot,sunny", "Title": "Parte diario"}), timeout=30)
+        except Exception as e:  # noqa: BLE001
+            log(f"parte: no se pudo mandar: {str(e)[:120]}")
+
+
 # ───────────────────────── Chat de estado por ntfy (2 dic 2026) ─────────────────────────
 # Pablo escribe lo que sea en su canal de ntfy ("cómo va") y el robot le contesta con el estado real en segundos.
 # Lo hace en los 10 min de espera entre pasadas. No es Claude: es un resumen automático del estado.json.
@@ -1098,6 +1175,8 @@ if __name__ == "__main__":
         paso_revision(probar="--probar" in sys.argv)
         if "--probar" in sys.argv:
             sys.exit(0)
+    elif modo == "parte":  # 3 dic: parte diario a las 9:00 (--ya: ahora, sin marcarlo como mandado)
+        paso_parte(forzar="--ya" in sys.argv)
     elif modo == "aprender":
         paso_aprender(forzar="--forzar" in sys.argv)
     elif modo == "ig":
