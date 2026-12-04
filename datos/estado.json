@@ -1586,7 +1586,9 @@
   "2026-12-04 04:09 YouTube: subido maqueta_2026-12-05_cuenta.mp4 · sale a las 05/12 14:00"
  ],
  "aviso_fb": "2026-12-02",
- "respuestas_dia": {},
+ "respuestas_dia": {
+  "2026-12-04": 0
+ },
  "ig_token_caduca": "nunca",
  "metricas": {
   "ig_18293678302289674": {
@@ -1701,7 +1703,8 @@
   "18128805031908023"
  ],
  "respuestas_hist": {
-  "2026-12-03": 1
+  "2026-12-03": 1,
+  "2026-12-04": 0
  },
  "parte": "2026-12-03",
  "fb": [
