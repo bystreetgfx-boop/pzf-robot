@@ -935,6 +935,12 @@
    "tipo": "trial",
    "fecha": "2026-12-04T18:50:08+01:00",
    "id": "18031962479698822"
+  },
+  {
+   "archivo": "maqueta_2026-12-04_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-04T20:32:06+01:00",
+   "id": "18006588800796637"
   }
  ],
  "yt": [
@@ -1628,7 +1634,10 @@
   "2026-12-04 18:49 Instagram: publicando trial · 067_2_AunqueSeaUnRumor_04m13s_ed_negativo.mp4",
   "2026-12-04 18:50 Instagram: ¡publicado! trial · 067_2_AunqueSeaUnRumor_04m13s_ed_negativo.mp4",
   "2026-12-04 18:50 Facebook: ¡publicado! reel · 067_2_AunqueSeaUnRumor_04m13s_ed_negativo.mp4",
-  "2026-12-04 19:00 revisión: aviso mandado para waxbabosa_gilberto_2_estrofa1.mp4"
+  "2026-12-04 19:00 revisión: aviso mandado para waxbabosa_gilberto_2_estrofa1.mp4",
+  "2026-12-04 20:31 Instagram: publicando normal · maqueta_2026-12-04_cuenta.mp4",
+  "2026-12-04 20:32 Instagram: ¡publicado! normal · maqueta_2026-12-04_cuenta.mp4",
+  "2026-12-04 20:32 Facebook: ¡publicado! reel · maqueta_2026-12-04_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -1803,6 +1812,11 @@
    "archivo": "067_2_AunqueSeaUnRumor_04m13s_ed_negativo.mp4",
    "fecha": "2026-12-04T18:50:17+01:00",
    "id": "1840422803827436"
+  },
+  {
+   "archivo": "maqueta_2026-12-04_cuenta.mp4",
+   "fecha": "2026-12-04T20:32:14+01:00",
+   "id": "1154629106963936"
   }
  ],
  "frases_usadas": [
