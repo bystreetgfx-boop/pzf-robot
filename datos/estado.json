@@ -1515,6 +1515,22 @@
    "titulo": "cuenta",
    "fecha": "2026-12-03T04:06:47+01:00",
    "publica": "2026-12-04T14:00+01:00"
+  },
+  {
+   "archivo": "039_1_UKnowButWax_02m13s_ed_poster.mp4",
+   "trozo": "039",
+   "id": "5Y3Sg4t8DKg",
+   "titulo": "g4",
+   "fecha": "2026-12-04T04:09:25+01:00",
+   "publica": "2026-12-04T20:00+01:00"
+  },
+  {
+   "archivo": "maqueta_2026-12-05_cuenta.mp4",
+   "trozo": "maqueta_2026-12-05_cuenta.mp4",
+   "id": "8UwRZtnt_jU",
+   "titulo": "cuenta",
+   "fecha": "2026-12-04T04:09:27+01:00",
+   "publica": "2026-12-05T14:00+01:00"
   }
  ],
  "freno_hasta": null,
@@ -1565,7 +1581,9 @@
   "2026-12-03 21:47 Instagram: publicando normal · maqueta_2026-12-03_cuenta.mp4",
   "2026-12-03 21:48 Instagram: ¡publicado! normal · maqueta_2026-12-03_cuenta.mp4",
   "2026-12-03 21:48 Facebook: ¡publicado! reel · maqueta_2026-12-03_cuenta.mp4",
-  "2026-12-04 04:09 Aprender: 4 de Instagram y 8 de YouTube · canciones: uknowbutwa 1.80, secumplela 1.08, aunqueseca 0.94 · plantillas: poster 1.80, cita 1.02, negativo 0.94"
+  "2026-12-04 04:09 Aprender: 4 de Instagram y 8 de YouTube · canciones: uknowbutwa 1.80, secumplela 1.08, aunqueseca 0.94 · plantillas: poster 1.80, cita 1.02, negativo 0.94",
+  "2026-12-04 04:09 YouTube: subido 039_1_UKnowButWax_02m13s_ed_poster.mp4 · sale a las 04/12 20:00",
+  "2026-12-04 04:09 YouTube: subido maqueta_2026-12-05_cuenta.mp4 · sale a las 05/12 14:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
