@@ -911,6 +911,12 @@
    "tipo": "historia",
    "fecha": "2026-12-04T13:03:30+01:00",
    "id": "18206774032334937"
+  },
+  {
+   "archivo": "039_1_UKnowButWax_02m13s_ed_poster.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-04T14:14:50+01:00",
+   "id": "17916612630594314"
   }
  ],
  "yt": [
@@ -1591,7 +1597,10 @@
   "2026-12-04 04:09 YouTube: subido 039_1_UKnowButWax_02m13s_ed_poster.mp4 · sale a las 04/12 20:00",
   "2026-12-04 04:09 YouTube: subido maqueta_2026-12-05_cuenta.mp4 · sale a las 05/12 14:00",
   "2026-12-04 13:01 Instagram: publicando historia · maqueta_2026-12-04_cuenta.mp4",
-  "2026-12-04 13:03 Instagram: ¡publicado! historia · maqueta_2026-12-04_cuenta.mp4"
+  "2026-12-04 13:03 Instagram: ¡publicado! historia · maqueta_2026-12-04_cuenta.mp4",
+  "2026-12-04 14:14 Instagram: publicando trial · 039_1_UKnowButWax_02m13s_ed_poster.mp4",
+  "2026-12-04 14:14 Instagram: ¡publicado! trial · 039_1_UKnowButWax_02m13s_ed_poster.mp4",
+  "2026-12-04 14:15 Facebook: ¡publicado! reel · 039_1_UKnowButWax_02m13s_ed_poster.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -1745,6 +1754,11 @@
    "archivo": "maqueta_2026-12-03_cuenta.mp4",
    "fecha": "2026-12-03T21:48:15+01:00",
    "id": "1216799047396010"
+  },
+  {
+   "archivo": "039_1_UKnowButWax_02m13s_ed_poster.mp4",
+   "fecha": "2026-12-04T14:15:00+01:00",
+   "id": "1509282621350971"
   }
  ],
  "frases_usadas": [
