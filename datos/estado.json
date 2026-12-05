@@ -965,6 +965,12 @@
    "tipo": "trial",
    "fecha": "2026-12-05T15:52:35+01:00",
    "id": "18124199213056266"
+  },
+  {
+   "archivo": "161_6_DeTuMaldadVoyASacarDinero_10m36s_ed_cita.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-05T17:24:18+01:00",
+   "id": "18124265915058208"
   }
  ],
  "yt": [
@@ -1700,7 +1706,10 @@
   "2026-12-05 14:21 Facebook: ¡publicado! reel · waxbabosa_gilberto_2_estrofa1.mp4",
   "2026-12-05 15:51 Instagram: publicando trial · 079_3_SeCumpleLaProfecía_05m07s_ed_negativo.mp4",
   "2026-12-05 15:52 Instagram: ¡publicado! trial · 079_3_SeCumpleLaProfecía_05m07s_ed_negativo.mp4",
-  "2026-12-05 15:52 Facebook: ¡publicado! reel · 079_3_SeCumpleLaProfecía_05m07s_ed_negativo.mp4"
+  "2026-12-05 15:52 Facebook: ¡publicado! reel · 079_3_SeCumpleLaProfecía_05m07s_ed_negativo.mp4",
+  "2026-12-05 17:23 Instagram: publicando trial · 161_6_DeTuMaldadVoyASacarDinero_10m36s_ed_cita.mp4",
+  "2026-12-05 17:24 Instagram: ¡publicado! trial · 161_6_DeTuMaldadVoyASacarDinero_10m36s_ed_cita.mp4",
+  "2026-12-05 17:24 Facebook: ¡publicado! reel · 161_6_DeTuMaldadVoyASacarDinero_10m36s_ed_cita.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -1952,6 +1961,11 @@
    "archivo": "079_3_SeCumpleLaProfecía_05m07s_ed_negativo.mp4",
    "fecha": "2026-12-05T15:52:46+01:00",
    "id": "2557163671438685"
+  },
+  {
+   "archivo": "161_6_DeTuMaldadVoyASacarDinero_10m36s_ed_cita.mp4",
+   "fecha": "2026-12-05T17:24:30+01:00",
+   "id": "1161578013024955"
   }
  ],
  "frases_usadas": [
