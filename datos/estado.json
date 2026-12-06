@@ -1013,6 +1013,12 @@
    "tipo": "trial",
    "fecha": "2026-12-06T17:41:33+01:00",
    "id": "17909730093351737"
+  },
+  {
+   "archivo": "066_2_AunqueSeaUnRumor_04m12s_ed_ficha2.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-06T19:13:15+01:00",
+   "id": "18083891453734592"
   }
  ],
  "yt": [
@@ -1791,7 +1797,10 @@
   "2026-12-06 17:40 Instagram: publicando trial · 169_6_DeTuMaldadVoyASacarDinero_10m52s_ed_negativo.mp4",
   "2026-12-06 17:41 Instagram: ¡publicado! trial · 169_6_DeTuMaldadVoyASacarDinero_10m52s_ed_negativo.mp4",
   "2026-12-06 17:41 Facebook: ¡publicado! reel · 169_6_DeTuMaldadVoyASacarDinero_10m52s_ed_negativo.mp4",
-  "2026-12-06 19:02 revisión: aviso mandado para waxbabosa_gilberto_3_estrofa2.mp4"
+  "2026-12-06 19:02 revisión: aviso mandado para waxbabosa_gilberto_3_estrofa2.mp4",
+  "2026-12-06 19:12 Instagram: publicando trial · 066_2_AunqueSeaUnRumor_04m12s_ed_ficha2.mp4",
+  "2026-12-06 19:13 Instagram: ¡publicado! trial · 066_2_AunqueSeaUnRumor_04m12s_ed_ficha2.mp4",
+  "2026-12-06 19:13 Facebook: ¡publicado! reel · 066_2_AunqueSeaUnRumor_04m12s_ed_ficha2.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -2131,6 +2140,11 @@
    "archivo": "169_6_DeTuMaldadVoyASacarDinero_10m52s_ed_negativo.mp4",
    "fecha": "2026-12-06T17:41:43+01:00",
    "id": "1717958476627286"
+  },
+  {
+   "archivo": "066_2_AunqueSeaUnRumor_04m12s_ed_ficha2.mp4",
+   "fecha": "2026-12-06T19:13:26+01:00",
+   "id": "1157233070380342"
   }
  ],
  "frases_usadas": [
