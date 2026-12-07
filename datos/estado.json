@@ -1061,6 +1061,12 @@
    "tipo": "trial",
    "fecha": "2026-12-07T20:11:37+01:00",
    "id": "18085301417381432"
+  },
+  {
+   "archivo": "maqueta_2026-12-07_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-07T21:43:08+01:00",
+   "id": "17959333815037405"
   }
  ],
  "yt": [
@@ -1890,7 +1896,10 @@
   "2026-12-07 18:39 Facebook: ¡publicado! reel · 083_3_SeCumpleLaProfecía_05m21s_ed_cita.mp4",
   "2026-12-07 20:10 Instagram: publicando trial · 139_5_AunqueSeCaigaElCielo_09m18s_ed_negativo.mp4",
   "2026-12-07 20:11 Instagram: ¡publicado! trial · 139_5_AunqueSeCaigaElCielo_09m18s_ed_negativo.mp4",
-  "2026-12-07 20:11 Facebook: ¡publicado! reel · 139_5_AunqueSeCaigaElCielo_09m18s_ed_negativo.mp4"
+  "2026-12-07 20:11 Facebook: ¡publicado! reel · 139_5_AunqueSeCaigaElCielo_09m18s_ed_negativo.mp4",
+  "2026-12-07 21:42 Instagram: publicando normal · maqueta_2026-12-07_cuenta.mp4",
+  "2026-12-07 21:43 Instagram: ¡publicado! normal · maqueta_2026-12-07_cuenta.mp4",
+  "2026-12-07 21:43 Facebook: ¡publicado! reel · maqueta_2026-12-07_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -2322,6 +2331,11 @@
    "archivo": "139_5_AunqueSeCaigaElCielo_09m18s_ed_negativo.mp4",
    "fecha": "2026-12-07T20:11:49+01:00",
    "id": "1017684344743206"
+  },
+  {
+   "archivo": "maqueta_2026-12-07_cuenta.mp4",
+   "fecha": "2026-12-07T21:43:21+01:00",
+   "id": "1342914781265595"
   }
  ],
  "frases_usadas": [
