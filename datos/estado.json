@@ -1037,6 +1037,12 @@
    "tipo": "especial",
    "fecha": "2026-12-07T14:04:01+01:00",
    "id": "18100303583398128"
+  },
+  {
+   "archivo": "027_1_UKnowButWax_01m30s_ed_poster.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-07T15:35:48+01:00",
+   "id": "18217847551368320"
   }
  ],
  "yt": [
@@ -1854,7 +1860,10 @@
   "2026-12-07 13:01 Instagram: ¡publicado! historia · maqueta_2026-12-07_cuenta.mp4",
   "2026-12-07 14:02 Instagram: publicando especial · waxbabosa_gilberto_3_estrofa2.mp4",
   "2026-12-07 14:04 Instagram: ¡publicado! especial · waxbabosa_gilberto_3_estrofa2.mp4",
-  "2026-12-07 14:04 Facebook: ¡publicado! reel · waxbabosa_gilberto_3_estrofa2.mp4"
+  "2026-12-07 14:04 Facebook: ¡publicado! reel · waxbabosa_gilberto_3_estrofa2.mp4",
+  "2026-12-07 15:35 Instagram: publicando trial · 027_1_UKnowButWax_01m30s_ed_poster.mp4",
+  "2026-12-07 15:35 Instagram: ¡publicado! trial · 027_1_UKnowButWax_01m30s_ed_poster.mp4",
+  "2026-12-07 15:35 Facebook: ¡publicado! reel · 027_1_UKnowButWax_01m30s_ed_poster.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -2266,6 +2275,11 @@
    "archivo": "waxbabosa_gilberto_3_estrofa2.mp4",
    "fecha": "2026-12-07T14:04:15+01:00",
    "id": "1819497182661401"
+  },
+  {
+   "archivo": "027_1_UKnowButWax_01m30s_ed_poster.mp4",
+   "fecha": "2026-12-07T15:35:59+01:00",
+   "id": "1149186568006632"
   }
  ],
  "frases_usadas": [
