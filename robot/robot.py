@@ -30,7 +30,13 @@ from zoneinfo import ZoneInfo
 RAIZ = Path(__file__).resolve().parents[1]
 CAT = json.loads((RAIZ / "datos" / "catalogo.json").read_text(encoding="utf-8"))
 # 3 dic: un especial al que le falte un campo se ignora (si no, un KeyError pararía todo Instagram)
-CAT["especiales"] = [e for e in CAT.get("especiales", []) if all(k in e for k in ("archivo", "dia", "texto", "yt_titulo", "yt_desc"))]
+# 8 dic: «solo_ig»: true → solo Instagram (sin YouTube ni Facebook), no necesita yt_titulo ni yt_desc; «tipo_ig»: "trial" → Trial Reel
+CAT["especiales"] = [e for e in CAT.get("especiales", []) if all(k in e for k in ("archivo", "dia", "texto") + (() if e.get("solo_ig") else ("yt_titulo", "yt_desc")))]
+SOLO_IG = {e["archivo"] for e in CAT["especiales"] if e.get("solo_ig")}
+
+
+def nombre_esp(e):
+    return (e.get("yt_titulo") or e.get("nombre") or e["archivo"].rsplit(".", 1)[0]).replace("#shorts", "").strip()
 EST_P = RAIZ / "datos" / "estado.json"
 EST = json.loads(EST_P.read_text(encoding="utf-8"))
 TZ = ZoneInfo("Europe/Madrid")
@@ -292,7 +298,7 @@ def que_toca_ig():
     hechos_ig = {x["archivo"] for x in EST["ig"]}
     for e in CAT.get("especiales", []):
         if e["dia"] <= hoy.isoformat() and hm >= e.get("hora_ig", "18:00") and e["archivo"] not in hechos_ig                 and EST["fallos"].get(e["archivo"], 0) < 2 and e["archivo"] not in EST.get("vetados", []):
-            return e["archivo"], "especial", e["texto"]  # 3 dic (Pablo): los especiales salen con su texto tal cual
+            return e["archivo"], e.get("tipo_ig", "especial"), e["texto"]  # 3 dic (Pablo): los especiales salen con su texto tal cual
     canciones = {cancion_de(x["archivo"]) for x in hoy_reels if x["archivo"][:3].isdigit()}
     ultima = {cancion_de(ig_pubs()[-1]["archivo"])} if ig_pubs() else set()
     if hm >= HORA_NORMAL and not any(x["tipo"] == "normal" for x in hoy_reels):
@@ -328,7 +334,7 @@ def paso_ig(probar=False):
         mid = ig_publicar(archivo, tipo, texto)
         EST["ig"].append({"archivo": archivo, "tipo": tipo, "fecha": ahora().isoformat(timespec="seconds"), "id": mid})
         log(f"Instagram: ¡publicado! {tipo} · {archivo}")
-        if tipo != "historia":
+        if tipo != "historia" and archivo not in SOLO_IG:
             paso_fb(archivo, texto)
     except Exception as e:  # noqa: BLE001
         msg = str(e)
@@ -443,7 +449,7 @@ def plan_yt(dia, n, ya_en_dia, cogidos):
         lista.append({"archivo": cuenta["archivo"], "yt_titulo": cuenta["yt_titulo"], "yt_desc": cuenta["texto"],
                       "cancion": "maqueta", "plantilla": None})
     for e in CAT.get("especiales", []):  # 2 dic: el especial de WAXBABOSA de ese día (o uno atrasado) va antes que los trozos
-        if e["archivo"] in hechos or e["archivo"] in EST.get("vetados", []) or e["dia"] > dia.isoformat():
+        if e.get("solo_ig") or e["archivo"] in hechos or e["archivo"] in EST.get("vetados", []) or e["dia"] > dia.isoformat():
             continue
         # 3 dic: a YouTube solo cuando Pablo ha tenido tiempo de vetarlo (8 h desde el aviso), salvo que ya sea su día.
         # Mientras, su hueco de ese día se queda libre (n - 1) para subirlo en una pasada posterior.
@@ -936,7 +942,7 @@ def procesar_vetos(tema, msgs):
             continue
         lineas = []
         for e in pend:
-            nombre = e["yt_titulo"].replace("#shorts", "").strip()
+            nombre = nombre_esp(e)
             if es_no:
                 if e["archivo"] not in EST.setdefault("vetados", []):
                     EST["vetados"].append(e["archivo"])
@@ -945,7 +951,7 @@ def procesar_vetos(tema, msgs):
                 yt = next((x for x in EST["yt"] if x["archivo"] == e["archivo"] and x.get("id")), None)
                 lineas.append(f"🛑 «{nombre}» NO sale en Instagram." + (
                     f"\n   OJO: en YouTube ya estaba programado. Bórralo tú: https://studio.youtube.com/video/{yt['id']}/edit"
-                    if yt else " Tampoco en YouTube."))
+                    if yt else "" if e.get("solo_ig") else " Tampoco en YouTube."))
             else:
                 lineas.append(f"✅ «{nombre}» sale a su hora ({e['dia'][8:10]}/{e['dia'][5:7]} {e.get('hora_ig', '18:00')}).")
         try:
@@ -970,10 +976,11 @@ def paso_revision(probar=False):
         if not (e["dia"] == hoy and 9 <= t.hour and t.strftime("%H:%M") < e.get("hora_ig", "18:00")
                 or e["dia"] == manana and t.hour >= HORA_REVISION):
             continue
-        nombre = e["yt_titulo"].replace("#shorts", "").strip()
+        nombre = nombre_esp(e)
         cuando = "HOY" if e["dia"] == hoy else "MAÑANA"
         texto = (f"👀 {cuando} sale «{nombre}»\n"
-                 f"📸 Instagram {e.get('hora_ig', '18:00')} · ▶️ YouTube por la tarde\n\n"
+                 f"📸 Instagram {e.get('hora_ig', '18:00')}"
+                 + (" (solo Instagram, Trial Reel)" if e.get("solo_ig") else " · ▶️ YouTube por la tarde") + "\n\n"
                  f"Toca para ver el vídeo. Si NO quieres que salga, pulsa «NO publicar» o contesta «no». "
                  f"Si no dices nada, sale.")
         u = WEB + urllib.parse.quote(a)  # 3 dic: tildes o espacios en el nombre no rompen la URL
@@ -1038,7 +1045,7 @@ def texto_parte():
     prox = [e for e in CAT.get("especiales", []) if e["archivo"] not in hechos and e["archivo"] not in EST.get("vetados", [])]
     if prox:
         e = min(prox, key=lambda e: e["dia"])
-        lineas.append(f"⭐ Próximo especial: «{e['yt_titulo'].replace('#shorts', '').strip()}» el "
+        lineas.append(f"⭐ Próximo especial: «{nombre_esp(e)}» el "
                       f"{e['dia'][8:10]}/{e['dia'][5:7]} a las {e.get('hora_ig', '18:00')}")
     malos = [l for l in EST.get("diario", [])[-80:] if ("falló" in l or "frenado" in l) and l[:10] >= ayer.isoformat()]
     if not CAT.get("enlace_maqueta") and t.date() >= SALE - dt.timedelta(days=4):  # 3 dic: plan del 24
