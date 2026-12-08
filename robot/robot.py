@@ -1075,6 +1075,78 @@ def texto_parte():
     return "\n".join(lineas)
 
 
+def paso_vigia():
+    """8 dic 2026: vigilancia cruzada para que no se caiga nada sin que Pablo se entere.
+    COTA vigila a este robot (motor/vigia_robot.py) y este robot vigila a COTA y a las tareas en la nube de Claude:
+      1) COTA −40 lleva más de 4 h sin ninguna ejecución en GitHub → aviso (como mucho cada 6 h).
+      2) Guionista de COTA (nube, 14:30 UTC): de 17 a 20 UTC, si falta el guion de alguna rama del próximo episodio → aviso
+         (esa noche lo escribe Gemini; suele ser el límite semanal de Claude).
+      3) Analista WAXBABOSA (nube, lunes 7:00 UTC): lunes desde las 12:00 de Madrid sin informe de hoy → aviso.
+    Los avisos 2 y 3 salen como mucho una vez al día. Solo mira y avisa: no toca nada."""
+    t = ahora()
+    utc = dt.datetime.now(dt.timezone.utc)
+    vg = EST.setdefault("vigia", {})
+    hoy = t.date().isoformat()
+
+    def aviso(clave, titulo, texto, cada_h=None):
+        ult = vg.get(clave)
+        if ult and (ult == hoy if cada_h is None else
+                    t - dt.datetime.fromisoformat(ult) < dt.timedelta(hours=cada_h)):
+            return
+        vg[clave] = hoy if cada_h is None else t.isoformat(timespec="seconds")
+        log(f"vigía: {titulo}")
+        tema = os.environ.get("NTFY_TEMA")
+        if tema:
+            try:
+                urllib.request.urlopen(urllib.request.Request(
+                    f"https://ntfy.sh/{tema}", data=texto.encode("utf-8"), method="POST",
+                    headers={"Title": titulo, "Tags": "robot,rotating_light", "Priority": "high"}), timeout=30)
+            except Exception as e:  # noqa: BLE001
+                print("vigía: ntfy:", str(e)[:120], flush=True)
+
+    try:  # 1) COTA vivo
+        runs = _gh_json(f"https://api.github.com/repos/{COTA_REPO}/actions/runs?per_page=1").get("workflow_runs", [])
+        if runs:
+            ult = dt.datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00"))
+            horas = (utc - ult).total_seconds() / 3600
+            print(f"vigía: última ejecución de COTA hace {horas:.1f} h", flush=True)
+            if horas > 4:
+                aviso("cota_parado", "COTA -40 parado",
+                      f"🚨 COTA −40 lleva {int(horas)} h sin ejecutarse en GitHub.\n"
+                      "Arreglo: GitHub → cota40-fabrica → Actions → COTA-40 → Run workflow.", cada_h=6)
+    except Exception as e:  # noqa: BLE001
+        print("vigía cota:", str(e)[:150], flush=True)
+
+    if 17 <= utc.hour < 20 or "--todo" in sys.argv:  # 2) guionista en la nube
+        try:
+            raw = f"https://raw.githubusercontent.com/{COTA_REPO}/main"
+            h = (_gh_json(f"{raw}/trabajo/piloto_estado.json").get("historial") or [{}])[-1]
+            nodo = _gh_json(f"{raw}/guion/arbol.json").get("episodios", {}).get(h.get("guion"), {})
+            faltan = []
+            for gid in sorted(set((nodo.get("siguiente") or {}).values())):
+                try:
+                    _gh_json(f"{raw}/guion/{gid}.json")
+                except urllib.error.HTTPError as e:
+                    if e.code == 404:
+                        faltan.append(gid)
+            print(f"vigía: EP {h.get('ep')} ({h.get('guion')}) → faltan {faltan or 'ninguno'}", flush=True)
+            if faltan:
+                aviso("guionista", "Guionista COTA sin guion",
+                      f"✍️ Falta el guion de {', '.join(faltan)} para el EP {int(h.get('ep', 0)) + 1}. El guionista en la nube "
+                      "no lo ha dejado (¿límite semanal de Claude?). Esta noche lo escribe Gemini solo; no hace falta tocar nada.")
+        except Exception as e:  # noqa: BLE001
+            print("vigía guionista:", str(e)[:150], flush=True)
+
+    if (t.weekday() == 0 and t.hour >= 12) or "--todo" in sys.argv:  # 3) analista semanal en la nube
+        inf = RAIZ / "datos" / "informe_analista.md"
+        cab = inf.read_text(encoding="utf-8").split("\n", 1)[0] if inf.exists() else ""
+        print(f"vigía: informe analista → «{cab or 'no existe'}»", flush=True)
+        if t.weekday() == 0 and hoy not in cab:
+            aviso("analista", "Analista WAXBABOSA sin informe",
+                  "📊 El analista semanal (tarea en la nube de Claude, lunes 8:00) no ha dejado el informe de hoy.\n"
+                  "Suele ser el límite semanal de Claude. Desde el móvil: claude.ai/code/routines → «Run now».")
+
+
 def paso_parte(forzar=False):
     t = ahora()
     hoy = t.date().isoformat()
@@ -1202,6 +1274,8 @@ if __name__ == "__main__":
         paso_revision(probar="--probar" in sys.argv)
         if "--probar" in sys.argv:
             sys.exit(0)
+    elif modo == "vigia":  # 8 dic: vigila COTA, el guionista y el analista en la nube (solo avisa; --todo: mira todo ya)
+        paso_vigia()
     elif modo == "parte":  # 3 dic: parte diario a las 9:00 (--ya: ahora, sin marcarlo como mandado)
         paso_parte(forzar="--ya" in sys.argv)
     elif modo == "aprender":

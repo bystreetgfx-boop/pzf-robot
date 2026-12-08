@@ -62,6 +62,8 @@ jobs:
             guardar || true
             timeout 120 python robot/robot.py parte || true   # 3 dic: parte diario a las 9:00 (robot + COTA)
             guardar || true
+            timeout 120 python robot/robot.py vigia || true   # 8 dic: avisa si COTA, el guionista o el analista fallan
+            guardar || true
             timeout 300 python robot/robot.py resumen || true   # domingo desde las 20:00: resumen semanal al móvil
             guardar || true
             # 10 min de espera contestando los mensajes que Pablo mande por ntfy ("cómo va")
