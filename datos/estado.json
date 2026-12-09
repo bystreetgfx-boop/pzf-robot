@@ -1121,6 +1121,12 @@
    "tipo": "trial",
    "fecha": "2026-12-09T14:20:03+01:00",
    "id": "18136331749699374"
+  },
+  {
+   "archivo": "pzf_obs0732_tokens_ig.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-09T17:02:55+01:00",
+   "id": "18124329817965466"
   }
  ],
  "yt": [
@@ -2035,7 +2041,9 @@
   "2026-12-09 13:08 Instagram: ¡publicado! historia · maqueta_2026-12-09_cuenta.mp4",
   "2026-12-09 14:19 Instagram: publicando trial · 017_1_UKnowButWax_00m58s_ed_cita.mp4",
   "2026-12-09 14:20 Instagram: ¡publicado! trial · 017_1_UKnowButWax_00m58s_ed_cita.mp4",
-  "2026-12-09 14:20 Facebook: ¡publicado! reel · 017_1_UKnowButWax_00m58s_ed_cita.mp4"
+  "2026-12-09 14:20 Facebook: ¡publicado! reel · 017_1_UKnowButWax_00m58s_ed_cita.mp4",
+  "2026-12-09 17:02 Instagram: publicando trial · pzf_obs0732_tokens_ig.mp4",
+  "2026-12-09 17:02 Instagram: ¡publicado! trial · pzf_obs0732_tokens_ig.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
