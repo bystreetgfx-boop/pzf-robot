@@ -1145,6 +1145,12 @@
    "tipo": "normal",
    "fecha": "2026-12-09T21:38:28+01:00",
    "id": "17965883394325767"
+  },
+  {
+   "archivo": "018_1_UKnowButWax_01m01s_ed_ficha2.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-10T12:04:39+01:00",
+   "id": "18474667717185108"
   }
  ],
  "yt": [
@@ -2099,7 +2105,10 @@
   "2026-12-10 04:00 Aprender: 39 de Instagram y 20 de YouTube · canciones: uknowbutwa 1.80, aunqueseau 1.51, detumaldad 1.05 · plantillas: poster 1.80, ficha2 1.29, negativo 0.95",
   "2026-12-10 04:01 YouTube: subido 147_5_AunqueSeCaigaElCielo_09m33s_ed_poster.mp4 · sale a las 12/12 20:00",
   "2026-12-10 04:01 YouTube: subido maqueta_2026-12-13_cuenta.mp4 · sale a las 13/12 14:00",
-  "2026-12-10 04:01 YouTube: subido 040_1_UKnowButWax_02m15s_ed_mosaico.mp4 · sale a las 13/12 20:00"
+  "2026-12-10 04:01 YouTube: subido 040_1_UKnowButWax_02m15s_ed_mosaico.mp4 · sale a las 13/12 20:00",
+  "2026-12-10 12:03 Instagram: publicando trial · 018_1_UKnowButWax_01m01s_ed_ficha2.mp4",
+  "2026-12-10 12:04 Instagram: ¡publicado! trial · 018_1_UKnowButWax_01m01s_ed_ficha2.mp4",
+  "2026-12-10 12:04 Facebook: ¡publicado! reel · 018_1_UKnowButWax_01m01s_ed_ficha2.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -2759,6 +2768,11 @@
    "archivo": "maqueta_2026-12-09_cuenta.mp4",
    "fecha": "2026-12-09T21:38:38+01:00",
    "id": "2271541983769546"
+  },
+  {
+   "archivo": "018_1_UKnowButWax_01m01s_ed_ficha2.mp4",
+   "fecha": "2026-12-10T12:04:49+01:00",
+   "id": "2303639943527944"
   }
  ],
  "frases_usadas": [
