@@ -1883,6 +1883,30 @@
    "titulo": "cuenta",
    "fecha": "2026-12-09T04:04:16+01:00",
    "publica": "2026-12-12T14:00+01:00"
+  },
+  {
+   "archivo": "147_5_AunqueSeCaigaElCielo_09m33s_ed_poster.mp4",
+   "trozo": "147",
+   "id": "Cwy4OKYlbPY",
+   "titulo": "g2",
+   "fecha": "2026-12-10T04:01:01+01:00",
+   "publica": "2026-12-12T20:00+01:00"
+  },
+  {
+   "archivo": "maqueta_2026-12-13_cuenta.mp4",
+   "trozo": "maqueta_2026-12-13_cuenta.mp4",
+   "id": "U4ejtQxT2WQ",
+   "titulo": "cuenta",
+   "fecha": "2026-12-10T04:01:04+01:00",
+   "publica": "2026-12-13T14:00+01:00"
+  },
+  {
+   "archivo": "040_1_UKnowButWax_02m15s_ed_mosaico.mp4",
+   "trozo": "040",
+   "id": "sE4W6bpgEQ8",
+   "titulo": "g0",
+   "fecha": "2026-12-10T04:01:06+01:00",
+   "publica": "2026-12-13T20:00+01:00"
   }
  ],
  "freno_hasta": null,
@@ -2072,7 +2096,10 @@
   "2026-12-09 21:37 Instagram: publicando normal · maqueta_2026-12-09_cuenta.mp4",
   "2026-12-09 21:38 Instagram: ¡publicado! normal · maqueta_2026-12-09_cuenta.mp4",
   "2026-12-09 21:38 Facebook: ¡publicado! reel · maqueta_2026-12-09_cuenta.mp4",
-  "2026-12-10 04:00 Aprender: 39 de Instagram y 20 de YouTube · canciones: uknowbutwa 1.80, aunqueseau 1.51, detumaldad 1.05 · plantillas: poster 1.80, ficha2 1.29, negativo 0.95"
+  "2026-12-10 04:00 Aprender: 39 de Instagram y 20 de YouTube · canciones: uknowbutwa 1.80, aunqueseau 1.51, detumaldad 1.05 · plantillas: poster 1.80, ficha2 1.29, negativo 0.95",
+  "2026-12-10 04:01 YouTube: subido 147_5_AunqueSeCaigaElCielo_09m33s_ed_poster.mp4 · sale a las 12/12 20:00",
+  "2026-12-10 04:01 YouTube: subido maqueta_2026-12-13_cuenta.mp4 · sale a las 13/12 14:00",
+  "2026-12-10 04:01 YouTube: subido 040_1_UKnowButWax_02m15s_ed_mosaico.mp4 · sale a las 13/12 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
