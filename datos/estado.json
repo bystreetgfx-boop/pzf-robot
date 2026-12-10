@@ -1157,6 +1157,12 @@
    "tipo": "historia",
    "fecha": "2026-12-10T13:06:41+01:00",
    "id": "18094579184695157"
+  },
+  {
+   "archivo": "183_6_DeTuMaldadVoyASacarDinero_11m26s_ed_poster.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-10T14:29:03+01:00",
+   "id": "18120073163026617"
   }
  ],
  "yt": [
@@ -2116,7 +2122,10 @@
   "2026-12-10 12:04 Instagram: ¡publicado! trial · 018_1_UKnowButWax_01m01s_ed_ficha2.mp4",
   "2026-12-10 12:04 Facebook: ¡publicado! reel · 018_1_UKnowButWax_01m01s_ed_ficha2.mp4",
   "2026-12-10 13:05 Instagram: publicando historia · maqueta_2026-12-10_cuenta.mp4",
-  "2026-12-10 13:06 Instagram: ¡publicado! historia · maqueta_2026-12-10_cuenta.mp4"
+  "2026-12-10 13:06 Instagram: ¡publicado! historia · maqueta_2026-12-10_cuenta.mp4",
+  "2026-12-10 14:27 Instagram: publicando trial · 183_6_DeTuMaldadVoyASacarDinero_11m26s_ed_poster.mp4",
+  "2026-12-10 14:29 Instagram: ¡publicado! trial · 183_6_DeTuMaldadVoyASacarDinero_11m26s_ed_poster.mp4",
+  "2026-12-10 14:29 Facebook: ¡publicado! reel · 183_6_DeTuMaldadVoyASacarDinero_11m26s_ed_poster.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -2781,6 +2790,11 @@
    "archivo": "018_1_UKnowButWax_01m01s_ed_ficha2.mp4",
    "fecha": "2026-12-10T12:04:49+01:00",
    "id": "2303639943527944"
+  },
+  {
+   "archivo": "183_6_DeTuMaldadVoyASacarDinero_11m26s_ed_poster.mp4",
+   "fecha": "2026-12-10T14:29:12+01:00",
+   "id": "1671396321383173"
   }
  ],
  "frases_usadas": [
