@@ -2160,7 +2160,8 @@
   "2026-12-10 20:16 Facebook: ¡publicado! reel · 090_3_SeCumpleLaProfecía_05m36s_ed_ficha2.mp4",
   "2026-12-10 21:47 Instagram: publicando normal · maqueta_2026-12-10_cuenta.mp4",
   "2026-12-10 21:48 Instagram: ¡publicado! normal · maqueta_2026-12-10_cuenta.mp4",
-  "2026-12-10 21:48 Facebook: ¡publicado! reel · maqueta_2026-12-10_cuenta.mp4"
+  "2026-12-10 21:48 Facebook: ¡publicado! reel · maqueta_2026-12-10_cuenta.mp4",
+  "2026-12-11 04:00 Aprender: 44 de Instagram y 22 de YouTube · canciones: uknowbutwa 1.80, aunqueseau 1.51, detumaldad 1.06 · plantillas: poster 1.80, ficha2 1.20, negativo 0.95"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
@@ -2433,16 +2434,44 @@
    "fecha": "2026-12-08T20:20"
   },
   "yt_EQvTPray0_g": {
-   "vistas": 9,
+   "vistas": 8,
    "inter": 0,
    "archivo": "048_1_UKnowButWax_02m41s_ed_ficha2.mp4",
    "titulo": "g3",
    "publica": "2026-12-08T20:00+01:00"
+  },
+  "ig_18136331749699374": {
+   "vistas": 24,
+   "inter": 0,
+   "archivo": "017_1_UKnowButWax_00m58s_ed_cita.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-09T14:20"
+  },
+  "ig_18112276081952489": {
+   "vistas": 20,
+   "inter": 0,
+   "archivo": "153_6_DeTuMaldadVoyASacarDinero_10m21s_ed_poster.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-09T18:34"
+  },
+  "ig_18132301204896602": {
+   "vistas": 5,
+   "inter": 0,
+   "archivo": "126_4_ThatBitchReallyMadeMeSpiritual_08m23s_ed_ficha2.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-09T20:06"
+  },
+  "yt_ExkEZTkT4LE": {
+   "vistas": 8,
+   "inter": 0,
+   "archivo": "177_6_DeTuMaldadVoyASacarDinero_11m13s_ed_poster.mp4",
+   "titulo": "g2",
+   "publica": "2026-12-09T20:00+01:00"
   }
  },
  "metricas_extra": {
   "ig_18139724902680297": {
-   "vistas": 328,
+   "vistas": 332,
    "inter": 3,
    "archivo": "maqueta_2026-12-02_cuenta.mp4",
    "tipo": "normal",
@@ -2456,14 +2485,14 @@
    "publica": "2026-12-02T11:00+01:00"
   },
   "ig_18023176277739010": {
-   "vistas": 1282,
+   "vistas": 1289,
    "inter": 27,
    "archivo": "waxbabosa_gilberto_1_estribillo.mp4",
    "tipo": "especial",
    "fecha": "2026-12-03T14:09"
   },
   "ig_18135448312888401": {
-   "vistas": 268,
+   "vistas": 271,
    "inter": 1,
    "archivo": "maqueta_2026-12-03_cuenta.mp4",
    "tipo": "normal",
@@ -2484,7 +2513,7 @@
    "publica": "2026-12-03T20:00+01:00"
   },
   "ig_18006588800796637": {
-   "vistas": 217,
+   "vistas": 226,
    "inter": 0,
    "archivo": "maqueta_2026-12-04_cuenta.mp4",
    "tipo": "normal",
@@ -2498,14 +2527,14 @@
    "publica": "2026-12-04T14:00+01:00"
   },
   "ig_18202505983394588": {
-   "vistas": 1004,
+   "vistas": 1012,
    "inter": 9,
    "archivo": "waxbabosa_gilberto_2_estrofa1.mp4",
    "tipo": "especial",
    "fecha": "2026-12-05T14:20"
   },
   "ig_18129339184917926": {
-   "vistas": 313,
+   "vistas": 320,
    "inter": 2,
    "archivo": "maqueta_2026-12-05_cuenta.mp4",
    "tipo": "normal",
@@ -2526,7 +2555,7 @@
    "publica": "2026-12-05T20:00+01:00"
   },
   "ig_18130451896919945": {
-   "vistas": 281,
+   "vistas": 286,
    "inter": 1,
    "archivo": "maqueta_2026-12-06_cuenta.mp4",
    "tipo": "normal",
@@ -2540,14 +2569,14 @@
    "publica": "2026-12-06T14:00+01:00"
   },
   "ig_18100303583398128": {
-   "vistas": 1566,
-   "inter": 31,
+   "vistas": 1606,
+   "inter": 32,
    "archivo": "waxbabosa_gilberto_3_estrofa2.mp4",
    "tipo": "especial",
    "fecha": "2026-12-07T14:04"
   },
   "ig_17959333815037405": {
-   "vistas": 255,
+   "vistas": 261,
    "inter": 3,
    "archivo": "maqueta_2026-12-07_cuenta.mp4",
    "tipo": "normal",
@@ -2568,39 +2597,60 @@
    "publica": "2026-12-07T20:00+01:00"
   },
   "ig_18220398046364616": {
-   "vistas": 230,
+   "vistas": 248,
    "inter": 5,
    "archivo": "maqueta_2026-12-08_cuenta.mp4",
    "tipo": "normal",
    "fecha": "2026-12-08T21:52"
   },
   "yt_YXmmyvnLHV0": {
-   "vistas": 16,
+   "vistas": 19,
    "inter": 0,
    "archivo": "maqueta_2026-12-08_cuenta.mp4",
    "titulo": "cuenta",
    "publica": "2026-12-08T14:00+01:00"
+  },
+  "ig_18124329817965466": {
+   "vistas": 124,
+   "inter": 0,
+   "archivo": "pzf_obs0732_tokens_ig.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-09T17:02"
+  },
+  "ig_17965883394325767": {
+   "vistas": 265,
+   "inter": 4,
+   "archivo": "maqueta_2026-12-09_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-09T21:38"
+  },
+  "yt_0sj4cqOCfbI": {
+   "vistas": 0,
+   "inter": 0,
+   "archivo": "maqueta_2026-12-09_cuenta.mp4",
+   "titulo": "cuenta",
+   "publica": "2026-12-09T14:00+01:00"
   }
  },
  "notas": {
   "cancion": {
-   "detumaldad": 1.055,
+   "detumaldad": 1.057,
    "uknowbutwa": 1.8,
-   "thatbitchr": 0.693,
+   "thatbitchr": 0.642,
    "aunqueseca": 0.73,
    "secumplela": 0.787,
    "aunqueseau": 1.509
   },
   "plantilla": {
    "negativo": 0.946,
-   "cita": 0.838,
+   "cita": 0.842,
    "mosaico": 0.721,
    "poster": 1.8,
    "tracklist": 0.704,
-   "ficha2": 1.291
+   "ficha2": 1.2
   }
  },
- "aprendido": "2026-12-10",
+ "aprendido": "2026-12-11",
  "revision_avisado": {
   "waxbabosa_gilberto_1_estribillo.mp4": 1796285247,
   "waxbabosa_gilberto_2_estrofa1.mp4": 1796407225,
