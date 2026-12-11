@@ -1187,6 +1187,12 @@
    "tipo": "normal",
    "fecha": "2026-12-10T21:48:49+01:00",
    "id": "18650169037035448"
+  },
+  {
+   "archivo": "033_1_UKnowButWax_01m52s_ed_poster.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-11T12:14:40+01:00",
+   "id": "17999190450063391"
   }
  ],
  "yt": [
@@ -2188,7 +2194,10 @@
   "2026-12-11 04:00 Aprender: 44 de Instagram y 22 de YouTube · canciones: uknowbutwa 1.80, aunqueseau 1.51, detumaldad 1.06 · plantillas: poster 1.80, ficha2 1.20, negativo 0.95",
   "2026-12-11 04:00 YouTube: subido maqueta_2026-12-14_cuenta.mp4 · sale a las 14/12 14:00",
   "2026-12-11 04:00 YouTube: subido 117_4_ThatBitchReallyMadeMeSpiritual_07m47s_ed_poster.mp4 · sale a las 14/12 20:00",
-  "2026-12-11 04:00 YouTube: subido maqueta_2026-12-15_cuenta.mp4 · sale a las 15/12 14:00"
+  "2026-12-11 04:00 YouTube: subido maqueta_2026-12-15_cuenta.mp4 · sale a las 15/12 14:00",
+  "2026-12-11 12:13 Instagram: publicando trial · 033_1_UKnowButWax_01m52s_ed_poster.mp4",
+  "2026-12-11 12:14 Instagram: ¡publicado! trial · 033_1_UKnowButWax_01m52s_ed_poster.mp4",
+  "2026-12-11 12:14 Facebook: ¡publicado! reel · 033_1_UKnowButWax_01m52s_ed_poster.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -2923,6 +2932,11 @@
    "archivo": "maqueta_2026-12-10_cuenta.mp4",
    "fecha": "2026-12-10T21:48:57+01:00",
    "id": "2251653275767999"
+  },
+  {
+   "archivo": "033_1_UKnowButWax_01m52s_ed_poster.mp4",
+   "fecha": "2026-12-11T12:14:48+01:00",
+   "id": "29314011498242044"
   }
  ],
  "frases_usadas": [
