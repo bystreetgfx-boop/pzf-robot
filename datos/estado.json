@@ -1949,6 +1949,30 @@
    "titulo": "g0",
    "fecha": "2026-12-10T04:01:06+01:00",
    "publica": "2026-12-13T20:00+01:00"
+  },
+  {
+   "archivo": "maqueta_2026-12-14_cuenta.mp4",
+   "trozo": "maqueta_2026-12-14_cuenta.mp4",
+   "id": "u6BklpFornM",
+   "titulo": "cuenta",
+   "fecha": "2026-12-11T04:00:40+01:00",
+   "publica": "2026-12-14T14:00+01:00"
+  },
+  {
+   "archivo": "117_4_ThatBitchReallyMadeMeSpiritual_07m47s_ed_poster.mp4",
+   "trozo": "117",
+   "id": "a98zSg4yi_0",
+   "titulo": "g2",
+   "fecha": "2026-12-11T04:00:42+01:00",
+   "publica": "2026-12-14T20:00+01:00"
+  },
+  {
+   "archivo": "maqueta_2026-12-15_cuenta.mp4",
+   "trozo": "maqueta_2026-12-15_cuenta.mp4",
+   "id": "WJPqy0mJhUU",
+   "titulo": "cuenta",
+   "fecha": "2026-12-11T04:00:45+01:00",
+   "publica": "2026-12-15T14:00+01:00"
   }
  ],
  "freno_hasta": null,
@@ -2161,7 +2185,10 @@
   "2026-12-10 21:47 Instagram: publicando normal · maqueta_2026-12-10_cuenta.mp4",
   "2026-12-10 21:48 Instagram: ¡publicado! normal · maqueta_2026-12-10_cuenta.mp4",
   "2026-12-10 21:48 Facebook: ¡publicado! reel · maqueta_2026-12-10_cuenta.mp4",
-  "2026-12-11 04:00 Aprender: 44 de Instagram y 22 de YouTube · canciones: uknowbutwa 1.80, aunqueseau 1.51, detumaldad 1.06 · plantillas: poster 1.80, ficha2 1.20, negativo 0.95"
+  "2026-12-11 04:00 Aprender: 44 de Instagram y 22 de YouTube · canciones: uknowbutwa 1.80, aunqueseau 1.51, detumaldad 1.06 · plantillas: poster 1.80, ficha2 1.20, negativo 0.95",
+  "2026-12-11 04:00 YouTube: subido maqueta_2026-12-14_cuenta.mp4 · sale a las 14/12 14:00",
+  "2026-12-11 04:00 YouTube: subido 117_4_ThatBitchReallyMadeMeSpiritual_07m47s_ed_poster.mp4 · sale a las 14/12 20:00",
+  "2026-12-11 04:00 YouTube: subido maqueta_2026-12-15_cuenta.mp4 · sale a las 15/12 14:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
