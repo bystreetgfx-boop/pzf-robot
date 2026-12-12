@@ -2015,6 +2015,30 @@
    "titulo": "cuenta",
    "fecha": "2026-12-11T04:00:45+01:00",
    "publica": "2026-12-15T14:00+01:00"
+  },
+  {
+   "archivo": "046_1_UKnowButWax_02m31s_ed_mosaico.mp4",
+   "trozo": "046",
+   "id": "ChAj04Ec3ZA",
+   "titulo": "g1",
+   "fecha": "2026-12-12T04:08:18+01:00",
+   "publica": "2026-12-15T20:00+01:00"
+  },
+  {
+   "archivo": "maqueta_2026-12-16_cuenta.mp4",
+   "trozo": "maqueta_2026-12-16_cuenta.mp4",
+   "id": "bvtpNRwXOMA",
+   "titulo": "cuenta",
+   "fecha": "2026-12-12T04:08:22+01:00",
+   "publica": "2026-12-16T14:00+01:00"
+  },
+  {
+   "archivo": "168_6_DeTuMaldadVoyASacarDinero_10m50s_ed_ficha2.mp4",
+   "trozo": "168",
+   "id": "7NsjIj9m_Pw",
+   "titulo": "g3",
+   "fecha": "2026-12-12T04:08:25+01:00",
+   "publica": "2026-12-16T20:00+01:00"
   }
  ],
  "freno_hasta": null,
@@ -2251,7 +2275,10 @@
   "2026-12-11 21:55 Instagram: publicando normal · maqueta_2026-12-11_cuenta.mp4",
   "2026-12-11 21:56 Instagram: ¡publicado! normal · maqueta_2026-12-11_cuenta.mp4",
   "2026-12-11 21:56 Facebook: ¡publicado! reel · maqueta_2026-12-11_cuenta.mp4",
-  "2026-12-12 04:08 Aprender: 50 de Instagram y 24 de YouTube · canciones: uknowbutwa 1.57, aunqueseau 1.51, detumaldad 0.99 · plantillas: poster 1.38, ficha2 1.06, negativo 0.94"
+  "2026-12-12 04:08 Aprender: 50 de Instagram y 24 de YouTube · canciones: uknowbutwa 1.57, aunqueseau 1.51, detumaldad 0.99 · plantillas: poster 1.38, ficha2 1.06, negativo 0.94",
+  "2026-12-12 04:08 YouTube: subido 046_1_UKnowButWax_02m31s_ed_mosaico.mp4 · sale a las 15/12 20:00",
+  "2026-12-12 04:08 YouTube: subido maqueta_2026-12-16_cuenta.mp4 · sale a las 16/12 14:00",
+  "2026-12-12 04:08 YouTube: subido 168_6_DeTuMaldadVoyASacarDinero_10m50s_ed_ficha2.mp4 · sale a las 16/12 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
