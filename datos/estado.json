@@ -1241,6 +1241,12 @@
    "tipo": "historia",
    "fecha": "2026-12-12T13:03:35+01:00",
    "id": "17917708188485084"
+  },
+  {
+   "archivo": "168_6_DeTuMaldadVoyASacarDinero_10m50s_ed_ficha2.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-12T14:45:09+01:00",
+   "id": "18095791856230725"
   }
  ],
  "yt": [
@@ -2296,7 +2302,10 @@
   "2026-12-12 12:21 Facebook: ¡publicado! reel · 048_1_UKnowButWax_02m41s_ed_ficha2.mp4",
   "2026-12-12 13:02 Instagram: publicando historia · maqueta_2026-12-12_cuenta.mp4",
   "2026-12-12 13:03 Instagram: ¡publicado! historia · maqueta_2026-12-12_cuenta.mp4",
-  "2026-12-12 14:24 vigía: COTA -40 parado"
+  "2026-12-12 14:24 vigía: COTA -40 parado",
+  "2026-12-12 14:44 Instagram: publicando trial · 168_6_DeTuMaldadVoyASacarDinero_10m50s_ed_ficha2.mp4",
+  "2026-12-12 14:45 Instagram: ¡publicado! trial · 168_6_DeTuMaldadVoyASacarDinero_10m50s_ed_ficha2.mp4",
+  "2026-12-12 14:45 Facebook: ¡publicado! reel · 168_6_DeTuMaldadVoyASacarDinero_10m50s_ed_ficha2.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3123,6 +3132,11 @@
    "archivo": "048_1_UKnowButWax_02m41s_ed_ficha2.mp4",
    "fecha": "2026-12-12T12:21:55+01:00",
    "id": "1492808672790631"
+  },
+  {
+   "archivo": "168_6_DeTuMaldadVoyASacarDinero_10m50s_ed_ficha2.mp4",
+   "fecha": "2026-12-12T14:45:23+01:00",
+   "id": "1183081037649911"
   }
  ],
  "frases_usadas": [
