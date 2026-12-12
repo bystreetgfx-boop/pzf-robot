@@ -2332,7 +2332,8 @@
   "2026-12-12 18:59 Facebook: ¡publicado! reel · 132_5_AunqueSeCaigaElCielo_09m03s_ed_ficha2.mp4",
   "2026-12-12 20:30 Instagram: publicando normal · maqueta_2026-12-12_cuenta.mp4",
   "2026-12-12 20:31 Instagram: ¡publicado! normal · maqueta_2026-12-12_cuenta.mp4",
-  "2026-12-12 20:32 Facebook: ¡publicado! reel · maqueta_2026-12-12_cuenta.mp4"
+  "2026-12-12 20:32 Facebook: ¡publicado! reel · maqueta_2026-12-12_cuenta.mp4",
+  "2026-12-12 20:32 vigía: COTA -40 parado"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3192,6 +3193,6 @@
  },
  "resumen_semana": "2026-49",
  "vigia": {
-  "cota_parado": "2026-12-12T14:24:12+01:00"
+  "cota_parado": "2026-12-12T20:32:14+01:00"
  }
 }
