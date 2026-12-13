@@ -1289,6 +1289,12 @@
    "tipo": "trial",
    "fecha": "2026-12-13T15:23:27+01:00",
    "id": "18043366322885636"
+  },
+  {
+   "archivo": "136_5_AunqueSeCaigaElCielo_09m12s_ed_mosaico.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-13T17:36:34+01:00",
+   "id": "18033068495871415"
   }
  ],
  "yt": [
@@ -2396,7 +2402,10 @@
   "2026-12-13 13:41 Facebook: ¡publicado! reel · 165_6_DeTuMaldadVoyASacarDinero_10m43s_ed_poster.mp4",
   "2026-12-13 15:22 Instagram: publicando trial · 120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4",
   "2026-12-13 15:23 Instagram: ¡publicado! trial · 120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4",
-  "2026-12-13 15:23 Facebook: ¡publicado! reel · 120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4"
+  "2026-12-13 15:23 Facebook: ¡publicado! reel · 120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4",
+  "2026-12-13 17:35 Instagram: publicando trial · 136_5_AunqueSeCaigaElCielo_09m12s_ed_mosaico.mp4",
+  "2026-12-13 17:36 Instagram: ¡publicado! trial · 136_5_AunqueSeCaigaElCielo_09m12s_ed_mosaico.mp4",
+  "2026-12-13 17:36 Facebook: ¡publicado! reel · 136_5_AunqueSeCaigaElCielo_09m12s_ed_mosaico.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3315,6 +3324,11 @@
    "archivo": "120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4",
    "fecha": "2026-12-13T15:23:38+01:00",
    "id": "1165789363050077"
+  },
+  {
+   "archivo": "136_5_AunqueSeCaigaElCielo_09m12s_ed_mosaico.mp4",
+   "fecha": "2026-12-13T17:36:44+01:00",
+   "id": "1731057521965489"
   }
  ],
  "frases_usadas": [
