@@ -1265,6 +1265,12 @@
    "tipo": "normal",
    "fecha": "2026-12-12T20:31:57+01:00",
    "id": "18116204998882576"
+  },
+  {
+   "archivo": "006_1_UKnowButWax_00m17s_ed_ficha2.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-13T12:08:27+01:00",
+   "id": "18091318079518248"
   }
  ],
  "yt": [
@@ -2361,7 +2367,10 @@
   "2026-12-13 04:05 Aprender: 52 de Instagram y 26 de YouTube · canciones: uknowbutwa 1.55, aunqueseau 1.51, detumaldad 1.02 · plantillas: poster 1.39, ficha2 1.01, negativo 0.94",
   "2026-12-13 04:05 YouTube: subido maqueta_2026-12-17_cuenta.mp4 · sale a las 17/12 14:00",
   "2026-12-13 04:05 YouTube: subido 181_6_DeTuMaldadVoyASacarDinero_11m21s_ed_negativo.mp4 · sale a las 17/12 20:00",
-  "2026-12-13 04:05 YouTube: subido maqueta_2026-12-18_cuenta.mp4 · sale a las 18/12 14:00"
+  "2026-12-13 04:05 YouTube: subido maqueta_2026-12-18_cuenta.mp4 · sale a las 18/12 14:00",
+  "2026-12-13 12:07 Instagram: publicando trial · 006_1_UKnowButWax_00m17s_ed_ficha2.mp4",
+  "2026-12-13 12:08 Instagram: ¡publicado! trial · 006_1_UKnowButWax_00m17s_ed_ficha2.mp4",
+  "2026-12-13 12:08 Facebook: ¡publicado! reel · 006_1_UKnowButWax_00m17s_ed_ficha2.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3265,6 +3274,11 @@
    "archivo": "maqueta_2026-12-12_cuenta.mp4",
    "fecha": "2026-12-12T20:32:08+01:00",
    "id": "3803968633091689"
+  },
+  {
+   "archivo": "006_1_UKnowButWax_00m17s_ed_ficha2.mp4",
+   "fecha": "2026-12-13T12:08:38+01:00",
+   "id": "3695595860622010"
   }
  ],
  "frases_usadas": [
