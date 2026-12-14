@@ -1331,6 +1331,12 @@
    "tipo": "trial",
    "fecha": "2026-12-14T15:31:45+01:00",
    "id": "18115257950264430"
+  },
+  {
+   "archivo": "148_5_AunqueSeCaigaElCielo_09m36s_ed_mosaico.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-14T17:44:22+01:00",
+   "id": "18000369569843964"
   }
  ],
  "yt": [
@@ -2487,7 +2493,10 @@
   "2026-12-14 15:30 Instagram: publicando trial · 156_6_DeTuMaldadVoyASacarDinero_10m27s_ed_ficha2.mp4",
   "2026-12-14 15:31 Instagram: ¡publicado! trial · 156_6_DeTuMaldadVoyASacarDinero_10m27s_ed_ficha2.mp4",
   "2026-12-14 15:31 Facebook: ¡publicado! reel · 156_6_DeTuMaldadVoyASacarDinero_10m27s_ed_ficha2.mp4",
-  "2026-12-14 16:02 vigía: COTA -40 parado"
+  "2026-12-14 16:02 vigía: COTA -40 parado",
+  "2026-12-14 17:43 Instagram: publicando trial · 148_5_AunqueSeCaigaElCielo_09m36s_ed_mosaico.mp4",
+  "2026-12-14 17:44 Instagram: ¡publicado! trial · 148_5_AunqueSeCaigaElCielo_09m36s_ed_mosaico.mp4",
+  "2026-12-14 17:44 Facebook: ¡publicado! reel · 148_5_AunqueSeCaigaElCielo_09m36s_ed_mosaico.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3487,6 +3496,11 @@
    "archivo": "156_6_DeTuMaldadVoyASacarDinero_10m27s_ed_ficha2.mp4",
    "fecha": "2026-12-14T15:31:57+01:00",
    "id": "1846672679907934"
+  },
+  {
+   "archivo": "148_5_AunqueSeCaigaElCielo_09m36s_ed_mosaico.mp4",
+   "fecha": "2026-12-14T17:44:34+01:00",
+   "id": "1532813145421290"
   }
  ],
  "frases_usadas": [
