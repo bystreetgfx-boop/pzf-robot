@@ -1343,6 +1343,12 @@
    "tipo": "trial",
    "fecha": "2026-12-14T19:16:43+01:00",
    "id": "18041419313900345"
+  },
+  {
+   "archivo": "maqueta_2026-12-14_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-14T20:48:30+01:00",
+   "id": "18110533943526180"
   }
  ],
  "yt": [
@@ -2206,9 +2212,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-02 06:40 YouTube: subido maqueta_2026-12-02_cuenta.mp4 · sale a las 02/12 11:00",
-  "2026-12-02 06:40 YouTube: subido 160_6_DeTuMaldadVoyASacarDinero_10m34s_ed_mosaico.mp4 · sale a las 02/12 13:00",
-  "2026-12-02 06:40 YouTube: subido 104_4_ThatBitchReallyMadeMeSpiritual_06m58s_ed_tracklist.mp4 · sale a las 02/12 14:00",
   "2026-12-02 06:40 YouTube: subido 179_6_DeTuMaldadVoyASacarDinero_11m14s_ed_cita.mp4 · sale a las 02/12 16:00",
   "2026-12-02 06:41 YouTube: subido 109_4_ThatBitchReallyMadeMeSpiritual_07m13s_ed_negativo.mp4 · sale a las 02/12 17:00",
   "2026-12-02 06:41 YouTube: subido 095_3_SeCumpleLaProfecía_05m51s_ed_cita.mp4 · sale a las 02/12 19:00",
@@ -2505,7 +2508,10 @@
   "2026-12-14 17:44 Facebook: ¡publicado! reel · 148_5_AunqueSeCaigaElCielo_09m36s_ed_mosaico.mp4",
   "2026-12-14 19:15 Instagram: publicando trial · 092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4",
   "2026-12-14 19:16 Instagram: ¡publicado! trial · 092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4",
-  "2026-12-14 19:16 Facebook: ¡publicado! reel · 092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4"
+  "2026-12-14 19:16 Facebook: ¡publicado! reel · 092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4",
+  "2026-12-14 20:47 Instagram: publicando normal · maqueta_2026-12-14_cuenta.mp4",
+  "2026-12-14 20:48 Instagram: ¡publicado! normal · maqueta_2026-12-14_cuenta.mp4",
+  "2026-12-14 20:48 Facebook: ¡publicado! reel · maqueta_2026-12-14_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3515,6 +3521,11 @@
    "archivo": "092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4",
    "fecha": "2026-12-14T19:16:53+01:00",
    "id": "1485949103647994"
+  },
+  {
+   "archivo": "maqueta_2026-12-14_cuenta.mp4",
+   "fecha": "2026-12-14T20:48:40+01:00",
+   "id": "1475286014113490"
   }
  ],
  "frases_usadas": [
