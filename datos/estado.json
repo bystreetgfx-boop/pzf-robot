@@ -1385,6 +1385,12 @@
    "tipo": "trial",
    "fecha": "2026-12-15T19:26:48+01:00",
    "id": "18029932802942006"
+  },
+  {
+   "archivo": "maqueta_2026-12-15_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-15T20:59:11+01:00",
+   "id": "17919196188481281"
   }
  ],
  "yt": [
@@ -2272,9 +2278,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-03 13:08 Instagram: publicando historia · maqueta_2026-12-03_cuenta.mp4",
-  "2026-12-03 13:09 Instagram: ¡publicado! historia · maqueta_2026-12-03_cuenta.mp4",
-  "2026-12-03 14:09 Instagram: publicando especial · waxbabosa_gilberto_1_estribillo.mp4",
   "2026-12-03 14:09 Instagram: ¡publicado! especial · waxbabosa_gilberto_1_estribillo.mp4",
   "2026-12-03 14:10 Facebook: ¡publicado! reel · waxbabosa_gilberto_1_estribillo.mp4",
   "2026-12-03 15:40 Instagram: publicando trial · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
@@ -2571,7 +2574,10 @@
   "2026-12-15 17:54 Facebook: ¡publicado! reel · 127_4_ThatBitchReallyMadeMeSpiritual_08m26s_ed_negativo.mp4",
   "2026-12-15 19:26 Instagram: publicando trial · 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4",
   "2026-12-15 19:26 Instagram: ¡publicado! trial · 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4",
-  "2026-12-15 19:27 Facebook: ¡publicado! reel · 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4"
+  "2026-12-15 19:27 Facebook: ¡publicado! reel · 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4",
+  "2026-12-15 20:58 Instagram: publicando normal · maqueta_2026-12-15_cuenta.mp4",
+  "2026-12-15 20:59 Instagram: ¡publicado! normal · maqueta_2026-12-15_cuenta.mp4",
+  "2026-12-15 20:59 Facebook: ¡publicado! reel · maqueta_2026-12-15_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3668,6 +3674,11 @@
    "archivo": "143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4",
    "fecha": "2026-12-15T19:27:06+01:00",
    "id": "3694439664063502"
+  },
+  {
+   "archivo": "maqueta_2026-12-15_cuenta.mp4",
+   "fecha": "2026-12-15T20:59:24+01:00",
+   "id": "3225756867628333"
   }
  ],
  "frases_usadas": [
