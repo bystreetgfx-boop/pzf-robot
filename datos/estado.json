@@ -1355,6 +1355,12 @@
    "tipo": "trial",
    "fecha": "2026-12-15T12:25:38+01:00",
    "id": "18071053772803908"
+  },
+  {
+   "archivo": "maqueta_2026-12-15_cuenta.mp4",
+   "tipo": "historia",
+   "fecha": "2026-12-15T13:07:45+01:00",
+   "id": "18064863140642325"
   }
  ],
  "yt": [
@@ -2242,8 +2248,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-02 13:01 Instagram: publicando historia · maqueta_2026-12-02_cuenta.mp4",
-  "2026-12-02 13:02 Instagram: ¡publicado! historia · maqueta_2026-12-02_cuenta.mp4",
   "2026-12-02 15:02 Instagram: publicando trial · 023_1_UKnowButWax_01m16s_ed_cita.mp4",
   "2026-12-02 15:03 Instagram: ¡publicado! trial · 023_1_UKnowButWax_01m16s_ed_cita.mp4",
   "2026-12-02 17:33 Instagram: publicando trial · 118_4_ThatBitchReallyMadeMeSpiritual_07m53s_ed_mosaico.mp4",
@@ -2541,7 +2545,9 @@
   "2026-12-15 04:01 YouTube: subido maqueta_2026-12-21_cuenta.mp4 · sale a las 21/12 14:00",
   "2026-12-15 12:24 Instagram: publicando trial · 047_1_UKnowButWax_02m34s_ed_cita.mp4",
   "2026-12-15 12:25 Instagram: ¡publicado! trial · 047_1_UKnowButWax_02m34s_ed_cita.mp4",
-  "2026-12-15 12:25 Facebook: ¡publicado! reel · 047_1_UKnowButWax_02m34s_ed_cita.mp4"
+  "2026-12-15 12:25 Facebook: ¡publicado! reel · 047_1_UKnowButWax_02m34s_ed_cita.mp4",
+  "2026-12-15 13:06 Instagram: publicando historia · maqueta_2026-12-15_cuenta.mp4",
+  "2026-12-15 13:07 Instagram: ¡publicado! historia · maqueta_2026-12-15_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
