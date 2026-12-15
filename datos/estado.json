@@ -1349,6 +1349,12 @@
    "tipo": "normal",
    "fecha": "2026-12-14T20:48:30+01:00",
    "id": "18110533943526180"
+  },
+  {
+   "archivo": "047_1_UKnowButWax_02m34s_ed_cita.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-15T12:25:38+01:00",
+   "id": "18071053772803908"
   }
  ],
  "yt": [
@@ -2236,9 +2242,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-02 06:41 YouTube: subido 027_1_UKnowButWax_01m30s_ed_poster.mp4 · sale a las 02/12 22:00",
-  "2026-12-02 12:30 Instagram: publicando trial · 163_6_DeTuMaldadVoyASacarDinero_10m39s_ed_negativo.mp4",
-  "2026-12-02 12:31 Instagram: ¡publicado! trial · 163_6_DeTuMaldadVoyASacarDinero_10m39s_ed_negativo.mp4",
   "2026-12-02 13:01 Instagram: publicando historia · maqueta_2026-12-02_cuenta.mp4",
   "2026-12-02 13:02 Instagram: ¡publicado! historia · maqueta_2026-12-02_cuenta.mp4",
   "2026-12-02 15:02 Instagram: publicando trial · 023_1_UKnowButWax_01m16s_ed_cita.mp4",
@@ -2535,7 +2538,10 @@
   "2026-12-15 04:01 Aprender: 52 de Instagram y 30 de YouTube · canciones: uknowbutwa 1.44, aunqueseau 1.37, aunqueseca 1.04 · plantillas: poster 1.36, mosaico 1.17, ficha2 1.02",
   "2026-12-15 04:01 YouTube: subido maqueta_2026-12-20_cuenta.mp4 · sale a las 20/12 14:00",
   "2026-12-15 04:01 YouTube: subido 178_6_DeTuMaldadVoyASacarDinero_11m14s_ed_mosaico.mp4 · sale a las 20/12 20:00",
-  "2026-12-15 04:01 YouTube: subido maqueta_2026-12-21_cuenta.mp4 · sale a las 21/12 14:00"
+  "2026-12-15 04:01 YouTube: subido maqueta_2026-12-21_cuenta.mp4 · sale a las 21/12 14:00",
+  "2026-12-15 12:24 Instagram: publicando trial · 047_1_UKnowButWax_02m34s_ed_cita.mp4",
+  "2026-12-15 12:25 Instagram: ¡publicado! trial · 047_1_UKnowButWax_02m34s_ed_cita.mp4",
+  "2026-12-15 12:25 Facebook: ¡publicado! reel · 047_1_UKnowButWax_02m34s_ed_cita.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3607,6 +3613,11 @@
    "archivo": "maqueta_2026-12-14_cuenta.mp4",
    "fecha": "2026-12-14T20:48:40+01:00",
    "id": "1475286014113490"
+  },
+  {
+   "archivo": "047_1_UKnowButWax_02m34s_ed_cita.mp4",
+   "fecha": "2026-12-15T12:25:50+01:00",
+   "id": "1683551886783375"
   }
  ],
  "frases_usadas": [
