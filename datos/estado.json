@@ -2278,7 +2278,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-03 14:09 Instagram: ¡publicado! especial · waxbabosa_gilberto_1_estribillo.mp4",
   "2026-12-03 14:10 Facebook: ¡publicado! reel · waxbabosa_gilberto_1_estribillo.mp4",
   "2026-12-03 15:40 Instagram: publicando trial · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
   "2026-12-03 15:41 Instagram: ¡publicado! trial · 123_4_ThatBitchReallyMadeMeSpiritual_08m14s_ed_poster.mp4",
@@ -2577,7 +2576,8 @@
   "2026-12-15 19:27 Facebook: ¡publicado! reel · 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4",
   "2026-12-15 20:58 Instagram: publicando normal · maqueta_2026-12-15_cuenta.mp4",
   "2026-12-15 20:59 Instagram: ¡publicado! normal · maqueta_2026-12-15_cuenta.mp4",
-  "2026-12-15 20:59 Facebook: ¡publicado! reel · maqueta_2026-12-15_cuenta.mp4"
+  "2026-12-15 20:59 Facebook: ¡publicado! reel · maqueta_2026-12-15_cuenta.mp4",
+  "2026-12-15 22:10 vigía: COTA -40 parado"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3696,6 +3696,6 @@
  },
  "resumen_semana": "2026-50",
  "vigia": {
-  "cota_parado": "2026-12-14T16:02:27+01:00"
+  "cota_parado": "2026-12-15T22:10:29+01:00"
  }
 }
