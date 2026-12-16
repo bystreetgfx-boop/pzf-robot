@@ -1397,6 +1397,12 @@
    "tipo": "trial",
    "fecha": "2026-12-16T12:26:53+01:00",
    "id": "18185444308439806"
+  },
+  {
+   "archivo": "maqueta_2026-12-16_cuenta.mp4",
+   "tipo": "historia",
+   "fecha": "2026-12-16T13:08:26+01:00",
+   "id": "17924835069241951"
   }
  ],
  "yt": [
@@ -2308,8 +2314,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-03 18:43 Instagram: publicando trial · 011_1_UKnowButWax_00m31s_ed_cita.mp4",
-  "2026-12-03 18:44 Instagram: ¡publicado! trial · 011_1_UKnowButWax_00m31s_ed_cita.mp4",
   "2026-12-03 18:45 Facebook: ¡publicado! reel · 011_1_UKnowButWax_00m31s_ed_cita.mp4",
   "2026-12-03 19:55 Comentario contestado: «❤️» → «💯🔥»",
   "2026-12-03 20:15 Instagram: publicando trial · 146_5_AunqueSeCaigaElCielo_09m31s_ed_tracklist.mp4",
@@ -2607,7 +2611,9 @@
   "2026-12-16 04:02 YouTube: subido 180_6_DeTuMaldadVoyASacarDinero_11m17s_ed_ficha2.mp4 · sale a las 22/12 20:00",
   "2026-12-16 12:26 Instagram: publicando trial · 034_1_UKnowButWax_01m54s_ed_mosaico.mp4",
   "2026-12-16 12:26 Instagram: ¡publicado! trial · 034_1_UKnowButWax_01m54s_ed_mosaico.mp4",
-  "2026-12-16 12:27 Facebook: ¡publicado! reel · 034_1_UKnowButWax_01m54s_ed_mosaico.mp4"
+  "2026-12-16 12:27 Facebook: ¡publicado! reel · 034_1_UKnowButWax_01m54s_ed_mosaico.mp4",
+  "2026-12-16 13:07 Instagram: publicando historia · maqueta_2026-12-16_cuenta.mp4",
+  "2026-12-16 13:08 Instagram: ¡publicado! historia · maqueta_2026-12-16_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
