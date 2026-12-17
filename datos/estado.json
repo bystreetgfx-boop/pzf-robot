@@ -2339,14 +2339,35 @@
    "titulo": "g0",
    "fecha": "2026-12-16T04:02:57+01:00",
    "publica": "2026-12-22T20:00+01:00"
+  },
+  {
+   "archivo": "maqueta_2026-12-23_cuenta.mp4",
+   "trozo": "maqueta_2026-12-23_cuenta.mp4",
+   "id": "qvySZv9gBzQ",
+   "titulo": "cuenta",
+   "fecha": "2026-12-17T04:10:41+01:00",
+   "publica": "2026-12-23T14:00+01:00"
+  },
+  {
+   "archivo": "172_6_DeTuMaldadVoyASacarDinero_10m58s_ed_mosaico.mp4",
+   "trozo": "172",
+   "id": "crNl64RqTcw",
+   "titulo": "g2",
+   "fecha": "2026-12-17T04:10:44+01:00",
+   "publica": "2026-12-23T20:00+01:00"
+  },
+  {
+   "archivo": "maqueta_2026-12-24_cuenta.mp4",
+   "trozo": "maqueta_2026-12-24_cuenta.mp4",
+   "id": "3KTFfrHaXro",
+   "titulo": "cuenta",
+   "fecha": "2026-12-17T04:10:48+01:00",
+   "publica": "2026-12-24T14:00+01:00"
   }
  ],
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-04 15:45 Instagram: publicando trial · 096_3_SeCumpleLaProfecía_05m54s_ed_ficha2.mp4",
-  "2026-12-04 15:46 Instagram: ¡publicado! trial · 096_3_SeCumpleLaProfecía_05m54s_ed_ficha2.mp4",
-  "2026-12-04 15:46 Facebook: ¡publicado! reel · 096_3_SeCumpleLaProfecía_05m54s_ed_ficha2.mp4",
   "2026-12-04 17:17 Instagram: publicando trial · 144_5_AunqueSeCaigaElCielo_09m25s_ed_ficha2.mp4",
   "2026-12-04 17:18 Instagram: ¡publicado! trial · 144_5_AunqueSeCaigaElCielo_09m25s_ed_ficha2.mp4",
   "2026-12-04 17:18 Facebook: ¡publicado! reel · 144_5_AunqueSeCaigaElCielo_09m25s_ed_ficha2.mp4",
@@ -2643,7 +2664,10 @@
   "2026-12-16 21:06 Instagram: publicando normal · maqueta_2026-12-16_cuenta.mp4",
   "2026-12-16 21:07 Instagram: ¡publicado! normal · maqueta_2026-12-16_cuenta.mp4",
   "2026-12-16 21:07 Facebook: ¡publicado! reel · maqueta_2026-12-16_cuenta.mp4",
-  "2026-12-17 04:10 Aprender: 52 de Instagram y 34 de YouTube · canciones: aunqueseau 1.30, uknowbutwa 1.23, detumaldad 1.01 · plantillas: poster 1.15, mosaico 1.08, ficha2 1.00"
+  "2026-12-17 04:10 Aprender: 52 de Instagram y 34 de YouTube · canciones: aunqueseau 1.30, uknowbutwa 1.23, detumaldad 1.01 · plantillas: poster 1.15, mosaico 1.08, ficha2 1.00",
+  "2026-12-17 04:10 YouTube: subido maqueta_2026-12-23_cuenta.mp4 · sale a las 23/12 14:00",
+  "2026-12-17 04:10 YouTube: subido 172_6_DeTuMaldadVoyASacarDinero_10m58s_ed_mosaico.mp4 · sale a las 23/12 20:00",
+  "2026-12-17 04:10 YouTube: subido maqueta_2026-12-24_cuenta.mp4 · sale a las 24/12 14:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
