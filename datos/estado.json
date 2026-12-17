@@ -2368,7 +2368,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-04 17:17 Instagram: publicando trial · 144_5_AunqueSeCaigaElCielo_09m25s_ed_ficha2.mp4",
   "2026-12-04 17:18 Instagram: ¡publicado! trial · 144_5_AunqueSeCaigaElCielo_09m25s_ed_ficha2.mp4",
   "2026-12-04 17:18 Facebook: ¡publicado! reel · 144_5_AunqueSeCaigaElCielo_09m25s_ed_ficha2.mp4",
   "2026-12-04 18:49 Instagram: publicando trial · 067_2_AunqueSeaUnRumor_04m13s_ed_negativo.mp4",
@@ -2667,10 +2666,13 @@
   "2026-12-17 04:10 Aprender: 52 de Instagram y 34 de YouTube · canciones: aunqueseau 1.30, uknowbutwa 1.23, detumaldad 1.01 · plantillas: poster 1.15, mosaico 1.08, ficha2 1.00",
   "2026-12-17 04:10 YouTube: subido maqueta_2026-12-23_cuenta.mp4 · sale a las 23/12 14:00",
   "2026-12-17 04:10 YouTube: subido 172_6_DeTuMaldadVoyASacarDinero_10m58s_ed_mosaico.mp4 · sale a las 23/12 20:00",
-  "2026-12-17 04:10 YouTube: subido maqueta_2026-12-24_cuenta.mp4 · sale a las 24/12 14:00"
+  "2026-12-17 04:10 YouTube: subido maqueta_2026-12-24_cuenta.mp4 · sale a las 24/12 14:00",
+  "2026-12-17 09:01 Comentario contestado: «😍» → «🔥🙏»"
  ],
  "aviso_fb": "2026-12-02",
- "respuestas_dia": {},
+ "respuestas_dia": {
+  "2026-12-17": 1
+ },
  "ig_token_caduca": "nunca",
  "metricas": {
   "ig_18293678302289674": {
@@ -3494,9 +3496,10 @@
   "pzf_obs0732_vago_ig.mp4": 1796839504
  },
  "comentarios_vistos": [
-  "18024500846736674",
+  "17867678106694289",
   "18128805031908023",
-  "17867678106694289"
+  "18043282118902779",
+  "18024500846736674"
  ],
  "respuestas_hist": {
   "2026-12-03": 1,
@@ -3512,7 +3515,8 @@
   "2026-12-13": 0,
   "2026-12-14": 0,
   "2026-12-15": 0,
-  "2026-12-16": 0
+  "2026-12-16": 0,
+  "2026-12-17": 1
  },
  "parte": "2026-12-16",
  "fb": [
@@ -3913,7 +3917,8 @@
   }
  ],
  "frases_usadas": [
-  "💯🔥"
+  "💯🔥",
+  "🔥🙏"
  ],
  "seguidores_hist": {
   "2026-12-06": {
