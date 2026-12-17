@@ -1445,6 +1445,12 @@
    "tipo": "historia",
    "fecha": "2026-12-17T13:05:11+01:00",
    "id": "17873944062658980"
+  },
+  {
+   "archivo": "173_6_DeTuMaldadVoyASacarDinero_11m00s_ed_cita.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-17T14:16:42+01:00",
+   "id": "18136998848297583"
   }
  ],
  "yt": [
@@ -2380,9 +2386,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-04 19:00 revisión: aviso mandado para waxbabosa_gilberto_2_estrofa1.mp4",
-  "2026-12-04 20:31 Instagram: publicando normal · maqueta_2026-12-04_cuenta.mp4",
-  "2026-12-04 20:32 Instagram: ¡publicado! normal · maqueta_2026-12-04_cuenta.mp4",
   "2026-12-04 20:32 Facebook: ¡publicado! reel · maqueta_2026-12-04_cuenta.mp4",
   "2026-12-05 04:03 Aprender: 10 de Instagram y 10 de YouTube · canciones: uknowbutwa 1.80, secumplela 1.36, detumaldad 0.99 · plantillas: poster 1.80, cita 1.19, negativo 1.13",
   "2026-12-05 04:04 YouTube: subido waxbabosa_gilberto_2_estrofa1.mp4 · sale a las 05/12 20:00",
@@ -2679,7 +2682,10 @@
   "2026-12-17 12:34 Instagram: ¡publicado! trial · 028_1_UKnowButWax_01m37s_ed_mosaico.mp4",
   "2026-12-17 12:34 Facebook: ¡publicado! reel · 028_1_UKnowButWax_01m37s_ed_mosaico.mp4",
   "2026-12-17 13:04 Instagram: publicando historia · maqueta_2026-12-17_cuenta.mp4",
-  "2026-12-17 13:05 Instagram: ¡publicado! historia · maqueta_2026-12-17_cuenta.mp4"
+  "2026-12-17 13:05 Instagram: ¡publicado! historia · maqueta_2026-12-17_cuenta.mp4",
+  "2026-12-17 14:15 Instagram: publicando trial · 173_6_DeTuMaldadVoyASacarDinero_11m00s_ed_cita.mp4",
+  "2026-12-17 14:16 Instagram: ¡publicado! trial · 173_6_DeTuMaldadVoyASacarDinero_11m00s_ed_cita.mp4",
+  "2026-12-17 14:16 Facebook: ¡publicado! reel · 173_6_DeTuMaldadVoyASacarDinero_11m00s_ed_cita.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3931,6 +3937,11 @@
    "archivo": "028_1_UKnowButWax_01m37s_ed_mosaico.mp4",
    "fecha": "2026-12-17T12:34:16+01:00",
    "id": "1875453567151294"
+  },
+  {
+   "archivo": "173_6_DeTuMaldadVoyASacarDinero_11m00s_ed_cita.mp4",
+   "fecha": "2026-12-17T14:16:52+01:00",
+   "id": "1475786864701962"
   }
  ],
  "frases_usadas": [
