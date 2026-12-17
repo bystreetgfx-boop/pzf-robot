@@ -1457,6 +1457,12 @@
    "tipo": "trial",
    "fecha": "2026-12-17T15:58:26+01:00",
    "id": "18097074497695139"
+  },
+  {
+   "archivo": "086_3_SeCumpleLaProfecía_05m25s_ed_tracklist.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-17T18:10:26+01:00",
+   "id": "18126070843977233"
   }
  ],
  "yt": [
@@ -2392,9 +2398,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-05 04:04 YouTube: subido maqueta_2026-12-06_cuenta.mp4 · sale a las 06/12 14:00",
-  "2026-12-05 04:04 YouTube: subido 159_6_DeTuMaldadVoyASacarDinero_10m32s_ed_poster.mp4 · sale a las 06/12 20:00",
-  "2026-12-05 12:16 Instagram: publicando trial · 009_1_UKnowButWax_00m24s_ed_poster.mp4",
   "2026-12-05 12:17 Instagram: ¡publicado! trial · 009_1_UKnowButWax_00m24s_ed_poster.mp4",
   "2026-12-05 12:17 Facebook: ¡publicado! reel · 009_1_UKnowButWax_00m24s_ed_poster.mp4",
   "2026-12-05 13:08 Instagram: publicando historia · maqueta_2026-12-05_cuenta.mp4",
@@ -2691,7 +2694,10 @@
   "2026-12-17 14:16 Facebook: ¡publicado! reel · 173_6_DeTuMaldadVoyASacarDinero_11m00s_ed_cita.mp4",
   "2026-12-17 15:57 Instagram: publicando trial · 109_4_ThatBitchReallyMadeMeSpiritual_07m13s_ed_negativo.mp4",
   "2026-12-17 15:58 Instagram: ¡publicado! trial · 109_4_ThatBitchReallyMadeMeSpiritual_07m13s_ed_negativo.mp4",
-  "2026-12-17 15:58 Facebook: ¡publicado! reel · 109_4_ThatBitchReallyMadeMeSpiritual_07m13s_ed_negativo.mp4"
+  "2026-12-17 15:58 Facebook: ¡publicado! reel · 109_4_ThatBitchReallyMadeMeSpiritual_07m13s_ed_negativo.mp4",
+  "2026-12-17 18:09 Instagram: publicando trial · 086_3_SeCumpleLaProfecía_05m25s_ed_tracklist.mp4",
+  "2026-12-17 18:10 Instagram: ¡publicado! trial · 086_3_SeCumpleLaProfecía_05m25s_ed_tracklist.mp4",
+  "2026-12-17 18:10 Facebook: ¡publicado! reel · 086_3_SeCumpleLaProfecía_05m25s_ed_tracklist.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -3953,6 +3959,11 @@
    "archivo": "109_4_ThatBitchReallyMadeMeSpiritual_07m13s_ed_negativo.mp4",
    "fecha": "2026-12-17T15:58:35+01:00",
    "id": "2966966800336599"
+  },
+  {
+   "archivo": "086_3_SeCumpleLaProfecía_05m25s_ed_tracklist.mp4",
+   "fecha": "2026-12-17T18:10:35+01:00",
+   "id": "1531084462230236"
   }
  ],
  "frases_usadas": [
