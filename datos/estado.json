@@ -1505,6 +1505,12 @@
    "tipo": "trial",
    "fecha": "2026-12-18T18:18:52+01:00",
    "id": "18134267173906102"
+  },
+  {
+   "archivo": "060_2_AunqueSeaUnRumor_03m50s_ed_ficha2.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-18T19:50:37+01:00",
+   "id": "18122348128815939"
   }
  ],
  "yt": [
@@ -2464,9 +2470,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-06 12:24 Facebook: ¡publicado! reel · 042_1_UKnowButWax_02m19s_ed_ficha2.mp4",
-  "2026-12-06 13:04 Instagram: publicando historia · maqueta_2026-12-06_cuenta.mp4",
-  "2026-12-06 13:05 Instagram: ¡publicado! historia · maqueta_2026-12-06_cuenta.mp4",
   "2026-12-06 14:25 Instagram: publicando trial · 084_3_SeCumpleLaProfecía_05m22s_ed_ficha2.mp4",
   "2026-12-06 14:26 Instagram: ¡publicado! trial · 084_3_SeCumpleLaProfecía_05m22s_ed_ficha2.mp4",
   "2026-12-06 14:26 Facebook: ¡publicado! reel · 084_3_SeCumpleLaProfecía_05m22s_ed_ficha2.mp4",
@@ -2763,7 +2766,10 @@
   "2026-12-18 16:06 Facebook: ¡publicado! reel · 112_4_ThatBitchReallyMadeMeSpiritual_07m21s_ed_mosaico.mp4",
   "2026-12-18 18:18 Instagram: publicando trial · 128_5_AunqueSeCaigaElCielo_08m54s_ed_tracklist.mp4",
   "2026-12-18 18:18 Instagram: ¡publicado! trial · 128_5_AunqueSeCaigaElCielo_08m54s_ed_tracklist.mp4",
-  "2026-12-18 18:19 Facebook: ¡publicado! reel · 128_5_AunqueSeCaigaElCielo_08m54s_ed_tracklist.mp4"
+  "2026-12-18 18:19 Facebook: ¡publicado! reel · 128_5_AunqueSeCaigaElCielo_08m54s_ed_tracklist.mp4",
+  "2026-12-18 19:49 Instagram: publicando trial · 060_2_AunqueSeaUnRumor_03m50s_ed_ficha2.mp4",
+  "2026-12-18 19:50 Instagram: ¡publicado! trial · 060_2_AunqueSeaUnRumor_03m50s_ed_ficha2.mp4",
+  "2026-12-18 19:50 Facebook: ¡publicado! reel · 060_2_AunqueSeaUnRumor_03m50s_ed_ficha2.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4117,6 +4123,11 @@
    "archivo": "128_5_AunqueSeCaigaElCielo_08m54s_ed_tracklist.mp4",
    "fecha": "2026-12-18T18:19:01+01:00",
    "id": "2234510097153533"
+  },
+  {
+   "archivo": "060_2_AunqueSeaUnRumor_03m50s_ed_ficha2.mp4",
+   "fecha": "2026-12-18T19:50:46+01:00",
+   "id": "1439276517997471"
   }
  ],
  "frases_usadas": [
