@@ -1493,6 +1493,12 @@
    "tipo": "trial",
    "fecha": "2026-12-18T14:24:12+01:00",
    "id": "18039090560855216"
+  },
+  {
+   "archivo": "112_4_ThatBitchReallyMadeMeSpiritual_07m21s_ed_mosaico.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-18T16:06:19+01:00",
+   "id": "18051717398823819"
   }
  ],
  "yt": [
@@ -2452,9 +2458,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-05 20:38 Facebook: ¡publicado! reel · maqueta_2026-12-05_cuenta.mp4",
-  "2026-12-06 04:00 Aprender: 15 de Instagram y 12 de YouTube · canciones: uknowbutwa 1.80, aunqueseau 0.97, secumplela 0.96 · plantillas: poster 1.80, negativo 1.04, cita 0.97",
-  "2026-12-06 04:00 YouTube: subido maqueta_2026-12-07_cuenta.mp4 · sale a las 07/12 14:00",
   "2026-12-06 04:00 YouTube: subido maqueta_2026-12-08_cuenta.mp4 · sale a las 08/12 14:00",
   "2026-12-06 12:23 Instagram: publicando trial · 042_1_UKnowButWax_02m19s_ed_ficha2.mp4",
   "2026-12-06 12:24 Instagram: ¡publicado! trial · 042_1_UKnowButWax_02m19s_ed_ficha2.mp4",
@@ -2751,7 +2754,10 @@
   "2026-12-18 13:01 Instagram: ¡publicado! historia · maqueta_2026-12-18_cuenta.mp4",
   "2026-12-18 14:22 Instagram: publicando trial · 175_6_DeTuMaldadVoyASacarDinero_11m05s_ed_negativo.mp4",
   "2026-12-18 14:24 Instagram: ¡publicado! trial · 175_6_DeTuMaldadVoyASacarDinero_11m05s_ed_negativo.mp4",
-  "2026-12-18 14:24 Facebook: ¡publicado! reel · 175_6_DeTuMaldadVoyASacarDinero_11m05s_ed_negativo.mp4"
+  "2026-12-18 14:24 Facebook: ¡publicado! reel · 175_6_DeTuMaldadVoyASacarDinero_11m05s_ed_negativo.mp4",
+  "2026-12-18 16:05 Instagram: publicando trial · 112_4_ThatBitchReallyMadeMeSpiritual_07m21s_ed_mosaico.mp4",
+  "2026-12-18 16:06 Instagram: ¡publicado! trial · 112_4_ThatBitchReallyMadeMeSpiritual_07m21s_ed_mosaico.mp4",
+  "2026-12-18 16:06 Facebook: ¡publicado! reel · 112_4_ThatBitchReallyMadeMeSpiritual_07m21s_ed_mosaico.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4095,6 +4101,11 @@
    "archivo": "175_6_DeTuMaldadVoyASacarDinero_11m05s_ed_negativo.mp4",
    "fecha": "2026-12-18T14:24:21+01:00",
    "id": "1718422733195022"
+  },
+  {
+   "archivo": "112_4_ThatBitchReallyMadeMeSpiritual_07m21s_ed_mosaico.mp4",
+   "fecha": "2026-12-18T16:06:28+01:00",
+   "id": "1874430117754178"
   }
  ],
  "frases_usadas": [
