@@ -1511,6 +1511,12 @@
    "tipo": "trial",
    "fecha": "2026-12-18T19:50:37+01:00",
    "id": "18122348128815939"
+  },
+  {
+   "archivo": "maqueta_2026-12-18_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-18T21:22:29+01:00",
+   "id": "18077805539785639"
   }
  ],
  "yt": [
@@ -2470,9 +2476,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-06 14:25 Instagram: publicando trial · 084_3_SeCumpleLaProfecía_05m22s_ed_ficha2.mp4",
-  "2026-12-06 14:26 Instagram: ¡publicado! trial · 084_3_SeCumpleLaProfecía_05m22s_ed_ficha2.mp4",
-  "2026-12-06 14:26 Facebook: ¡publicado! reel · 084_3_SeCumpleLaProfecía_05m22s_ed_ficha2.mp4",
   "2026-12-06 16:07 Instagram: publicando trial · 141_5_AunqueSeCaigaElCielo_09m20s_ed_poster.mp4",
   "2026-12-06 16:09 Instagram: ¡publicado! trial · 141_5_AunqueSeCaigaElCielo_09m20s_ed_poster.mp4",
   "2026-12-06 16:09 Facebook: ¡publicado! reel · 141_5_AunqueSeCaigaElCielo_09m20s_ed_poster.mp4",
@@ -2769,7 +2772,10 @@
   "2026-12-18 18:19 Facebook: ¡publicado! reel · 128_5_AunqueSeCaigaElCielo_08m54s_ed_tracklist.mp4",
   "2026-12-18 19:49 Instagram: publicando trial · 060_2_AunqueSeaUnRumor_03m50s_ed_ficha2.mp4",
   "2026-12-18 19:50 Instagram: ¡publicado! trial · 060_2_AunqueSeaUnRumor_03m50s_ed_ficha2.mp4",
-  "2026-12-18 19:50 Facebook: ¡publicado! reel · 060_2_AunqueSeaUnRumor_03m50s_ed_ficha2.mp4"
+  "2026-12-18 19:50 Facebook: ¡publicado! reel · 060_2_AunqueSeaUnRumor_03m50s_ed_ficha2.mp4",
+  "2026-12-18 21:21 Instagram: publicando normal · maqueta_2026-12-18_cuenta.mp4",
+  "2026-12-18 21:22 Instagram: ¡publicado! normal · maqueta_2026-12-18_cuenta.mp4",
+  "2026-12-18 21:22 Facebook: ¡publicado! reel · maqueta_2026-12-18_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4128,6 +4134,11 @@
    "archivo": "060_2_AunqueSeaUnRumor_03m50s_ed_ficha2.mp4",
    "fecha": "2026-12-18T19:50:46+01:00",
    "id": "1439276517997471"
+  },
+  {
+   "archivo": "maqueta_2026-12-18_cuenta.mp4",
+   "fecha": "2026-12-18T21:22:40+01:00",
+   "id": "1055344643512948"
   }
  ],
  "frases_usadas": [
