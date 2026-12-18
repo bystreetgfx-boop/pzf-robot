@@ -2405,14 +2405,35 @@
    "titulo": "cuenta",
    "fecha": "2026-12-17T04:10:48+01:00",
    "publica": "2026-12-24T14:00+01:00"
+  },
+  {
+   "archivo": "125_4_ThatBitchReallyMadeMeSpiritual_08m20s_ed_cita.mp4",
+   "trozo": "125",
+   "id": "lK_L51X9W4o",
+   "titulo": "g0",
+   "fecha": "2026-12-18T04:06:41+01:00",
+   "publica": "2026-12-24T20:00+01:00"
+  },
+  {
+   "archivo": "118_4_ThatBitchReallyMadeMeSpiritual_07m53s_ed_mosaico.mp4",
+   "trozo": "118",
+   "id": "_0fvAaUvr-s",
+   "titulo": "g3",
+   "fecha": "2026-12-18T04:06:45+01:00",
+   "publica": "2026-12-25T14:00+01:00"
+  },
+  {
+   "archivo": "161_6_DeTuMaldadVoyASacarDinero_10m36s_ed_cita.mp4",
+   "trozo": "161",
+   "id": "tV7Nw5fnhkE",
+   "titulo": "g1",
+   "fecha": "2026-12-18T04:06:50+01:00",
+   "publica": "2026-12-25T20:00+01:00"
   }
  ],
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-05 15:51 Instagram: publicando trial · 079_3_SeCumpleLaProfecía_05m07s_ed_negativo.mp4",
-  "2026-12-05 15:52 Instagram: ¡publicado! trial · 079_3_SeCumpleLaProfecía_05m07s_ed_negativo.mp4",
-  "2026-12-05 15:52 Facebook: ¡publicado! reel · 079_3_SeCumpleLaProfecía_05m07s_ed_negativo.mp4",
   "2026-12-05 17:23 Instagram: publicando trial · 161_6_DeTuMaldadVoyASacarDinero_10m36s_ed_cita.mp4",
   "2026-12-05 17:24 Instagram: ¡publicado! trial · 161_6_DeTuMaldadVoyASacarDinero_10m36s_ed_cita.mp4",
   "2026-12-05 17:24 Facebook: ¡publicado! reel · 161_6_DeTuMaldadVoyASacarDinero_10m36s_ed_cita.mp4",
@@ -2709,7 +2730,10 @@
   "2026-12-17 21:13 Instagram: publicando normal · maqueta_2026-12-17_cuenta.mp4",
   "2026-12-17 21:14 Instagram: ¡publicado! normal · maqueta_2026-12-17_cuenta.mp4",
   "2026-12-17 21:14 Facebook: ¡publicado! reel · maqueta_2026-12-17_cuenta.mp4",
-  "2026-12-18 04:06 Aprender: 52 de Instagram y 36 de YouTube · canciones: aunqueseau 1.25, uknowbutwa 1.08, detumaldad 0.94 · plantillas: cita 1.07, mosaico 1.02, ficha2 1.00"
+  "2026-12-18 04:06 Aprender: 52 de Instagram y 36 de YouTube · canciones: aunqueseau 1.25, uknowbutwa 1.08, detumaldad 0.94 · plantillas: cita 1.07, mosaico 1.02, ficha2 1.00",
+  "2026-12-18 04:06 YouTube: subido 125_4_ThatBitchReallyMadeMeSpiritual_08m20s_ed_cita.mp4 · sale a las 24/12 20:00",
+  "2026-12-18 04:06 YouTube: subido 118_4_ThatBitchReallyMadeMeSpiritual_07m53s_ed_mosaico.mp4 · sale a las 25/12 14:00",
+  "2026-12-18 04:06 YouTube: subido 161_6_DeTuMaldadVoyASacarDinero_10m36s_ed_cita.mp4 · sale a las 25/12 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
