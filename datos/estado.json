@@ -1547,6 +1547,12 @@
    "tipo": "trial",
    "fecha": "2026-12-19T18:24:58+01:00",
    "id": "18005020392066161"
+  },
+  {
+   "archivo": "065_2_AunqueSeaUnRumor_04m00s_ed_cita.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-19T19:56:44+01:00",
+   "id": "18134511862864099"
   }
  ],
  "yt": [
@@ -2522,9 +2528,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-07 13:00 Instagram: publicando historia · maqueta_2026-12-07_cuenta.mp4",
-  "2026-12-07 13:01 Instagram: ¡publicado! historia · maqueta_2026-12-07_cuenta.mp4",
-  "2026-12-07 14:02 Instagram: publicando especial · waxbabosa_gilberto_3_estrofa2.mp4",
   "2026-12-07 14:04 Instagram: ¡publicado! especial · waxbabosa_gilberto_3_estrofa2.mp4",
   "2026-12-07 14:04 Facebook: ¡publicado! reel · waxbabosa_gilberto_3_estrofa2.mp4",
   "2026-12-07 15:35 Instagram: publicando trial · 027_1_UKnowButWax_01m30s_ed_poster.mp4",
@@ -2821,7 +2824,10 @@
   "2026-12-19 16:13 Facebook: ¡publicado! reel · 121_4_ThatBitchReallyMadeMeSpiritual_08m08s_ed_negativo.mp4",
   "2026-12-19 18:24 Instagram: publicando trial · 140_5_AunqueSeCaigaElCielo_09m19s_ed_tracklist.mp4",
   "2026-12-19 18:24 Instagram: ¡publicado! trial · 140_5_AunqueSeCaigaElCielo_09m19s_ed_tracklist.mp4",
-  "2026-12-19 18:25 Facebook: ¡publicado! reel · 140_5_AunqueSeCaigaElCielo_09m19s_ed_tracklist.mp4"
+  "2026-12-19 18:25 Facebook: ¡publicado! reel · 140_5_AunqueSeCaigaElCielo_09m19s_ed_tracklist.mp4",
+  "2026-12-19 19:56 Instagram: publicando trial · 065_2_AunqueSeaUnRumor_04m00s_ed_cita.mp4",
+  "2026-12-19 19:56 Instagram: ¡publicado! trial · 065_2_AunqueSeaUnRumor_04m00s_ed_cita.mp4",
+  "2026-12-19 19:56 Facebook: ¡publicado! reel · 065_2_AunqueSeaUnRumor_04m00s_ed_cita.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4262,6 +4268,11 @@
    "archivo": "140_5_AunqueSeCaigaElCielo_09m19s_ed_tracklist.mp4",
    "fecha": "2026-12-19T18:25:11+01:00",
    "id": "1158281883578355"
+  },
+  {
+   "archivo": "065_2_AunqueSeaUnRumor_04m00s_ed_cita.mp4",
+   "fecha": "2026-12-19T19:56:54+01:00",
+   "id": "1223054186913277"
   }
  ],
  "frases_usadas": [
