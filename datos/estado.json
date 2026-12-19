@@ -2471,13 +2471,27 @@
    "titulo": "g1",
    "fecha": "2026-12-18T04:06:50+01:00",
    "publica": "2026-12-25T20:00+01:00"
+  },
+  {
+   "archivo": "169_6_DeTuMaldadVoyASacarDinero_10m52s_ed_negativo.mp4",
+   "trozo": "169",
+   "id": "JpvE-VGZTLA",
+   "titulo": "g4",
+   "fecha": "2026-12-19T04:04:54+01:00",
+   "publica": "2026-12-26T14:00+01:00"
+  },
+  {
+   "archivo": "126_4_ThatBitchReallyMadeMeSpiritual_08m23s_ed_ficha2.mp4",
+   "trozo": "126",
+   "id": "96BfLN5m9LQ",
+   "titulo": "g1",
+   "fecha": "2026-12-19T04:04:56+01:00",
+   "publica": "2026-12-26T20:00+01:00"
   }
  ],
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-06 16:09 Instagram: ¡publicado! trial · 141_5_AunqueSeCaigaElCielo_09m20s_ed_poster.mp4",
-  "2026-12-06 16:09 Facebook: ¡publicado! reel · 141_5_AunqueSeCaigaElCielo_09m20s_ed_poster.mp4",
   "2026-12-06 17:40 Instagram: publicando trial · 169_6_DeTuMaldadVoyASacarDinero_10m52s_ed_negativo.mp4",
   "2026-12-06 17:41 Instagram: ¡publicado! trial · 169_6_DeTuMaldadVoyASacarDinero_10m52s_ed_negativo.mp4",
   "2026-12-06 17:41 Facebook: ¡publicado! reel · 169_6_DeTuMaldadVoyASacarDinero_10m52s_ed_negativo.mp4",
@@ -2775,7 +2789,9 @@
   "2026-12-18 21:21 Instagram: publicando normal · maqueta_2026-12-18_cuenta.mp4",
   "2026-12-18 21:22 Instagram: ¡publicado! normal · maqueta_2026-12-18_cuenta.mp4",
   "2026-12-18 21:22 Facebook: ¡publicado! reel · maqueta_2026-12-18_cuenta.mp4",
-  "2026-12-19 04:04 Aprender: 52 de Instagram y 38 de YouTube · canciones: aunqueseau 1.25, detumaldad 1.10, uknowbutwa 1.04 · plantillas: cita 1.26, ficha2 1.00, poster 0.97"
+  "2026-12-19 04:04 Aprender: 52 de Instagram y 38 de YouTube · canciones: aunqueseau 1.25, detumaldad 1.10, uknowbutwa 1.04 · plantillas: cita 1.26, ficha2 1.00, poster 0.97",
+  "2026-12-19 04:04 YouTube: subido 169_6_DeTuMaldadVoyASacarDinero_10m52s_ed_negativo.mp4 · sale a las 26/12 14:00",
+  "2026-12-19 04:04 YouTube: subido 126_4_ThatBitchReallyMadeMeSpiritual_08m23s_ed_ficha2.mp4 · sale a las 26/12 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
