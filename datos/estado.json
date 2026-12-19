@@ -1523,6 +1523,12 @@
    "tipo": "trial",
    "fecha": "2026-12-19T12:48:38+01:00",
    "id": "18033549992869321"
+  },
+  {
+   "archivo": "maqueta_2026-12-19_cuenta.mp4",
+   "tipo": "historia",
+   "fecha": "2026-12-19T13:09:35+01:00",
+   "id": "18122473025028807"
   }
  ],
  "yt": [
@@ -2498,8 +2504,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-06 19:02 revisión: aviso mandado para waxbabosa_gilberto_3_estrofa2.mp4",
-  "2026-12-06 19:12 Instagram: publicando trial · 066_2_AunqueSeaUnRumor_04m12s_ed_ficha2.mp4",
   "2026-12-06 19:13 Instagram: ¡publicado! trial · 066_2_AunqueSeaUnRumor_04m12s_ed_ficha2.mp4",
   "2026-12-06 19:13 Facebook: ¡publicado! reel · 066_2_AunqueSeaUnRumor_04m12s_ed_ficha2.mp4",
   "2026-12-06 20:44 Instagram: publicando normal · maqueta_2026-12-06_cuenta.mp4",
@@ -2797,7 +2801,9 @@
   "2026-12-19 04:04 YouTube: subido 126_4_ThatBitchReallyMadeMeSpiritual_08m23s_ed_ficha2.mp4 · sale a las 26/12 20:00",
   "2026-12-19 12:48 Instagram: publicando trial · 185_6_DeTuMaldadVoyASacarDinero_11m30s_ed_cita.mp4",
   "2026-12-19 12:48 Instagram: ¡publicado! trial · 185_6_DeTuMaldadVoyASacarDinero_11m30s_ed_cita.mp4",
-  "2026-12-19 12:48 Facebook: ¡publicado! reel · 185_6_DeTuMaldadVoyASacarDinero_11m30s_ed_cita.mp4"
+  "2026-12-19 12:48 Facebook: ¡publicado! reel · 185_6_DeTuMaldadVoyASacarDinero_11m30s_ed_cita.mp4",
+  "2026-12-19 13:08 Instagram: publicando historia · maqueta_2026-12-19_cuenta.mp4",
+  "2026-12-19 13:09 Instagram: ¡publicado! historia · maqueta_2026-12-19_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
