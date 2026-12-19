@@ -1553,6 +1553,12 @@
    "tipo": "trial",
    "fecha": "2026-12-19T19:56:44+01:00",
    "id": "18134511862864099"
+  },
+  {
+   "archivo": "maqueta_2026-12-19_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-19T21:28:23+01:00",
+   "id": "18028529666933219"
   }
  ],
  "yt": [
@@ -2528,9 +2534,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-07 14:04 Instagram: ¡publicado! especial · waxbabosa_gilberto_3_estrofa2.mp4",
-  "2026-12-07 14:04 Facebook: ¡publicado! reel · waxbabosa_gilberto_3_estrofa2.mp4",
-  "2026-12-07 15:35 Instagram: publicando trial · 027_1_UKnowButWax_01m30s_ed_poster.mp4",
   "2026-12-07 15:35 Instagram: ¡publicado! trial · 027_1_UKnowButWax_01m30s_ed_poster.mp4",
   "2026-12-07 15:35 Facebook: ¡publicado! reel · 027_1_UKnowButWax_01m30s_ed_poster.mp4",
   "2026-12-07 17:06 Instagram: publicando trial · 174_6_DeTuMaldadVoyASacarDinero_11m03s_ed_ficha2.mp4",
@@ -2827,7 +2830,10 @@
   "2026-12-19 18:25 Facebook: ¡publicado! reel · 140_5_AunqueSeCaigaElCielo_09m19s_ed_tracklist.mp4",
   "2026-12-19 19:56 Instagram: publicando trial · 065_2_AunqueSeaUnRumor_04m00s_ed_cita.mp4",
   "2026-12-19 19:56 Instagram: ¡publicado! trial · 065_2_AunqueSeaUnRumor_04m00s_ed_cita.mp4",
-  "2026-12-19 19:56 Facebook: ¡publicado! reel · 065_2_AunqueSeaUnRumor_04m00s_ed_cita.mp4"
+  "2026-12-19 19:56 Facebook: ¡publicado! reel · 065_2_AunqueSeaUnRumor_04m00s_ed_cita.mp4",
+  "2026-12-19 21:27 Instagram: publicando normal · maqueta_2026-12-19_cuenta.mp4",
+  "2026-12-19 21:28 Instagram: ¡publicado! normal · maqueta_2026-12-19_cuenta.mp4",
+  "2026-12-19 21:28 Facebook: ¡publicado! reel · maqueta_2026-12-19_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4273,6 +4279,11 @@
    "archivo": "065_2_AunqueSeaUnRumor_04m00s_ed_cita.mp4",
    "fecha": "2026-12-19T19:56:54+01:00",
    "id": "1223054186913277"
+  },
+  {
+   "archivo": "maqueta_2026-12-19_cuenta.mp4",
+   "fecha": "2026-12-19T21:28:36+01:00",
+   "id": "1976095010040131"
   }
  ],
  "frases_usadas": [
