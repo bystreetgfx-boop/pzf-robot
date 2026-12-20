@@ -1565,6 +1565,12 @@
    "tipo": "trial",
    "fecha": "2026-12-20T12:54:56+01:00",
    "id": "18111422144370914"
+  },
+  {
+   "archivo": "maqueta_2026-12-20_cuenta.mp4",
+   "tipo": "historia",
+   "fecha": "2026-12-20T13:06:23+01:00",
+   "id": "18134158150855394"
   }
  ],
  "yt": [
@@ -2556,8 +2562,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-07 18:39 Facebook: ¡publicado! reel · 083_3_SeCumpleLaProfecía_05m21s_ed_cita.mp4",
-  "2026-12-07 20:10 Instagram: publicando trial · 139_5_AunqueSeCaigaElCielo_09m18s_ed_negativo.mp4",
   "2026-12-07 20:11 Instagram: ¡publicado! trial · 139_5_AunqueSeCaigaElCielo_09m18s_ed_negativo.mp4",
   "2026-12-07 20:11 Facebook: ¡publicado! reel · 139_5_AunqueSeCaigaElCielo_09m18s_ed_negativo.mp4",
   "2026-12-07 21:42 Instagram: publicando normal · maqueta_2026-12-07_cuenta.mp4",
@@ -2855,7 +2859,9 @@
   "2026-12-20 04:01 YouTube: subido 124_4_ThatBitchReallyMadeMeSpiritual_08m17s_ed_mosaico.mp4 · sale a las 27/12 20:00",
   "2026-12-20 12:54 Instagram: publicando trial · 022_1_UKnowButWax_01m14s_ed_mosaico.mp4",
   "2026-12-20 12:54 Instagram: ¡publicado! trial · 022_1_UKnowButWax_01m14s_ed_mosaico.mp4",
-  "2026-12-20 12:55 Facebook: ¡publicado! reel · 022_1_UKnowButWax_01m14s_ed_mosaico.mp4"
+  "2026-12-20 12:55 Facebook: ¡publicado! reel · 022_1_UKnowButWax_01m14s_ed_mosaico.mp4",
+  "2026-12-20 13:05 Instagram: publicando historia · maqueta_2026-12-20_cuenta.mp4",
+  "2026-12-20 13:06 Instagram: ¡publicado! historia · maqueta_2026-12-20_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
