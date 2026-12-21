@@ -2587,13 +2587,27 @@
    "titulo": "g4",
    "fecha": "2026-12-20T04:01:29+01:00",
    "publica": "2026-12-27T20:00+01:00"
+  },
+  {
+   "archivo": "120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4",
+   "trozo": "120",
+   "id": "rRlKb29IxD0",
+   "titulo": "g0",
+   "fecha": "2026-12-21T04:10:48+01:00",
+   "publica": "2026-12-28T14:00+01:00"
+  },
+  {
+   "archivo": "137_5_AunqueSeCaigaElCielo_09m15s_ed_cita.mp4",
+   "trozo": "137",
+   "id": "QE9nYQsAP4c",
+   "titulo": "g2",
+   "fecha": "2026-12-21T04:10:52+01:00",
+   "publica": "2026-12-28T20:00+01:00"
   }
  ],
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-08 15:42 Facebook: ¡publicado! reel · 162_6_DeTuMaldadVoyASacarDinero_10m37s_ed_ficha2.mp4",
-  "2026-12-08 17:13 Instagram: publicando trial · 091_3_SeCumpleLaProfecía_05m38s_ed_negativo.mp4",
   "2026-12-08 17:14 Instagram: ¡publicado! trial · 091_3_SeCumpleLaProfecía_05m38s_ed_negativo.mp4",
   "2026-12-08 17:14 Facebook: ¡publicado! reel · 091_3_SeCumpleLaProfecía_05m38s_ed_negativo.mp4",
   "2026-12-08 18:45 Instagram: publicando trial · 114_4_ThatBitchReallyMadeMeSpiritual_07m33s_ed_ficha2.mp4",
@@ -2891,7 +2905,9 @@
   "2026-12-20 21:37 Instagram: publicando normal · maqueta_2026-12-20_cuenta.mp4",
   "2026-12-20 21:38 Instagram: ¡publicado! normal · maqueta_2026-12-20_cuenta.mp4",
   "2026-12-20 21:38 Facebook: ¡publicado! reel · maqueta_2026-12-20_cuenta.mp4",
-  "2026-12-21 04:10 Aprender: 53 de Instagram y 42 de YouTube · canciones: aunqueseau 1.80, detumaldad 1.06, uknowbutwa 1.00 · plantillas: cita 1.54, mosaico 0.98, ficha2 0.97"
+  "2026-12-21 04:10 Aprender: 53 de Instagram y 42 de YouTube · canciones: aunqueseau 1.80, detumaldad 1.06, uknowbutwa 1.00 · plantillas: cita 1.54, mosaico 0.98, ficha2 0.97",
+  "2026-12-21 04:10 YouTube: subido 120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4 · sale a las 28/12 14:00",
+  "2026-12-21 04:10 YouTube: subido 137_5_AunqueSeCaigaElCielo_09m15s_ed_cita.mp4 · sale a las 28/12 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
