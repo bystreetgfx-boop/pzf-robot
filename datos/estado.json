@@ -1637,6 +1637,12 @@
    "tipo": "trial",
    "fecha": "2026-12-21T20:15:01+01:00",
    "id": "17911766472606066"
+  },
+  {
+   "archivo": "maqueta_2026-12-21_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-21T21:46:51+01:00",
+   "id": "18632301487064115"
   }
  ],
  "yt": [
@@ -2644,9 +2650,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-09 13:08 Instagram: ¡publicado! historia · maqueta_2026-12-09_cuenta.mp4",
-  "2026-12-09 14:19 Instagram: publicando trial · 017_1_UKnowButWax_00m58s_ed_cita.mp4",
-  "2026-12-09 14:20 Instagram: ¡publicado! trial · 017_1_UKnowButWax_00m58s_ed_cita.mp4",
   "2026-12-09 14:20 Facebook: ¡publicado! reel · 017_1_UKnowButWax_00m58s_ed_cita.mp4",
   "2026-12-09 17:02 Instagram: publicando trial · pzf_obs0732_tokens_ig.mp4",
   "2026-12-09 17:02 Instagram: ¡publicado! trial · pzf_obs0732_tokens_ig.mp4",
@@ -2943,7 +2946,10 @@
   "2026-12-21 18:42 Facebook: ¡publicado! reel · 054_2_AunqueSeaUnRumor_03m26s_ed_ficha2.mp4",
   "2026-12-21 20:13 Instagram: publicando trial · 137_5_AunqueSeCaigaElCielo_09m15s_ed_cita.mp4",
   "2026-12-21 20:15 Instagram: ¡publicado! trial · 137_5_AunqueSeCaigaElCielo_09m15s_ed_cita.mp4",
-  "2026-12-21 20:15 Facebook: ¡publicado! reel · 137_5_AunqueSeCaigaElCielo_09m15s_ed_cita.mp4"
+  "2026-12-21 20:15 Facebook: ¡publicado! reel · 137_5_AunqueSeCaigaElCielo_09m15s_ed_cita.mp4",
+  "2026-12-21 21:46 Instagram: publicando normal · maqueta_2026-12-21_cuenta.mp4",
+  "2026-12-21 21:46 Instagram: ¡publicado! normal · maqueta_2026-12-21_cuenta.mp4",
+  "2026-12-21 21:47 Facebook: ¡publicado! reel · maqueta_2026-12-21_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4564,6 +4570,11 @@
    "archivo": "137_5_AunqueSeCaigaElCielo_09m15s_ed_cita.mp4",
    "fecha": "2026-12-21T20:15:13+01:00",
    "id": "1143264478318928"
+  },
+  {
+   "archivo": "maqueta_2026-12-21_cuenta.mp4",
+   "fecha": "2026-12-21T21:47:06+01:00",
+   "id": "1464651418710258"
   }
  ],
  "frases_usadas": [
