@@ -1625,6 +1625,12 @@
    "tipo": "trial",
    "fecha": "2026-12-21T16:30:22+01:00",
    "id": "17917020060604371"
+  },
+  {
+   "archivo": "054_2_AunqueSeaUnRumor_03m26s_ed_ficha2.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-21T18:42:49+01:00",
+   "id": "17964150690016276"
   }
  ],
  "yt": [
@@ -2632,9 +2638,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-08 21:52 Facebook: ¡publicado! reel · maqueta_2026-12-08_cuenta.mp4",
-  "2026-12-09 04:04 Aprender: 33 de Instagram y 18 de YouTube · canciones: uknowbutwa 1.80, aunqueseau 1.55, detumaldad 1.26 · plantillas: poster 1.80, ficha2 1.42, negativo 0.98",
-  "2026-12-09 04:04 YouTube: subido maqueta_2026-12-11_cuenta.mp4 · sale a las 11/12 14:00",
   "2026-12-09 04:04 YouTube: subido 171_6_DeTuMaldadVoyASacarDinero_10m56s_ed_poster.mp4 · sale a las 11/12 20:00",
   "2026-12-09 04:04 YouTube: subido maqueta_2026-12-12_cuenta.mp4 · sale a las 12/12 14:00",
   "2026-12-09 13:07 Instagram: publicando historia · maqueta_2026-12-09_cuenta.mp4",
@@ -2931,7 +2934,10 @@
   "2026-12-21 14:48 Facebook: ¡publicado! reel · 049_1_UKnowButWax_02m44s_ed_negativo.mp4",
   "2026-12-21 16:29 Instagram: publicando trial · 100_4_ThatBitchReallyMadeMeSpiritual_06m36s_ed_mosaico.mp4",
   "2026-12-21 16:30 Instagram: ¡publicado! trial · 100_4_ThatBitchReallyMadeMeSpiritual_06m36s_ed_mosaico.mp4",
-  "2026-12-21 16:30 Facebook: ¡publicado! reel · 100_4_ThatBitchReallyMadeMeSpiritual_06m36s_ed_mosaico.mp4"
+  "2026-12-21 16:30 Facebook: ¡publicado! reel · 100_4_ThatBitchReallyMadeMeSpiritual_06m36s_ed_mosaico.mp4",
+  "2026-12-21 18:42 Instagram: publicando trial · 054_2_AunqueSeaUnRumor_03m26s_ed_ficha2.mp4",
+  "2026-12-21 18:42 Instagram: ¡publicado! trial · 054_2_AunqueSeaUnRumor_03m26s_ed_ficha2.mp4",
+  "2026-12-21 18:42 Facebook: ¡publicado! reel · 054_2_AunqueSeaUnRumor_03m26s_ed_ficha2.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4542,6 +4548,11 @@
    "archivo": "100_4_ThatBitchReallyMadeMeSpiritual_06m36s_ed_mosaico.mp4",
    "fecha": "2026-12-21T16:30:31+01:00",
    "id": "1122344230848807"
+  },
+  {
+   "archivo": "054_2_AunqueSeaUnRumor_03m26s_ed_ficha2.mp4",
+   "fecha": "2026-12-21T18:42:59+01:00",
+   "id": "2201493094091846"
   }
  ],
  "frases_usadas": [
