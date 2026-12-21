@@ -1601,6 +1601,12 @@
    "tipo": "normal",
    "fecha": "2026-12-20T21:38:13+01:00",
    "id": "17921442066498793"
+  },
+  {
+   "archivo": "maqueta_2026-12-21_cuenta.mp4",
+   "tipo": "historia",
+   "fecha": "2026-12-21T13:05:14+01:00",
+   "id": "18048003554837268"
   }
  ],
  "yt": [
@@ -2608,8 +2614,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-08 17:14 Instagram: ¡publicado! trial · 091_3_SeCumpleLaProfecía_05m38s_ed_negativo.mp4",
-  "2026-12-08 17:14 Facebook: ¡publicado! reel · 091_3_SeCumpleLaProfecía_05m38s_ed_negativo.mp4",
   "2026-12-08 18:45 Instagram: publicando trial · 114_4_ThatBitchReallyMadeMeSpiritual_07m33s_ed_ficha2.mp4",
   "2026-12-08 18:47 Instagram: ¡publicado! trial · 114_4_ThatBitchReallyMadeMeSpiritual_07m33s_ed_ficha2.mp4",
   "2026-12-08 18:47 Facebook: ¡publicado! reel · 114_4_ThatBitchReallyMadeMeSpiritual_07m33s_ed_ficha2.mp4",
@@ -2907,7 +2911,9 @@
   "2026-12-20 21:38 Facebook: ¡publicado! reel · maqueta_2026-12-20_cuenta.mp4",
   "2026-12-21 04:10 Aprender: 53 de Instagram y 42 de YouTube · canciones: aunqueseau 1.80, detumaldad 1.06, uknowbutwa 1.00 · plantillas: cita 1.54, mosaico 0.98, ficha2 0.97",
   "2026-12-21 04:10 YouTube: subido 120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4 · sale a las 28/12 14:00",
-  "2026-12-21 04:10 YouTube: subido 137_5_AunqueSeCaigaElCielo_09m15s_ed_cita.mp4 · sale a las 28/12 20:00"
+  "2026-12-21 04:10 YouTube: subido 137_5_AunqueSeCaigaElCielo_09m15s_ed_cita.mp4 · sale a las 28/12 20:00",
+  "2026-12-21 13:04 Instagram: publicando historia · maqueta_2026-12-21_cuenta.mp4",
+  "2026-12-21 13:05 Instagram: ¡publicado! historia · maqueta_2026-12-21_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
