@@ -1643,6 +1643,12 @@
    "tipo": "normal",
    "fecha": "2026-12-21T21:46:51+01:00",
    "id": "18632301487064115"
+  },
+  {
+   "archivo": "maqueta_2026-12-22_cuenta.mp4",
+   "tipo": "historia",
+   "fecha": "2026-12-22T13:03:40+01:00",
+   "id": "17888653521629554"
   }
  ],
  "yt": [
@@ -2666,8 +2672,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-09 18:33 Instagram: publicando trial · 153_6_DeTuMaldadVoyASacarDinero_10m21s_ed_poster.mp4",
-  "2026-12-09 18:34 Instagram: ¡publicado! trial · 153_6_DeTuMaldadVoyASacarDinero_10m21s_ed_poster.mp4",
   "2026-12-09 18:34 Facebook: ¡publicado! reel · 153_6_DeTuMaldadVoyASacarDinero_10m21s_ed_poster.mp4",
   "2026-12-09 19:05 revisión: aviso mandado para pzf_obs0732_vago_ig.mp4",
   "2026-12-09 20:05 Instagram: publicando trial · 126_4_ThatBitchReallyMadeMeSpiritual_08m23s_ed_ficha2.mp4",
@@ -2965,7 +2969,9 @@
   "2026-12-21 21:47 Facebook: ¡publicado! reel · maqueta_2026-12-21_cuenta.mp4",
   "2026-12-22 04:09 Aprender: 53 de Instagram y 44 de YouTube · canciones: aunqueseau 1.80, thatbitchr 1.07, detumaldad 1.00 · plantillas: cita 1.59, ficha2 0.98, poster 0.95",
   "2026-12-22 04:09 YouTube: subido 114_4_ThatBitchReallyMadeMeSpiritual_07m33s_ed_ficha2.mp4 · sale a las 29/12 14:00",
-  "2026-12-22 04:09 YouTube: subido 184_6_DeTuMaldadVoyASacarDinero_11m28s_ed_mosaico.mp4 · sale a las 29/12 20:00"
+  "2026-12-22 04:09 YouTube: subido 184_6_DeTuMaldadVoyASacarDinero_11m28s_ed_mosaico.mp4 · sale a las 29/12 20:00",
+  "2026-12-22 13:02 Instagram: publicando historia · maqueta_2026-12-22_cuenta.mp4",
+  "2026-12-22 13:03 Instagram: ¡publicado! historia · maqueta_2026-12-22_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
