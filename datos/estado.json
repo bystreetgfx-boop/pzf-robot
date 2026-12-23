@@ -1715,6 +1715,12 @@
    "tipo": "trial",
    "fecha": "2026-12-23T19:01:34+01:00",
    "id": "18076842269603494"
+  },
+  {
+   "archivo": "maqueta_2026-12-23_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-23T20:33:56+01:00",
+   "id": "17883321066563083"
   }
  ],
  "yt": [
@@ -2754,9 +2760,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-11 12:13 Instagram: publicando trial · 033_1_UKnowButWax_01m52s_ed_poster.mp4",
-  "2026-12-11 12:14 Instagram: ¡publicado! trial · 033_1_UKnowButWax_01m52s_ed_poster.mp4",
-  "2026-12-11 12:14 Facebook: ¡publicado! reel · 033_1_UKnowButWax_01m52s_ed_poster.mp4",
   "2026-12-11 13:05 Instagram: publicando historia · maqueta_2026-12-11_cuenta.mp4",
   "2026-12-11 13:06 Instagram: ¡publicado! historia · maqueta_2026-12-11_cuenta.mp4",
   "2026-12-11 14:37 Instagram: publicando trial · 180_6_DeTuMaldadVoyASacarDinero_11m17s_ed_ficha2.mp4",
@@ -3053,7 +3056,10 @@
   "2026-12-23 16:49 Facebook: ¡publicado! reel · 110_4_ThatBitchReallyMadeMeSpiritual_07m16s_ed_tracklist.mp4",
   "2026-12-23 19:00 Instagram: publicando trial · 064_2_AunqueSeaUnRumor_03m57s_ed_mosaico.mp4",
   "2026-12-23 19:01 Instagram: ¡publicado! trial · 064_2_AunqueSeaUnRumor_03m57s_ed_mosaico.mp4",
-  "2026-12-23 19:01 Facebook: ¡publicado! reel · 064_2_AunqueSeaUnRumor_03m57s_ed_mosaico.mp4"
+  "2026-12-23 19:01 Facebook: ¡publicado! reel · 064_2_AunqueSeaUnRumor_03m57s_ed_mosaico.mp4",
+  "2026-12-23 20:33 Instagram: publicando normal · maqueta_2026-12-23_cuenta.mp4",
+  "2026-12-23 20:33 Instagram: ¡publicado! normal · maqueta_2026-12-23_cuenta.mp4",
+  "2026-12-23 20:34 Facebook: ¡publicado! reel · maqueta_2026-12-23_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4843,6 +4849,11 @@
    "archivo": "064_2_AunqueSeaUnRumor_03m57s_ed_mosaico.mp4",
    "fecha": "2026-12-23T19:01:42+01:00",
    "id": "29894278820168537"
+  },
+  {
+   "archivo": "maqueta_2026-12-23_cuenta.mp4",
+   "fecha": "2026-12-23T20:34:06+01:00",
+   "id": "1887382718950849"
   }
  ],
  "frases_usadas": [
