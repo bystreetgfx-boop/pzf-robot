@@ -1697,6 +1697,12 @@
    "tipo": "trial",
    "fecha": "2026-12-23T13:33:55+01:00",
    "id": "18141263293839990"
+  },
+  {
+   "archivo": "025_1_UKnowButWax_01m22s_ed_negativo.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-23T15:06:21+01:00",
+   "id": "18386198533240549"
   }
  ],
  "yt": [
@@ -2736,9 +2742,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-10 20:16 Instagram: ¡publicado! trial · 090_3_SeCumpleLaProfecía_05m36s_ed_ficha2.mp4",
-  "2026-12-10 20:16 Facebook: ¡publicado! reel · 090_3_SeCumpleLaProfecía_05m36s_ed_ficha2.mp4",
-  "2026-12-10 21:47 Instagram: publicando normal · maqueta_2026-12-10_cuenta.mp4",
   "2026-12-10 21:48 Instagram: ¡publicado! normal · maqueta_2026-12-10_cuenta.mp4",
   "2026-12-10 21:48 Facebook: ¡publicado! reel · maqueta_2026-12-10_cuenta.mp4",
   "2026-12-11 04:00 Aprender: 44 de Instagram y 22 de YouTube · canciones: uknowbutwa 1.80, aunqueseau 1.51, detumaldad 1.06 · plantillas: poster 1.80, ficha2 1.20, negativo 0.95",
@@ -3035,7 +3038,10 @@
   "2026-12-23 13:02 Instagram: ¡publicado! historia · maqueta_2026-12-23_cuenta.mp4",
   "2026-12-23 13:33 Instagram: publicando trial · 179_6_DeTuMaldadVoyASacarDinero_11m14s_ed_cita.mp4",
   "2026-12-23 13:33 Instagram: ¡publicado! trial · 179_6_DeTuMaldadVoyASacarDinero_11m14s_ed_cita.mp4",
-  "2026-12-23 13:34 Facebook: ¡publicado! reel · 179_6_DeTuMaldadVoyASacarDinero_11m14s_ed_cita.mp4"
+  "2026-12-23 13:34 Facebook: ¡publicado! reel · 179_6_DeTuMaldadVoyASacarDinero_11m14s_ed_cita.mp4",
+  "2026-12-23 15:05 Instagram: publicando trial · 025_1_UKnowButWax_01m22s_ed_negativo.mp4",
+  "2026-12-23 15:06 Instagram: ¡publicado! trial · 025_1_UKnowButWax_01m22s_ed_negativo.mp4",
+  "2026-12-23 15:06 Facebook: ¡publicado! reel · 025_1_UKnowButWax_01m22s_ed_negativo.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4810,6 +4816,11 @@
    "archivo": "179_6_DeTuMaldadVoyASacarDinero_11m14s_ed_cita.mp4",
    "fecha": "2026-12-23T13:34:03+01:00",
    "id": "985408134652672"
+  },
+  {
+   "archivo": "025_1_UKnowButWax_01m22s_ed_negativo.mp4",
+   "fecha": "2026-12-23T15:06:30+01:00",
+   "id": "1683565076546614"
   }
  ],
  "frases_usadas": [
