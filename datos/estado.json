@@ -1721,6 +1721,12 @@
    "tipo": "normal",
    "fecha": "2026-12-23T20:33:56+01:00",
    "id": "17883321066563083"
+  },
+  {
+   "archivo": "149_6_DeTuMaldadVoyASacarDinero_10m12s_ed_cita.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-24T12:00:55+01:00",
+   "id": "17927700003545624"
   }
  ],
  "yt": [
@@ -2776,9 +2782,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-11 14:38 Instagram: ¡publicado! trial · 180_6_DeTuMaldadVoyASacarDinero_11m17s_ed_ficha2.mp4",
-  "2026-12-11 14:39 Facebook: ¡publicado! reel · 180_6_DeTuMaldadVoyASacarDinero_11m17s_ed_ficha2.mp4",
-  "2026-12-11 17:20 Instagram: publicando trial · 078_3_SeCumpleLaProfecía_05m05s_ed_ficha2.mp4",
   "2026-12-11 17:20 Instagram: ¡publicado! trial · 078_3_SeCumpleLaProfecía_05m05s_ed_ficha2.mp4",
   "2026-12-11 17:21 Facebook: ¡publicado! reel · 078_3_SeCumpleLaProfecía_05m05s_ed_ficha2.mp4",
   "2026-12-11 18:51 Instagram: publicando trial · 133_5_AunqueSeCaigaElCielo_09m06s_ed_negativo.mp4",
@@ -3075,7 +3078,10 @@
   "2026-12-23 20:34 Facebook: ¡publicado! reel · maqueta_2026-12-23_cuenta.mp4",
   "2026-12-24 04:07 Aprender: 54 de Instagram y 48 de YouTube · canciones: aunqueseau 1.64, detumaldad 1.07, thatbitchr 1.00 · plantillas: cita 1.50, ficha2 0.98, poster 0.91",
   "2026-12-24 04:07 YouTube: subido 121_4_ThatBitchReallyMadeMeSpiritual_08m08s_ed_negativo.mp4 · sale a las 31/12 14:00",
-  "2026-12-24 04:07 YouTube: subido 096_3_SeCumpleLaProfecía_05m54s_ed_ficha2.mp4 · sale a las 31/12 20:00"
+  "2026-12-24 04:07 YouTube: subido 096_3_SeCumpleLaProfecía_05m54s_ed_ficha2.mp4 · sale a las 31/12 20:00",
+  "2026-12-24 12:00 Instagram: publicando trial · 149_6_DeTuMaldadVoyASacarDinero_10m12s_ed_cita.mp4",
+  "2026-12-24 12:00 Instagram: ¡publicado! trial · 149_6_DeTuMaldadVoyASacarDinero_10m12s_ed_cita.mp4",
+  "2026-12-24 12:01 Facebook: ¡publicado! reel · 149_6_DeTuMaldadVoyASacarDinero_10m12s_ed_cita.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4927,6 +4933,11 @@
    "archivo": "maqueta_2026-12-23_cuenta.mp4",
    "fecha": "2026-12-23T20:34:06+01:00",
    "id": "1887382718950849"
+  },
+  {
+   "archivo": "149_6_DeTuMaldadVoyASacarDinero_10m12s_ed_cita.mp4",
+   "fecha": "2026-12-24T12:01:04+01:00",
+   "id": "2540701946424013"
   }
  ],
  "frases_usadas": [
