@@ -1757,6 +1757,12 @@
    "tipo": "trial",
    "fecha": "2026-12-24T19:09:38+01:00",
    "id": "18132782164852997"
+  },
+  {
+   "archivo": "maqueta_2026-12-24_cuenta.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-24T20:41:56+01:00",
+   "id": "17973006789213903"
   }
  ],
  "yt": [
@@ -2812,9 +2818,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-12 04:08 YouTube: subido 168_6_DeTuMaldadVoyASacarDinero_10m50s_ed_ficha2.mp4 · sale a las 16/12 20:00",
-  "2026-12-12 12:20 Instagram: publicando trial · 048_1_UKnowButWax_02m41s_ed_ficha2.mp4",
-  "2026-12-12 12:21 Instagram: ¡publicado! trial · 048_1_UKnowButWax_02m41s_ed_ficha2.mp4",
   "2026-12-12 12:21 Facebook: ¡publicado! reel · 048_1_UKnowButWax_02m41s_ed_ficha2.mp4",
   "2026-12-12 13:02 Instagram: publicando historia · maqueta_2026-12-12_cuenta.mp4",
   "2026-12-12 13:03 Instagram: ¡publicado! historia · maqueta_2026-12-12_cuenta.mp4",
@@ -3111,7 +3114,10 @@
   "2026-12-24 17:07 Facebook: ¡publicado! reel · 056_2_AunqueSeaUnRumor_03m30s_ed_tracklist.mp4",
   "2026-12-24 19:08 Instagram: publicando trial · 089_3_SeCumpleLaProfecía_05m32s_ed_cita.mp4",
   "2026-12-24 19:09 Instagram: ¡publicado! trial · 089_3_SeCumpleLaProfecía_05m32s_ed_cita.mp4",
-  "2026-12-24 19:09 Facebook: ¡publicado! reel · 089_3_SeCumpleLaProfecía_05m32s_ed_cita.mp4"
+  "2026-12-24 19:09 Facebook: ¡publicado! reel · 089_3_SeCumpleLaProfecía_05m32s_ed_cita.mp4",
+  "2026-12-24 20:41 Instagram: publicando normal · maqueta_2026-12-24_cuenta.mp4",
+  "2026-12-24 20:41 Instagram: ¡publicado! normal · maqueta_2026-12-24_cuenta.mp4",
+  "2026-12-24 20:42 Facebook: ¡publicado! reel · maqueta_2026-12-24_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -4988,6 +4994,11 @@
    "archivo": "089_3_SeCumpleLaProfecía_05m32s_ed_cita.mp4",
    "fecha": "2026-12-24T19:09:46+01:00",
    "id": "1171183635514070"
+  },
+  {
+   "archivo": "maqueta_2026-12-24_cuenta.mp4",
+   "fecha": "2026-12-24T20:42:06+01:00",
+   "id": "3091566271200609"
   }
  ],
  "frases_usadas": [
