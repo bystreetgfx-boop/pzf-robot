@@ -1727,6 +1727,12 @@
    "tipo": "trial",
    "fecha": "2026-12-24T12:00:55+01:00",
    "id": "17927700003545624"
+  },
+  {
+   "archivo": "maqueta_2026-12-24_cuenta.mp4",
+   "tipo": "historia",
+   "fecha": "2026-12-24T13:02:31+01:00",
+   "id": "18141410497793253"
   }
  ],
  "yt": [
@@ -2782,8 +2788,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-11 17:20 Instagram: ¡publicado! trial · 078_3_SeCumpleLaProfecía_05m05s_ed_ficha2.mp4",
-  "2026-12-11 17:21 Facebook: ¡publicado! reel · 078_3_SeCumpleLaProfecía_05m05s_ed_ficha2.mp4",
   "2026-12-11 18:51 Instagram: publicando trial · 133_5_AunqueSeCaigaElCielo_09m06s_ed_negativo.mp4",
   "2026-12-11 18:52 Instagram: ¡publicado! trial · 133_5_AunqueSeCaigaElCielo_09m06s_ed_negativo.mp4",
   "2026-12-11 18:52 Facebook: ¡publicado! reel · 133_5_AunqueSeCaigaElCielo_09m06s_ed_negativo.mp4",
@@ -3081,7 +3085,9 @@
   "2026-12-24 04:07 YouTube: subido 096_3_SeCumpleLaProfecía_05m54s_ed_ficha2.mp4 · sale a las 31/12 20:00",
   "2026-12-24 12:00 Instagram: publicando trial · 149_6_DeTuMaldadVoyASacarDinero_10m12s_ed_cita.mp4",
   "2026-12-24 12:00 Instagram: ¡publicado! trial · 149_6_DeTuMaldadVoyASacarDinero_10m12s_ed_cita.mp4",
-  "2026-12-24 12:01 Facebook: ¡publicado! reel · 149_6_DeTuMaldadVoyASacarDinero_10m12s_ed_cita.mp4"
+  "2026-12-24 12:01 Facebook: ¡publicado! reel · 149_6_DeTuMaldadVoyASacarDinero_10m12s_ed_cita.mp4",
+  "2026-12-24 13:01 Instagram: publicando historia · maqueta_2026-12-24_cuenta.mp4",
+  "2026-12-24 13:02 Instagram: ¡publicado! historia · maqueta_2026-12-24_cuenta.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
