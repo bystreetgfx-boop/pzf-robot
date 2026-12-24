@@ -2755,13 +2755,27 @@
    "titulo": "g0",
    "fecha": "2026-12-23T04:08:10+01:00",
    "publica": "2026-12-30T20:00+01:00"
+  },
+  {
+   "archivo": "121_4_ThatBitchReallyMadeMeSpiritual_08m08s_ed_negativo.mp4",
+   "trozo": "121",
+   "id": "uM4VTHj-jxI",
+   "titulo": "g1",
+   "fecha": "2026-12-24T04:07:27+01:00",
+   "publica": "2026-12-31T14:00+01:00"
+  },
+  {
+   "archivo": "096_3_SeCumpleLaProfecía_05m54s_ed_ficha2.mp4",
+   "trozo": "096",
+   "id": "VdpY3tw4ekg",
+   "titulo": "g1",
+   "fecha": "2026-12-24T04:07:30+01:00",
+   "publica": "2026-12-31T20:00+01:00"
   }
  ],
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-11 13:06 Instagram: ¡publicado! historia · maqueta_2026-12-11_cuenta.mp4",
-  "2026-12-11 14:37 Instagram: publicando trial · 180_6_DeTuMaldadVoyASacarDinero_11m17s_ed_ficha2.mp4",
   "2026-12-11 14:38 Instagram: ¡publicado! trial · 180_6_DeTuMaldadVoyASacarDinero_11m17s_ed_ficha2.mp4",
   "2026-12-11 14:39 Facebook: ¡publicado! reel · 180_6_DeTuMaldadVoyASacarDinero_11m17s_ed_ficha2.mp4",
   "2026-12-11 17:20 Instagram: publicando trial · 078_3_SeCumpleLaProfecía_05m05s_ed_ficha2.mp4",
@@ -3059,7 +3073,9 @@
   "2026-12-23 20:33 Instagram: publicando normal · maqueta_2026-12-23_cuenta.mp4",
   "2026-12-23 20:33 Instagram: ¡publicado! normal · maqueta_2026-12-23_cuenta.mp4",
   "2026-12-23 20:34 Facebook: ¡publicado! reel · maqueta_2026-12-23_cuenta.mp4",
-  "2026-12-24 04:07 Aprender: 54 de Instagram y 48 de YouTube · canciones: aunqueseau 1.64, detumaldad 1.07, thatbitchr 1.00 · plantillas: cita 1.50, ficha2 0.98, poster 0.91"
+  "2026-12-24 04:07 Aprender: 54 de Instagram y 48 de YouTube · canciones: aunqueseau 1.64, detumaldad 1.07, thatbitchr 1.00 · plantillas: cita 1.50, ficha2 0.98, poster 0.91",
+  "2026-12-24 04:07 YouTube: subido 121_4_ThatBitchReallyMadeMeSpiritual_08m08s_ed_negativo.mp4 · sale a las 31/12 14:00",
+  "2026-12-24 04:07 YouTube: subido 096_3_SeCumpleLaProfecía_05m54s_ed_ficha2.mp4 · sale a las 31/12 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
