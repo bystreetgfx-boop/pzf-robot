@@ -2813,13 +2813,27 @@
    "titulo": "g1",
    "fecha": "2026-12-24T04:07:30+01:00",
    "publica": "2026-12-31T20:00+01:00"
+  },
+  {
+   "archivo": "157_6_DeTuMaldadVoyASacarDinero_10m28s_ed_negativo.mp4",
+   "trozo": "157",
+   "id": "_XPMxmuTW9k",
+   "titulo": "g2",
+   "fecha": "2026-12-25T04:05:22+01:00",
+   "publica": "2027-01-01T14:00+01:00"
+  },
+  {
+   "archivo": "090_3_SeCumpleLaProfecía_05m36s_ed_ficha2.mp4",
+   "trozo": "090",
+   "id": "QcvUNw4o3hU",
+   "titulo": "g0",
+   "fecha": "2026-12-25T04:05:24+01:00",
+   "publica": "2027-01-01T20:00+01:00"
   }
  ],
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-12 13:02 Instagram: publicando historia · maqueta_2026-12-12_cuenta.mp4",
-  "2026-12-12 13:03 Instagram: ¡publicado! historia · maqueta_2026-12-12_cuenta.mp4",
   "2026-12-12 14:24 vigía: COTA -40 parado",
   "2026-12-12 14:44 Instagram: publicando trial · 168_6_DeTuMaldadVoyASacarDinero_10m50s_ed_ficha2.mp4",
   "2026-12-12 14:45 Instagram: ¡publicado! trial · 168_6_DeTuMaldadVoyASacarDinero_10m50s_ed_ficha2.mp4",
@@ -3117,7 +3131,9 @@
   "2026-12-24 20:41 Instagram: publicando normal · maqueta_2026-12-24_cuenta.mp4",
   "2026-12-24 20:41 Instagram: ¡publicado! normal · maqueta_2026-12-24_cuenta.mp4",
   "2026-12-24 20:42 Facebook: ¡publicado! reel · maqueta_2026-12-24_cuenta.mp4",
-  "2026-12-25 04:05 Aprender: 53 de Instagram y 50 de YouTube · canciones: aunqueseau 1.54, detumaldad 1.11, uknowbutwa 1.03 · plantillas: cita 1.46, ficha2 1.02, poster 1.01"
+  "2026-12-25 04:05 Aprender: 53 de Instagram y 50 de YouTube · canciones: aunqueseau 1.54, detumaldad 1.11, uknowbutwa 1.03 · plantillas: cita 1.46, ficha2 1.02, poster 1.01",
+  "2026-12-25 04:05 YouTube: subido 157_6_DeTuMaldadVoyASacarDinero_10m28s_ed_negativo.mp4 · sale a las 01/01 14:00",
+  "2026-12-25 04:05 YouTube: subido 090_3_SeCumpleLaProfecía_05m36s_ed_ficha2.mp4 · sale a las 01/01 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
