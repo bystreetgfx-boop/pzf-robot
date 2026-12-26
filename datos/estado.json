@@ -1799,6 +1799,12 @@
    "tipo": "normal",
    "fecha": "2026-12-25T20:49:59+01:00",
    "id": "18125360414289739"
+  },
+  {
+   "archivo": "125_4_ThatBitchReallyMadeMeSpiritual_08m20s_ed_cita.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-26T12:16:11+01:00",
+   "id": "17910722463353238"
   }
  ],
  "yt": [
@@ -2886,9 +2892,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-13 13:09 Instagram: publicando historia · maqueta_2026-12-13_cuenta.mp4",
-  "2026-12-13 13:09 Instagram: ¡publicado! historia · maqueta_2026-12-13_cuenta.mp4",
-  "2026-12-13 13:40 Instagram: publicando trial · 165_6_DeTuMaldadVoyASacarDinero_10m43s_ed_poster.mp4",
   "2026-12-13 13:41 Instagram: ¡publicado! trial · 165_6_DeTuMaldadVoyASacarDinero_10m43s_ed_poster.mp4",
   "2026-12-13 13:41 Facebook: ¡publicado! reel · 165_6_DeTuMaldadVoyASacarDinero_10m43s_ed_poster.mp4",
   "2026-12-13 15:22 Instagram: publicando trial · 120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4",
@@ -3185,7 +3188,10 @@
   "2026-12-25 20:50 Facebook: ¡publicado! reel · 135_5_AunqueSeCaigaElCielo_09m10s_ed_poster.mp4",
   "2026-12-26 04:03 Aprender: 53 de Instagram y 52 de YouTube · canciones: aunqueseau 1.59, detumaldad 1.07, uknowbutwa 0.98 · plantillas: cita 1.30, poster 1.00, ficha2 0.99",
   "2026-12-26 04:03 YouTube: subido 158_6_DeTuMaldadVoyASacarDinero_10m30s_ed_tracklist.mp4 · sale a las 02/01 14:00",
-  "2026-12-26 04:03 YouTube: subido 073_3_SeCumpleLaProfecía_04m53s_ed_negativo.mp4 · sale a las 02/01 20:00"
+  "2026-12-26 04:03 YouTube: subido 073_3_SeCumpleLaProfecía_04m53s_ed_negativo.mp4 · sale a las 02/01 20:00",
+  "2026-12-26 12:15 Instagram: publicando trial · 125_4_ThatBitchReallyMadeMeSpiritual_08m20s_ed_cita.mp4",
+  "2026-12-26 12:16 Instagram: ¡publicado! trial · 125_4_ThatBitchReallyMadeMeSpiritual_08m20s_ed_cita.mp4",
+  "2026-12-26 12:16 Facebook: ¡publicado! reel · 125_4_ThatBitchReallyMadeMeSpiritual_08m20s_ed_cita.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -5204,6 +5210,11 @@
    "archivo": "135_5_AunqueSeCaigaElCielo_09m10s_ed_poster.mp4",
    "fecha": "2026-12-25T20:50:09+01:00",
    "id": "1549878084017248"
+  },
+  {
+   "archivo": "125_4_ThatBitchReallyMadeMeSpiritual_08m20s_ed_cita.mp4",
+   "fecha": "2026-12-26T12:16:20+01:00",
+   "id": "1493381502946041"
   }
  ],
  "frases_usadas": [
