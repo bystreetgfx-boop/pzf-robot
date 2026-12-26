@@ -1811,6 +1811,12 @@
    "tipo": "trial",
    "fecha": "2026-12-26T13:58:07+01:00",
    "id": "18401476612229969"
+  },
+  {
+   "archivo": "016_1_UKnowButWax_00m51s_ed_mosaico.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-26T15:40:12+01:00",
+   "id": "18121240421151818"
   }
  ],
  "yt": [
@@ -2898,9 +2904,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-13 15:23 Instagram: ¡publicado! trial · 120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4",
-  "2026-12-13 15:23 Facebook: ¡publicado! reel · 120_4_ThatBitchReallyMadeMeSpiritual_08m04s_ed_ficha2.mp4",
-  "2026-12-13 17:35 Instagram: publicando trial · 136_5_AunqueSeCaigaElCielo_09m12s_ed_mosaico.mp4",
   "2026-12-13 17:36 Instagram: ¡publicado! trial · 136_5_AunqueSeCaigaElCielo_09m12s_ed_mosaico.mp4",
   "2026-12-13 17:36 Facebook: ¡publicado! reel · 136_5_AunqueSeCaigaElCielo_09m12s_ed_mosaico.mp4",
   "2026-12-13 19:07 Instagram: publicando trial · 095_3_SeCumpleLaProfecía_05m51s_ed_cita.mp4",
@@ -3197,7 +3200,10 @@
   "2026-12-26 12:16 Facebook: ¡publicado! reel · 125_4_ThatBitchReallyMadeMeSpiritual_08m20s_ed_cita.mp4",
   "2026-12-26 13:57 Instagram: publicando trial · 151_6_DeTuMaldadVoyASacarDinero_10m16s_ed_negativo.mp4",
   "2026-12-26 13:58 Instagram: ¡publicado! trial · 151_6_DeTuMaldadVoyASacarDinero_10m16s_ed_negativo.mp4",
-  "2026-12-26 13:58 Facebook: ¡publicado! reel · 151_6_DeTuMaldadVoyASacarDinero_10m16s_ed_negativo.mp4"
+  "2026-12-26 13:58 Facebook: ¡publicado! reel · 151_6_DeTuMaldadVoyASacarDinero_10m16s_ed_negativo.mp4",
+  "2026-12-26 15:39 Instagram: publicando trial · 016_1_UKnowButWax_00m51s_ed_mosaico.mp4",
+  "2026-12-26 15:40 Instagram: ¡publicado! trial · 016_1_UKnowButWax_00m51s_ed_mosaico.mp4",
+  "2026-12-26 15:40 Facebook: ¡publicado! reel · 016_1_UKnowButWax_00m51s_ed_mosaico.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -5226,6 +5232,11 @@
    "archivo": "151_6_DeTuMaldadVoyASacarDinero_10m16s_ed_negativo.mp4",
    "fecha": "2026-12-26T13:58:18+01:00",
    "id": "1762065218958085"
+  },
+  {
+   "archivo": "016_1_UKnowButWax_00m51s_ed_mosaico.mp4",
+   "fecha": "2026-12-26T15:40:20+01:00",
+   "id": "4810407059179701"
   }
  ],
  "frases_usadas": [
