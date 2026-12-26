@@ -1823,6 +1823,12 @@
    "tipo": "trial",
    "fecha": "2026-12-26T17:21:58+01:00",
    "id": "17897848755447811"
+  },
+  {
+   "archivo": "053_2_AunqueSeaUnRumor_03m23s_ed_cita.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-26T19:24:17+01:00",
+   "id": "18185122333439458"
   }
  ],
  "yt": [
@@ -2910,9 +2916,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-13 19:08 Instagram: ¡publicado! trial · 095_3_SeCumpleLaProfecía_05m51s_ed_cita.mp4",
-  "2026-12-13 19:08 Facebook: ¡publicado! reel · 095_3_SeCumpleLaProfecía_05m51s_ed_cita.mp4",
-  "2026-12-13 20:40 Instagram: publicando normal · maqueta_2026-12-13_cuenta.mp4",
   "2026-12-13 20:41 Instagram: ¡publicado! normal · maqueta_2026-12-13_cuenta.mp4",
   "2026-12-13 20:41 Facebook: ¡publicado! reel · maqueta_2026-12-13_cuenta.mp4",
   "2026-12-14 04:03 Aprender: 51 de Instagram y 28 de YouTube · canciones: aunqueseau 1.43, uknowbutwa 1.42, detumaldad 0.95 · plantillas: poster 1.34, ficha2 1.02, negativo 0.88",
@@ -3209,7 +3212,10 @@
   "2026-12-26 15:40 Facebook: ¡publicado! reel · 016_1_UKnowButWax_00m51s_ed_mosaico.mp4",
   "2026-12-26 17:21 Instagram: publicando trial · 087_3_SeCumpleLaProfecía_05m26s_ed_poster.mp4",
   "2026-12-26 17:21 Instagram: ¡publicado! trial · 087_3_SeCumpleLaProfecía_05m26s_ed_poster.mp4",
-  "2026-12-26 17:22 Facebook: ¡publicado! reel · 087_3_SeCumpleLaProfecía_05m26s_ed_poster.mp4"
+  "2026-12-26 17:22 Facebook: ¡publicado! reel · 087_3_SeCumpleLaProfecía_05m26s_ed_poster.mp4",
+  "2026-12-26 19:23 Instagram: publicando trial · 053_2_AunqueSeaUnRumor_03m23s_ed_cita.mp4",
+  "2026-12-26 19:24 Instagram: ¡publicado! trial · 053_2_AunqueSeaUnRumor_03m23s_ed_cita.mp4",
+  "2026-12-26 19:24 Facebook: ¡publicado! reel · 053_2_AunqueSeaUnRumor_03m23s_ed_cita.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -5248,6 +5254,11 @@
    "archivo": "087_3_SeCumpleLaProfecía_05m26s_ed_poster.mp4",
    "fecha": "2026-12-26T17:22:07+01:00",
    "id": "1152264764268911"
+  },
+  {
+   "archivo": "053_2_AunqueSeaUnRumor_03m23s_ed_cita.mp4",
+   "fecha": "2026-12-26T19:24:26+01:00",
+   "id": "4804454979841797"
   }
  ],
  "frases_usadas": [
