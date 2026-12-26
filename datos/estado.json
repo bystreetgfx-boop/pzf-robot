@@ -2865,13 +2865,27 @@
    "titulo": "g0",
    "fecha": "2026-12-25T04:05:24+01:00",
    "publica": "2027-01-01T20:00+01:00"
+  },
+  {
+   "archivo": "158_6_DeTuMaldadVoyASacarDinero_10m30s_ed_tracklist.mp4",
+   "trozo": "158",
+   "id": "In9vKnT_V6o",
+   "titulo": "g3",
+   "fecha": "2026-12-26T04:03:13+01:00",
+   "publica": "2027-01-02T14:00+01:00"
+  },
+  {
+   "archivo": "073_3_SeCumpleLaProfecía_04m53s_ed_negativo.mp4",
+   "trozo": "073",
+   "id": "VkWC8LDjZXI",
+   "titulo": "g3",
+   "fecha": "2026-12-26T04:03:15+01:00",
+   "publica": "2027-01-02T20:00+01:00"
   }
  ],
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-13 12:08 Instagram: ¡publicado! trial · 006_1_UKnowButWax_00m17s_ed_ficha2.mp4",
-  "2026-12-13 12:08 Facebook: ¡publicado! reel · 006_1_UKnowButWax_00m17s_ed_ficha2.mp4",
   "2026-12-13 13:09 Instagram: publicando historia · maqueta_2026-12-13_cuenta.mp4",
   "2026-12-13 13:09 Instagram: ¡publicado! historia · maqueta_2026-12-13_cuenta.mp4",
   "2026-12-13 13:40 Instagram: publicando trial · 165_6_DeTuMaldadVoyASacarDinero_10m43s_ed_poster.mp4",
@@ -3169,7 +3183,9 @@
   "2026-12-25 20:49 Instagram: publicando normal · 135_5_AunqueSeCaigaElCielo_09m10s_ed_poster.mp4",
   "2026-12-25 20:49 Instagram: ¡publicado! normal · 135_5_AunqueSeCaigaElCielo_09m10s_ed_poster.mp4",
   "2026-12-25 20:50 Facebook: ¡publicado! reel · 135_5_AunqueSeCaigaElCielo_09m10s_ed_poster.mp4",
-  "2026-12-26 04:03 Aprender: 53 de Instagram y 52 de YouTube · canciones: aunqueseau 1.59, detumaldad 1.07, uknowbutwa 0.98 · plantillas: cita 1.30, poster 1.00, ficha2 0.99"
+  "2026-12-26 04:03 Aprender: 53 de Instagram y 52 de YouTube · canciones: aunqueseau 1.59, detumaldad 1.07, uknowbutwa 0.98 · plantillas: cita 1.30, poster 1.00, ficha2 0.99",
+  "2026-12-26 04:03 YouTube: subido 158_6_DeTuMaldadVoyASacarDinero_10m30s_ed_tracklist.mp4 · sale a las 02/01 14:00",
+  "2026-12-26 04:03 YouTube: subido 073_3_SeCumpleLaProfecía_04m53s_ed_negativo.mp4 · sale a las 02/01 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
