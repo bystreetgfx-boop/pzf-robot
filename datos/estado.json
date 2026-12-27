@@ -1865,6 +1865,12 @@
    "tipo": "trial",
    "fecha": "2026-12-27T19:31:20+01:00",
    "id": "18130061018319492"
+  },
+  {
+   "archivo": "080_3_SeCumpleLaProfecía_05m08s_ed_tracklist.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-27T21:03:25+01:00",
+   "id": "17918801196657047"
   }
  ],
  "yt": [
@@ -2968,9 +2974,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-14 19:15 Instagram: publicando trial · 092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4",
-  "2026-12-14 19:16 Instagram: ¡publicado! trial · 092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4",
-  "2026-12-14 19:16 Facebook: ¡publicado! reel · 092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4",
   "2026-12-14 20:47 Instagram: publicando normal · maqueta_2026-12-14_cuenta.mp4",
   "2026-12-14 20:48 Instagram: ¡publicado! normal · maqueta_2026-12-14_cuenta.mp4",
   "2026-12-14 20:48 Facebook: ¡publicado! reel · maqueta_2026-12-14_cuenta.mp4",
@@ -3267,7 +3270,10 @@
   "2026-12-27 17:29 Facebook: ¡publicado! reel · 131_5_AunqueSeCaigaElCielo_09m01s_ed_cita.mp4",
   "2026-12-27 19:30 Instagram: publicando trial · 058_2_AunqueSeaUnRumor_03m39s_ed_mosaico.mp4",
   "2026-12-27 19:31 Instagram: ¡publicado! trial · 058_2_AunqueSeaUnRumor_03m39s_ed_mosaico.mp4",
-  "2026-12-27 19:31 Facebook: ¡publicado! reel · 058_2_AunqueSeaUnRumor_03m39s_ed_mosaico.mp4"
+  "2026-12-27 19:31 Facebook: ¡publicado! reel · 058_2_AunqueSeaUnRumor_03m39s_ed_mosaico.mp4",
+  "2026-12-27 21:02 Instagram: publicando normal · 080_3_SeCumpleLaProfecía_05m08s_ed_tracklist.mp4",
+  "2026-12-27 21:03 Instagram: ¡publicado! normal · 080_3_SeCumpleLaProfecía_05m08s_ed_tracklist.mp4",
+  "2026-12-27 21:03 Facebook: ¡publicado! reel · 080_3_SeCumpleLaProfecía_05m08s_ed_tracklist.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -5398,6 +5404,11 @@
    "archivo": "058_2_AunqueSeaUnRumor_03m39s_ed_mosaico.mp4",
    "fecha": "2026-12-27T19:31:32+01:00",
    "id": "1697187375475253"
+  },
+  {
+   "archivo": "080_3_SeCumpleLaProfecía_05m08s_ed_tracklist.mp4",
+   "fecha": "2026-12-27T21:03:34+01:00",
+   "id": "1136156082753855"
   }
  ],
  "frases_usadas": [
