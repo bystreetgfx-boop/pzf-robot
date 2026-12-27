@@ -2917,13 +2917,27 @@
    "titulo": "g3",
    "fecha": "2026-12-26T04:03:15+01:00",
    "publica": "2027-01-02T20:00+01:00"
+  },
+  {
+   "archivo": "127_4_ThatBitchReallyMadeMeSpiritual_08m26s_ed_negativo.mp4",
+   "trozo": "127",
+   "id": "7QAbZoyveYw",
+   "titulo": "g2",
+   "fecha": "2026-12-27T04:09:12+01:00",
+   "publica": "2027-01-03T14:00+01:00"
+  },
+  {
+   "archivo": "176_6_DeTuMaldadVoyASacarDinero_11m07s_ed_tracklist.mp4",
+   "trozo": "176",
+   "id": "ywkzyZGitdo",
+   "titulo": "g1",
+   "fecha": "2026-12-27T04:09:15+01:00",
+   "publica": "2027-01-03T20:00+01:00"
   }
  ],
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-14 04:03 YouTube: subido maqueta_2026-12-19_cuenta.mp4 · sale a las 19/12 14:00",
-  "2026-12-14 04:03 YouTube: subido 105_4_ThatBitchReallyMadeMeSpiritual_07m01s_ed_poster.mp4 · sale a las 19/12 20:00",
   "2026-12-14 12:15 Instagram: publicando trial · 031_1_UKnowButWax_01m47s_ed_negativo.mp4",
   "2026-12-14 12:16 Instagram: ¡publicado! trial · 031_1_UKnowButWax_01m47s_ed_negativo.mp4",
   "2026-12-14 12:16 Facebook: ¡publicado! reel · 031_1_UKnowButWax_01m47s_ed_negativo.mp4",
@@ -3221,7 +3235,9 @@
   "2026-12-26 20:55 Instagram: publicando normal · 138_5_AunqueSeCaigaElCielo_09m17s_ed_ficha2.mp4",
   "2026-12-26 20:56 Instagram: ¡publicado! normal · 138_5_AunqueSeCaigaElCielo_09m17s_ed_ficha2.mp4",
   "2026-12-26 20:56 Facebook: ¡publicado! reel · 138_5_AunqueSeCaigaElCielo_09m17s_ed_ficha2.mp4",
-  "2026-12-27 04:09 Aprender: 53 de Instagram y 54 de YouTube · canciones: aunqueseau 1.49, thatbitchr 1.13, detumaldad 0.98 · plantillas: cita 1.35, poster 1.13, ficha2 0.91"
+  "2026-12-27 04:09 Aprender: 53 de Instagram y 54 de YouTube · canciones: aunqueseau 1.49, thatbitchr 1.13, detumaldad 0.98 · plantillas: cita 1.35, poster 1.13, ficha2 0.91",
+  "2026-12-27 04:09 YouTube: subido 127_4_ThatBitchReallyMadeMeSpiritual_08m26s_ed_negativo.mp4 · sale a las 03/01 14:00",
+  "2026-12-27 04:09 YouTube: subido 176_6_DeTuMaldadVoyASacarDinero_11m07s_ed_tracklist.mp4 · sale a las 03/01 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
