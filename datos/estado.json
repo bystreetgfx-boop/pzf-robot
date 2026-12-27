@@ -1859,6 +1859,12 @@
    "tipo": "trial",
    "fecha": "2026-12-27T17:28:57+01:00",
    "id": "18120757685169452"
+  },
+  {
+   "archivo": "058_2_AunqueSeaUnRumor_03m39s_ed_mosaico.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-27T19:31:20+01:00",
+   "id": "18130061018319492"
   }
  ],
  "yt": [
@@ -2962,9 +2968,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-14 17:43 Instagram: publicando trial · 148_5_AunqueSeCaigaElCielo_09m36s_ed_mosaico.mp4",
-  "2026-12-14 17:44 Instagram: ¡publicado! trial · 148_5_AunqueSeCaigaElCielo_09m36s_ed_mosaico.mp4",
-  "2026-12-14 17:44 Facebook: ¡publicado! reel · 148_5_AunqueSeCaigaElCielo_09m36s_ed_mosaico.mp4",
   "2026-12-14 19:15 Instagram: publicando trial · 092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4",
   "2026-12-14 19:16 Instagram: ¡publicado! trial · 092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4",
   "2026-12-14 19:16 Facebook: ¡publicado! reel · 092_3_SeCumpleLaProfecía_05m40s_ed_tracklist.mp4",
@@ -3261,7 +3264,10 @@
   "2026-12-27 15:47 Facebook: ¡publicado! reel · 019_1_UKnowButWax_01m04s_ed_negativo.mp4",
   "2026-12-27 17:28 Instagram: publicando trial · 131_5_AunqueSeCaigaElCielo_09m01s_ed_cita.mp4",
   "2026-12-27 17:28 Instagram: ¡publicado! trial · 131_5_AunqueSeCaigaElCielo_09m01s_ed_cita.mp4",
-  "2026-12-27 17:29 Facebook: ¡publicado! reel · 131_5_AunqueSeCaigaElCielo_09m01s_ed_cita.mp4"
+  "2026-12-27 17:29 Facebook: ¡publicado! reel · 131_5_AunqueSeCaigaElCielo_09m01s_ed_cita.mp4",
+  "2026-12-27 19:30 Instagram: publicando trial · 058_2_AunqueSeaUnRumor_03m39s_ed_mosaico.mp4",
+  "2026-12-27 19:31 Instagram: ¡publicado! trial · 058_2_AunqueSeaUnRumor_03m39s_ed_mosaico.mp4",
+  "2026-12-27 19:31 Facebook: ¡publicado! reel · 058_2_AunqueSeaUnRumor_03m39s_ed_mosaico.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -5387,6 +5393,11 @@
    "archivo": "131_5_AunqueSeCaigaElCielo_09m01s_ed_cita.mp4",
    "fecha": "2026-12-27T17:29:07+01:00",
    "id": "1025536400179459"
+  },
+  {
+   "archivo": "058_2_AunqueSeaUnRumor_03m39s_ed_mosaico.mp4",
+   "fecha": "2026-12-27T19:31:32+01:00",
+   "id": "1697187375475253"
   }
  ],
  "frases_usadas": [
