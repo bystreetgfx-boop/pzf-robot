@@ -2969,13 +2969,27 @@
    "titulo": "g1",
    "fecha": "2026-12-27T04:09:15+01:00",
    "publica": "2027-01-03T20:00+01:00"
+  },
+  {
+   "archivo": "122_4_ThatBitchReallyMadeMeSpiritual_08m11s_ed_tracklist.mp4",
+   "trozo": "122",
+   "id": "S8-kJqkXZc8",
+   "titulo": "g2",
+   "fecha": "2026-12-28T04:06:10+01:00",
+   "publica": "2027-01-04T14:00+01:00"
+  },
+  {
+   "archivo": "053_2_AunqueSeaUnRumor_03m23s_ed_cita.mp4",
+   "trozo": "053",
+   "id": "-wp2gtAUfk0",
+   "titulo": "g3",
+   "fecha": "2026-12-28T04:06:13+01:00",
+   "publica": "2027-01-04T20:00+01:00"
   }
  ],
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-14 20:48 Instagram: ¡publicado! normal · maqueta_2026-12-14_cuenta.mp4",
-  "2026-12-14 20:48 Facebook: ¡publicado! reel · maqueta_2026-12-14_cuenta.mp4",
   "2026-12-15 04:01 Aprender: 52 de Instagram y 30 de YouTube · canciones: uknowbutwa 1.44, aunqueseau 1.37, aunqueseca 1.04 · plantillas: poster 1.36, mosaico 1.17, ficha2 1.02",
   "2026-12-15 04:01 YouTube: subido maqueta_2026-12-20_cuenta.mp4 · sale a las 20/12 14:00",
   "2026-12-15 04:01 YouTube: subido 178_6_DeTuMaldadVoyASacarDinero_11m14s_ed_mosaico.mp4 · sale a las 20/12 20:00",
@@ -3273,7 +3287,9 @@
   "2026-12-27 21:02 Instagram: publicando normal · 080_3_SeCumpleLaProfecía_05m08s_ed_tracklist.mp4",
   "2026-12-27 21:03 Instagram: ¡publicado! normal · 080_3_SeCumpleLaProfecía_05m08s_ed_tracklist.mp4",
   "2026-12-27 21:03 Facebook: ¡publicado! reel · 080_3_SeCumpleLaProfecía_05m08s_ed_tracklist.mp4",
-  "2026-12-28 04:06 Aprender: 53 de Instagram y 56 de YouTube · canciones: aunqueseau 1.57, aunqueseca 1.24, thatbitchr 1.11 · plantillas: cita 1.39, ficha2 1.10, poster 1.07"
+  "2026-12-28 04:06 Aprender: 53 de Instagram y 56 de YouTube · canciones: aunqueseau 1.57, aunqueseca 1.24, thatbitchr 1.11 · plantillas: cita 1.39, ficha2 1.10, poster 1.07",
+  "2026-12-28 04:06 YouTube: subido 122_4_ThatBitchReallyMadeMeSpiritual_08m11s_ed_tracklist.mp4 · sale a las 04/01 14:00",
+  "2026-12-28 04:06 YouTube: subido 053_2_AunqueSeaUnRumor_03m23s_ed_cita.mp4 · sale a las 04/01 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
