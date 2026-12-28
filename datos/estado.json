@@ -1871,6 +1871,12 @@
    "tipo": "normal",
    "fecha": "2026-12-27T21:03:25+01:00",
    "id": "17918801196657047"
+  },
+  {
+   "archivo": "061_2_AunqueSeaUnRumor_03m51s_ed_negativo.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-28T12:30:36+01:00",
+   "id": "18119610587183753"
   }
  ],
  "yt": [
@@ -2990,9 +2996,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-15 04:01 Aprender: 52 de Instagram y 30 de YouTube · canciones: uknowbutwa 1.44, aunqueseau 1.37, aunqueseca 1.04 · plantillas: poster 1.36, mosaico 1.17, ficha2 1.02",
-  "2026-12-15 04:01 YouTube: subido maqueta_2026-12-20_cuenta.mp4 · sale a las 20/12 14:00",
-  "2026-12-15 04:01 YouTube: subido 178_6_DeTuMaldadVoyASacarDinero_11m14s_ed_mosaico.mp4 · sale a las 20/12 20:00",
   "2026-12-15 04:01 YouTube: subido maqueta_2026-12-21_cuenta.mp4 · sale a las 21/12 14:00",
   "2026-12-15 12:24 Instagram: publicando trial · 047_1_UKnowButWax_02m34s_ed_cita.mp4",
   "2026-12-15 12:25 Instagram: ¡publicado! trial · 047_1_UKnowButWax_02m34s_ed_cita.mp4",
@@ -3289,7 +3292,10 @@
   "2026-12-27 21:03 Facebook: ¡publicado! reel · 080_3_SeCumpleLaProfecía_05m08s_ed_tracklist.mp4",
   "2026-12-28 04:06 Aprender: 53 de Instagram y 56 de YouTube · canciones: aunqueseau 1.57, aunqueseca 1.24, thatbitchr 1.11 · plantillas: cita 1.39, ficha2 1.10, poster 1.07",
   "2026-12-28 04:06 YouTube: subido 122_4_ThatBitchReallyMadeMeSpiritual_08m11s_ed_tracklist.mp4 · sale a las 04/01 14:00",
-  "2026-12-28 04:06 YouTube: subido 053_2_AunqueSeaUnRumor_03m23s_ed_cita.mp4 · sale a las 04/01 20:00"
+  "2026-12-28 04:06 YouTube: subido 053_2_AunqueSeaUnRumor_03m23s_ed_cita.mp4 · sale a las 04/01 20:00",
+  "2026-12-28 12:29 Instagram: publicando trial · 061_2_AunqueSeaUnRumor_03m51s_ed_negativo.mp4",
+  "2026-12-28 12:30 Instagram: ¡publicado! trial · 061_2_AunqueSeaUnRumor_03m51s_ed_negativo.mp4",
+  "2026-12-28 12:30 Facebook: ¡publicado! reel · 061_2_AunqueSeaUnRumor_03m51s_ed_negativo.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -5482,6 +5488,11 @@
    "archivo": "080_3_SeCumpleLaProfecía_05m08s_ed_tracklist.mp4",
    "fecha": "2026-12-27T21:03:34+01:00",
    "id": "1136156082753855"
+  },
+  {
+   "archivo": "061_2_AunqueSeaUnRumor_03m51s_ed_negativo.mp4",
+   "fecha": "2026-12-28T12:30:44+01:00",
+   "id": "2292025808387716"
   }
  ],
  "frases_usadas": [
