@@ -1,24 +1,22 @@
-# Informe analista · 2026-12-21
-⚠️ Pocos datos: YT solo 6 vídeos por semana. Orientativo.
+# Informe analista · 2026-12-28
+⚠️ Pocos datos (YT 8 trozos/semana, cuenta atrás hasta el 24 dic). Orientativo.
 
-📈 14-20 dic vs 7-13 dic:
-• YT trozos (20:00): 27,7 de media (6) vs 20,3 (6). Sube, pero antes de 2 Shorts/día eran ~16; con n=6 aún no es concluyente.
-• IG trozos (trial): 51,1 (30) vs 36,1 (30).
-• Seguidores 13→20 dic: IG 1566→1586 (+20), YT 204→204.
+📈 21-27 dic vs 14-20:
+• YT trozos: 47,8 de media (8) vs 28,4 (7). Antes de los 2 Shorts/día eran ~16.
+• IG trozos: 54,9 (31) vs 51,1 (35).
+• Cuenta atrás IG: 321 (4) vs 367 (7). YT: 35 (4) vs 6,9 (7), pero sale de un 122; el resto, 2-10.
+• Seguidores 20→27 dic: IG 1586→1581, YT 204→205.
 
 🥇 Mejor:
-• IG: plantilla cita 85,4 (7); AunqueSeaUnRumor 89,3 (3); horas 12-16h (16h: 88,5, solo 2).
-• YT: DeTuMaldad 34,7 (3); negativo 47 (1 vídeo).
-• Cuenta atrás IG: 336 de media (6), pero baja cada día: 432 el 14 → 315 el 19 (7-13 dic: 412).
+• IG: poster 124 (3), ficha2 90,5 (4); AunqueSeCaigaElCielo 228 (3); hora 20h: 171 (4).
+• YT: ThatBitch… 65 (3); título tipo g3: 158 (1 vídeo); 14h: 107,5 (2).
 
 🐢 Peor:
-• Cuenta atrás en YT (14:00): 3,3 (6) vs 9,4 (7); 0 visitas 4 de 6 días.
-• IG tracklist 13 (6) y las 18h: 0 de media (4).
-• IG AunqueSeCaigaElCielo 11,7 (6).
+• IG mosaico 11,8 (6) vs 42,4 (8) la semana anterior; SeCumpleLaProfecía 7,8 (4).
+• IG 16h y 18h: 20 y 21 (3 y 2).
 
-🛑 Dejar: subir la cuenta atrás a YT a las 14:00. Va a 0-19 visitas y ocupa uno de los 2 huecos diarios.
+🛑 Dejar: mosaico en IG. Cae de 42 a 12 y es la plantilla con más vídeos esta semana.
 
-🧪 Probar: esos huecos de 14:00 para un trozo en YT. Se mide con la media de esos 7 vídeos frente a 3,3.
-Y mover los trial de IG de las 18h a las 12-16h; se mide con la media a 7 días frente a 0 (18h).
+🧪 Probar: 3 trozos de AunqueSeCaigaElCielo con poster en IG a las 20h. Se mide si pasan de 55 visitas (media de IG). Con n=3 solo es una pista.
 
-💡 Idea: otro one shot de estudio o crew tipo Gilberto. En 7-13 dic dio 1728 en IG y 71 en YT. No hay uno nuevo desde el 7 dic.
+💡 Grabar: clip de estudio de 15 s del día que se cierra la maqueta, con el beat de fondo. Es la línea que dio 500-1000 visitas.
