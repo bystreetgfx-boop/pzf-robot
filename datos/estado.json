@@ -3021,13 +3021,27 @@
    "titulo": "g3",
    "fecha": "2026-12-28T04:06:13+01:00",
    "publica": "2027-01-04T20:00+01:00"
+  },
+  {
+   "archivo": "170_6_DeTuMaldadVoyASacarDinero_10m54s_ed_tracklist.mp4",
+   "trozo": "170",
+   "id": "tbeoQPlGtOg",
+   "titulo": "g0",
+   "fecha": "2026-12-29T04:03:59+01:00",
+   "publica": "2027-01-05T14:00+01:00"
+  },
+  {
+   "archivo": "143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4",
+   "trozo": "143",
+   "id": "bDFP92JpZxQ",
+   "titulo": "g3",
+   "fecha": "2026-12-29T04:04:01+01:00",
+   "publica": "2027-01-05T20:00+01:00"
   }
  ],
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-15 19:26 Instagram: ¡publicado! trial · 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4",
-  "2026-12-15 19:27 Facebook: ¡publicado! reel · 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4",
   "2026-12-15 20:58 Instagram: publicando normal · maqueta_2026-12-15_cuenta.mp4",
   "2026-12-15 20:59 Instagram: ¡publicado! normal · maqueta_2026-12-15_cuenta.mp4",
   "2026-12-15 20:59 Facebook: ¡publicado! reel · maqueta_2026-12-15_cuenta.mp4",
@@ -3325,7 +3339,9 @@
   "2026-12-28 21:10 Instagram: publicando normal · 130_5_AunqueSeCaigaElCielo_08m58s_ed_mosaico.mp4",
   "2026-12-28 21:11 Instagram: ¡publicado! normal · 130_5_AunqueSeCaigaElCielo_08m58s_ed_mosaico.mp4",
   "2026-12-28 21:11 Facebook: ¡publicado! reel · 130_5_AunqueSeCaigaElCielo_08m58s_ed_mosaico.mp4",
-  "2026-12-29 04:03 Aprender: 53 de Instagram y 58 de YouTube · canciones: aunqueseau 1.51, aunqueseca 1.32, thatbitchr 1.15 · plantillas: cita 1.45, ficha2 1.12, poster 1.07"
+  "2026-12-29 04:03 Aprender: 53 de Instagram y 58 de YouTube · canciones: aunqueseau 1.51, aunqueseca 1.32, thatbitchr 1.15 · plantillas: cita 1.45, ficha2 1.12, poster 1.07",
+  "2026-12-29 04:03 YouTube: subido 170_6_DeTuMaldadVoyASacarDinero_10m54s_ed_tracklist.mp4 · sale a las 05/01 14:00",
+  "2026-12-29 04:04 YouTube: subido 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4 · sale a las 05/01 20:00"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {},
