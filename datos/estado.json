@@ -1913,6 +1913,12 @@
    "tipo": "trial",
    "fecha": "2026-12-29T12:37:45+01:00",
    "id": "18083382611448051"
+  },
+  {
+   "archivo": "122_4_ThatBitchReallyMadeMeSpiritual_08m11s_ed_tracklist.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-29T14:19:31+01:00",
+   "id": "18361729180291704"
   }
  ],
  "yt": [
@@ -3048,9 +3054,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-15 22:10 vigía: COTA -40 parado",
-  "2026-12-16 04:02 Aprender: 52 de Instagram y 32 de YouTube · canciones: aunqueseau 1.34, uknowbutwa 1.25, detumaldad 1.01 · plantillas: poster 1.17, ficha2 1.07, mosaico 1.03",
-  "2026-12-16 04:02 YouTube: subido 166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4 · sale a las 21/12 20:00",
   "2026-12-16 04:02 YouTube: subido maqueta_2026-12-22_cuenta.mp4 · sale a las 22/12 14:00",
   "2026-12-16 04:02 YouTube: subido 180_6_DeTuMaldadVoyASacarDinero_11m17s_ed_ficha2.mp4 · sale a las 22/12 20:00",
   "2026-12-16 12:26 Instagram: publicando trial · 034_1_UKnowButWax_01m54s_ed_mosaico.mp4",
@@ -3347,7 +3350,10 @@
   "2026-12-29 04:04 YouTube: subido 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4 · sale a las 05/01 20:00",
   "2026-12-29 12:37 Instagram: publicando trial · 167_6_DeTuMaldadVoyASacarDinero_10m49s_ed_cita.mp4",
   "2026-12-29 12:37 Instagram: ¡publicado! trial · 167_6_DeTuMaldadVoyASacarDinero_10m49s_ed_cita.mp4",
-  "2026-12-29 12:37 Facebook: ¡publicado! reel · 167_6_DeTuMaldadVoyASacarDinero_10m49s_ed_cita.mp4"
+  "2026-12-29 12:37 Facebook: ¡publicado! reel · 167_6_DeTuMaldadVoyASacarDinero_10m49s_ed_cita.mp4",
+  "2026-12-29 14:18 Instagram: publicando trial · 122_4_ThatBitchReallyMadeMeSpiritual_08m11s_ed_tracklist.mp4",
+  "2026-12-29 14:19 Instagram: ¡publicado! trial · 122_4_ThatBitchReallyMadeMeSpiritual_08m11s_ed_tracklist.mp4",
+  "2026-12-29 14:19 Facebook: ¡publicado! reel · 122_4_ThatBitchReallyMadeMeSpiritual_08m11s_ed_tracklist.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -5632,6 +5638,11 @@
    "archivo": "167_6_DeTuMaldadVoyASacarDinero_10m49s_ed_cita.mp4",
    "fecha": "2026-12-29T12:37:57+01:00",
    "id": "1761150188579959"
+  },
+  {
+   "archivo": "122_4_ThatBitchReallyMadeMeSpiritual_08m11s_ed_tracklist.mp4",
+   "fecha": "2026-12-29T14:19:42+01:00",
+   "id": "1196192136332330"
   }
  ],
  "frases_usadas": [
