@@ -1925,6 +1925,12 @@
    "tipo": "trial",
    "fecha": "2026-12-29T16:02:21+01:00",
    "id": "17947331079400460"
+  },
+  {
+   "archivo": "052_2_AunqueSeaUnRumor_03m18s_ed_mosaico.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-29T17:44:22+01:00",
+   "id": "18225003127358406"
   }
  ],
  "yt": [
@@ -3060,9 +3066,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-16 12:26 Instagram: ¡publicado! trial · 034_1_UKnowButWax_01m54s_ed_mosaico.mp4",
-  "2026-12-16 12:27 Facebook: ¡publicado! reel · 034_1_UKnowButWax_01m54s_ed_mosaico.mp4",
-  "2026-12-16 13:07 Instagram: publicando historia · maqueta_2026-12-16_cuenta.mp4",
   "2026-12-16 13:08 Instagram: ¡publicado! historia · maqueta_2026-12-16_cuenta.mp4",
   "2026-12-16 14:09 Instagram: publicando trial · 157_6_DeTuMaldadVoyASacarDinero_10m28s_ed_negativo.mp4",
   "2026-12-16 14:09 Instagram: ¡publicado! trial · 157_6_DeTuMaldadVoyASacarDinero_10m28s_ed_negativo.mp4",
@@ -3359,7 +3362,10 @@
   "2026-12-29 14:19 Facebook: ¡publicado! reel · 122_4_ThatBitchReallyMadeMeSpiritual_08m11s_ed_tracklist.mp4",
   "2026-12-29 16:00 Instagram: publicando trial · 003_1_UKnowButWax_00m09s_ed_poster.mp4",
   "2026-12-29 16:02 Instagram: ¡publicado! trial · 003_1_UKnowButWax_00m09s_ed_poster.mp4",
-  "2026-12-29 16:02 Facebook: ¡publicado! reel · 003_1_UKnowButWax_00m09s_ed_poster.mp4"
+  "2026-12-29 16:02 Facebook: ¡publicado! reel · 003_1_UKnowButWax_00m09s_ed_poster.mp4",
+  "2026-12-29 17:43 Instagram: publicando trial · 052_2_AunqueSeaUnRumor_03m18s_ed_mosaico.mp4",
+  "2026-12-29 17:44 Instagram: ¡publicado! trial · 052_2_AunqueSeaUnRumor_03m18s_ed_mosaico.mp4",
+  "2026-12-29 17:44 Facebook: ¡publicado! reel · 052_2_AunqueSeaUnRumor_03m18s_ed_mosaico.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -5654,6 +5660,11 @@
    "archivo": "003_1_UKnowButWax_00m09s_ed_poster.mp4",
    "fecha": "2026-12-29T16:02:29+01:00",
    "id": "1167655712832378"
+  },
+  {
+   "archivo": "052_2_AunqueSeaUnRumor_03m18s_ed_mosaico.mp4",
+   "fecha": "2026-12-29T17:44:31+01:00",
+   "id": "1691552392664806"
   }
  ],
  "frases_usadas": [
