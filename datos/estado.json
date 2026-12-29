@@ -1907,6 +1907,12 @@
    "tipo": "normal",
    "fecha": "2026-12-28T21:11:18+01:00",
    "id": "18132485821910603"
+  },
+  {
+   "archivo": "167_6_DeTuMaldadVoyASacarDinero_10m49s_ed_cita.mp4",
+   "tipo": "trial",
+   "fecha": "2026-12-29T12:37:45+01:00",
+   "id": "18083382611448051"
   }
  ],
  "yt": [
@@ -3042,9 +3048,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-15 20:58 Instagram: publicando normal · maqueta_2026-12-15_cuenta.mp4",
-  "2026-12-15 20:59 Instagram: ¡publicado! normal · maqueta_2026-12-15_cuenta.mp4",
-  "2026-12-15 20:59 Facebook: ¡publicado! reel · maqueta_2026-12-15_cuenta.mp4",
   "2026-12-15 22:10 vigía: COTA -40 parado",
   "2026-12-16 04:02 Aprender: 52 de Instagram y 32 de YouTube · canciones: aunqueseau 1.34, uknowbutwa 1.25, detumaldad 1.01 · plantillas: poster 1.17, ficha2 1.07, mosaico 1.03",
   "2026-12-16 04:02 YouTube: subido 166_6_DeTuMaldadVoyASacarDinero_10m45s_ed_mosaico.mp4 · sale a las 21/12 20:00",
@@ -3341,7 +3344,10 @@
   "2026-12-28 21:11 Facebook: ¡publicado! reel · 130_5_AunqueSeCaigaElCielo_08m58s_ed_mosaico.mp4",
   "2026-12-29 04:03 Aprender: 53 de Instagram y 58 de YouTube · canciones: aunqueseau 1.51, aunqueseca 1.32, thatbitchr 1.15 · plantillas: cita 1.45, ficha2 1.12, poster 1.07",
   "2026-12-29 04:03 YouTube: subido 170_6_DeTuMaldadVoyASacarDinero_10m54s_ed_tracklist.mp4 · sale a las 05/01 14:00",
-  "2026-12-29 04:04 YouTube: subido 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4 · sale a las 05/01 20:00"
+  "2026-12-29 04:04 YouTube: subido 143_5_AunqueSeCaigaElCielo_09m23s_ed_cita.mp4 · sale a las 05/01 20:00",
+  "2026-12-29 12:37 Instagram: publicando trial · 167_6_DeTuMaldadVoyASacarDinero_10m49s_ed_cita.mp4",
+  "2026-12-29 12:37 Instagram: ¡publicado! trial · 167_6_DeTuMaldadVoyASacarDinero_10m49s_ed_cita.mp4",
+  "2026-12-29 12:37 Facebook: ¡publicado! reel · 167_6_DeTuMaldadVoyASacarDinero_10m49s_ed_cita.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -5621,6 +5627,11 @@
    "archivo": "130_5_AunqueSeCaigaElCielo_08m58s_ed_mosaico.mp4",
    "fecha": "2026-12-28T21:11:28+01:00",
    "id": "4780687748819331"
+  },
+  {
+   "archivo": "167_6_DeTuMaldadVoyASacarDinero_10m49s_ed_cita.mp4",
+   "fecha": "2026-12-29T12:37:57+01:00",
+   "id": "1761150188579959"
   }
  ],
  "frases_usadas": [
