@@ -1937,6 +1937,12 @@
    "tipo": "trial",
    "fecha": "2026-12-29T19:46:37+01:00",
    "id": "18107282276654626"
+  },
+  {
+   "archivo": "146_5_AunqueSeCaigaElCielo_09m31s_ed_tracklist.mp4",
+   "tipo": "normal",
+   "fecha": "2026-12-29T21:19:17+01:00",
+   "id": "18129516203514297"
   }
  ],
  "yt": [
@@ -3072,9 +3078,6 @@
  "freno_hasta": null,
  "fallos": {},
  "diario": [
-  "2026-12-16 14:09 Facebook: ¡publicado! reel · 157_6_DeTuMaldadVoyASacarDinero_10m28s_ed_negativo.mp4",
-  "2026-12-16 15:51 Instagram: publicando trial · 119_4_ThatBitchReallyMadeMeSpiritual_07m59s_ed_cita.mp4",
-  "2026-12-16 15:51 Instagram: ¡publicado! trial · 119_4_ThatBitchReallyMadeMeSpiritual_07m59s_ed_cita.mp4",
   "2026-12-16 15:51 Facebook: ¡publicado! reel · 119_4_ThatBitchReallyMadeMeSpiritual_07m59s_ed_cita.mp4",
   "2026-12-16 18:03 Instagram: publicando trial · 134_5_AunqueSeCaigaElCielo_09m07s_ed_tracklist.mp4",
   "2026-12-16 18:04 Instagram: ¡publicado! trial · 134_5_AunqueSeCaigaElCielo_09m07s_ed_tracklist.mp4",
@@ -3371,7 +3374,10 @@
   "2026-12-29 17:44 Facebook: ¡publicado! reel · 052_2_AunqueSeaUnRumor_03m18s_ed_mosaico.mp4",
   "2026-12-29 19:46 Instagram: publicando trial · 077_3_SeCumpleLaProfecía_05m03s_ed_cita.mp4",
   "2026-12-29 19:46 Instagram: ¡publicado! trial · 077_3_SeCumpleLaProfecía_05m03s_ed_cita.mp4",
-  "2026-12-29 19:46 Facebook: ¡publicado! reel · 077_3_SeCumpleLaProfecía_05m03s_ed_cita.mp4"
+  "2026-12-29 19:46 Facebook: ¡publicado! reel · 077_3_SeCumpleLaProfecía_05m03s_ed_cita.mp4",
+  "2026-12-29 21:18 Instagram: publicando normal · 146_5_AunqueSeCaigaElCielo_09m31s_ed_tracklist.mp4",
+  "2026-12-29 21:19 Instagram: ¡publicado! normal · 146_5_AunqueSeCaigaElCielo_09m31s_ed_tracklist.mp4",
+  "2026-12-29 21:19 Facebook: ¡publicado! reel · 146_5_AunqueSeCaigaElCielo_09m31s_ed_tracklist.mp4"
  ],
  "aviso_fb": "2026-12-02",
  "respuestas_dia": {
@@ -5676,6 +5682,11 @@
    "archivo": "077_3_SeCumpleLaProfecía_05m03s_ed_cita.mp4",
    "fecha": "2026-12-29T19:46:47+01:00",
    "id": "1725296585925928"
+  },
+  {
+   "archivo": "146_5_AunqueSeCaigaElCielo_09m31s_ed_tracklist.mp4",
+   "fecha": "2026-12-29T21:19:26+01:00",
+   "id": "1109563488809430"
   }
  ],
  "frases_usadas": [
